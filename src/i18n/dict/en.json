@@ -3,14 +3,27 @@
   "nav": {
     "home": "Home",
     "menu": "Menu",
-    "historia": "History",
-    "contacto": "Contact",
-    "vinos": "Wines",
+    "gallery": "Gallery",
+    "contact": "Contact",
     "legal": "Legal"
   },
   "home": {
     "title": "Bar León",
-    "subtitle": "Neighbourhood kitchen since 1942"
+    "subtitle": "Since 1959 in Granada",
+    "reviewsTitle": "Reviews",
+    "ctaCarta": "View menu",
+    "ctaLlamar": "Call",
+    "ctaLlegar": "Directions",
+    "especialidadesTitle": "Historic specialities",
+    "especialidadesSince": "Since",
+    "dailyMenuTitle": "Today at León",
+    "barGranadaTitle": "A bar in Granada",
+    "galleryTitle": "The venue",
+    "galleryViewAll": "View gallery",
+    "reviewsSubtitle": "Google Reviews",
+    "reviewsRating": "out of 5",
+    "reviewsCount": "reviews",
+    "reviewsLink": "View on Google"
   },
   "menu": {
     "title": "Menu",
@@ -22,17 +35,38 @@
       "pescados": "Fish",
       "postres": "Desserts",
       "vinos": "Wines"
-    }
+    },
+    "especialidadesTitle": "Specialities",
+    "dailyMenuTitle": "Daily menu",
+    "reviewsTitle": "Reviews",
+    "contextoTitle": "About the venue",
+    "contextoToggle": "More information",
+    "noResults": "No results for this search."
   },
   "historia": { "title": "History" },
   "contacto": {
     "title": "Contact",
     "address": "Address",
     "phone": "Phone",
-    "hours": "Hours"
+    "hours": "Hours",
+    "email": "Email"
+  },
+  "gallery": {
+    "title": "Gallery",
+    "viewAll": "View gallery"
   },
   "vinos": { "title": "Wines" },
-  "legal": { "title": "Legal notice" },
+  "legal": {
+    "title": "Legal notice",
+    "fields": {
+      "owner": "Owner",
+      "taxId": "Tax ID",
+      "address": "Address",
+      "contact": "Contact",
+      "purpose": "Purpose",
+      "hosting": "Hosting"
+    }
+  },
   "bottomBar": {
     "carta": "Menu",
     "llamar": "Call",

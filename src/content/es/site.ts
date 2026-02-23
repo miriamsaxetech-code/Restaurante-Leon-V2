@@ -1,0 +1,149 @@
+import type { RestaurantContent } from "../schema";
+
+export const esContent: RestaurantContent = {
+  site: {
+    brandName: "Bar León",
+    city: "Granada",
+    localeLabel: "Español",
+  },
+  hero: {
+    kicker: "Desde 1959 · Calle Pan · Plaza Nueva",
+    headline: "Bar León",
+    subline: "Aquí desde 1959. Sin mudanzas.",
+  },
+  barGranada: {
+    title: "Un bar en Granada",
+    body: "En Granada se come de barra. La tapa va con la bebida, no se pide aparte. Bar León no es un restaurante al uso: es un bar de barrio con cocina propia. La carta existe, pero el menú del día y la tapa del momento son lo que mueve el servicio. Producto de mercado, rotación diaria, sin carta de cócteles. Si buscas manteles y carta de vinos larga, este no es el sitio.",
+  },
+  herencia: {
+    title: "Herencia familiar",
+    body: "Bar León abrió en 1959 en Calle Pan, junto a Plaza Nueva. Tres generaciones han mantenido la barra y el comedor. La cocina trabaja con producto de temporada y proveedores locales. La carta cambia según disponibilidad. El menú del día se sirve de lunes a viernes en horario de mediodía. No hay carta de cócteles ni música ambiental. El servicio es directo, de barra y mesa.",
+  },
+  cofrade: {
+    title: "Tradición cofrade",
+    body: "Durante la Semana Santa granadina, Bar León ofrece servicio continuado en horario especial. El local se encuentra a pocos metros de los recorridos oficiales de las principales cofradías del centro. Consultar horario cofrade por teléfono o en barra.",
+  },
+  seo: {
+    titleHome: "Bar León — Desde 1959 en Granada · Calle Pan, Plaza Nueva",
+    descriptionHome: "Bar León: tapas, raciones y menú del día en el centro de Granada. Desde 1959 en Calle Pan, junto a Plaza Nueva.",
+    titleMenu: "Carta — Bar León · Granada",
+    descriptionMenu: "Carta de Bar León: tapas, raciones, carnes, pescados, postres y vinos. Menú del día 14,50 €. Granada.",
+    titleGallery: "Galería — Bar León · Granada",
+    descriptionGallery: "Fotos del local, la barra, el comedor y los platos de Bar León en Granada.",
+    titleContact: "Contacto — Bar León · Granada",
+    descriptionContact: "Dirección, teléfono y horario de Bar León. Calle Pan, Plaza Nueva, Granada.",
+    rating: 4.1,
+    reviewCount: 1900,
+  },
+  menu: {
+    sections: [
+      {
+        id: "tapas",
+        title: "Tapas",
+        items: [
+          { name: "Ensaladilla rusa", description: "Ración pequeña, mayonesa casera", priceEUR: 4.5 },
+          { name: "Boquerones en vinagre", description: "Con aceite de oliva y perejil", priceEUR: 5.5 },
+        ],
+      },
+      {
+        id: "raciones",
+        title: "Raciones",
+        items: [
+          { name: "Croquetas de jamón", description: "8 unidades", priceEUR: 10 },
+          { name: "Berenjenas fritas", description: "Con miel de caña", priceEUR: 9.5 },
+        ],
+      },
+      {
+        id: "carnes",
+        title: "Carnes",
+        items: [
+          { name: "Carrillada ibérica", description: "Salsa de vino tinto", priceEUR: 15.5 },
+          { name: "Lomo alto a la plancha", description: "Guarnición del día", priceEUR: 19 },
+        ],
+      },
+      {
+        id: "pescados",
+        title: "Pescados",
+        items: [
+          { name: "Bacalao confitado", description: "Pisto de temporada", priceEUR: 16 },
+          { name: "Calamar a la plancha", description: "Aliño de limón", priceEUR: 14 },
+        ],
+      },
+      {
+        id: "postres",
+        title: "Postres",
+        items: [
+          { name: "Tarta de queso", description: "Horno, porción", priceEUR: 5.5 },
+          { name: "Flan casero", description: "Caramelo líquido", priceEUR: 4.5 },
+        ],
+      },
+      {
+        id: "vinos",
+        title: "Vinos",
+        items: [
+          { name: "Copa tinto de la casa", description: "Ribera / Rioja según servicio", priceEUR: 3.2 },
+          { name: "Copa blanco de la casa", description: "Verdejo", priceEUR: 3 },
+        ],
+      },
+    ],
+    dailyMenu: {
+      label: "Menú del día",
+      availabilityNote: "Laborables de 13:00 a 16:00",
+      priceEUR: 14.5,
+      firstCourses: ["Lentejas estofadas", "Ensalada mixta"],
+      mainCourses: ["Pollo al horno", "Merluza en salsa verde"],
+      dessertOrCoffee: ["Fruta de temporada", "Café"],
+    },
+    especialidades: [
+      { name: "Ensaladilla rusa", description: "Mayonesa casera, atún y patata", since: "1959" },
+      { name: "Croquetas de jamón", description: "Receta original de la casa", since: "1965" },
+      { name: "Boquerones en vinagre", description: "Aceite de oliva y perejil", since: "1959" },
+      { name: "Carrillada ibérica", description: "Salsa de vino tinto, cocción lenta", since: "1998" },
+      { name: "Berenjenas fritas", description: "Con miel de caña", since: "1982" },
+      { name: "Flan casero", description: "Caramelo líquido, receta familiar", since: "1959" },
+    ],
+  },
+  reviews: [
+    { source: "Google", date: "2025-01-12", rating: 4, author: "Cliente A", text: "Barra con tapas y servicio rápido a mediodía." },
+    { source: "Google", date: "2025-01-28", rating: 5, author: "Cliente B", text: "Mesa reservada. Carta corta y precios claros." },
+    { source: "Google", date: "2025-02-03", rating: 4, author: "Cliente C", text: "Buena rotación en comedor. Raciones para compartir." },
+  ],
+  gallery: {
+    title: "Galería",
+    images: [
+      { id: "barra", title: "Barra", alt: "Barra de Bar León", note: "Plano interior" },
+      { id: "comedor", title: "Comedor", alt: "Mesas del comedor", note: "Sala principal" },
+      { id: "tapa-dia", title: "Tapa del día", alt: "Plato de tapa del día", note: "Servicio mediodía" },
+      { id: "fachada", title: "Fachada", alt: "Fachada exterior del local", note: "Entrada" },
+      { id: "vino-copa", title: "Copa de vino", alt: "Copa de vino en barra", note: "Servicio de barra" },
+      { id: "cocina-pase", title: "Pase", alt: "Pase de cocina", note: "Salida de platos" },
+    ],
+  },
+  contact: {
+    address: "C. Pan, 1, Albaicín, 18010 Granada, España",
+    addressLines: ["C. Pan, 1", "Albaicín"],
+    city: "Granada",
+    postalCode: "18010",
+    phone: "(+34) 958 22 51 43",
+    phoneDisplay: "(+34) 958 22 51 43",
+    phoneHref: "+34958225143",
+    email: "info@barleon.es",
+    hours: [
+      { days: "Lun-Jue", hours: "13:00-16:00 / 20:00-23:00" },
+      { days: "Vie-Sáb", hours: "13:00-16:30 / 20:00-23:30" },
+      { days: "Dom", hours: "Cerrado" },
+    ],
+    mapQuery: "Bar León Calle Pan Granada",
+    mapUrl: "https://maps.google.com/?q=Bar+León+Calle+Pan+Granada",
+  },
+  legal: {
+    businessName: "Bar León",
+    legalForm: "Titular pendiente de completar",
+    taxId: "B00000000",
+    registeredAddress: "Calle Pan, 0, 18010 Granada",
+    contactEmail: "legal@barleon.es",
+    purpose: "Información del establecimiento y contacto",
+    hosting: "Proveedor pendiente de completar",
+    lastUpdatedISO: "2026-02-23",
+  },
+};

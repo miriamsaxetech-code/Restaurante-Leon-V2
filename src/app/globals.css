@@ -21,18 +21,21 @@
   /* Typography */
   --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: Georgia, 'Times New Roman', serif;
+  --text-xs: 0.75rem;
   --text-base: 1.125rem; /* 18px */
   --text-sm: 0.875rem;
   --text-lg: 1.5rem;
   --text-xl: 2rem;
   --text-2xl: 2.75rem;
+  --text-3xl: 3.25rem;
   --lh-body: 1.6;
-  --lh-heading: 1.2;
+  --lh-heading: 1.15;
 
   /* Spacing */
   --tap-target: 2.75rem; /* 44px */
   --container-max: 64rem;
   --gutter: 1.25rem;
+  --section-gap: 4rem;
 
   /* Radius */
   --radius-sm: 0.25rem;
@@ -85,7 +88,7 @@ body {
 
 /* Section spacing */
 .ui-section {
-  padding-block: 3rem;
+  padding-block: var(--section-gap);
 }
 
 /* Heading styles */
@@ -95,6 +98,13 @@ body {
   font-weight: 700;
   line-height: var(--lh-heading);
   color: var(--color-ink);
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .ui-heading-1 {
+    font-size: var(--text-3xl);
+  }
 }
 
 .ui-heading-2 {
@@ -103,6 +113,7 @@ body {
   font-weight: 700;
   line-height: var(--lh-heading);
   color: var(--color-ink);
+  margin: 0;
 }
 
 .ui-heading-3 {
@@ -111,12 +122,30 @@ body {
   font-weight: 500;
   line-height: var(--lh-heading);
   color: var(--color-ink);
+  margin: 0;
+}
+
+/* Kicker — small uppercase label above headings */
+.ui-kicker {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-burgundy);
+  margin: 0 0 0.5rem;
 }
 
 /* Text muted */
 .ui-muted {
   color: var(--color-ink-muted);
   font-size: var(--text-sm);
+}
+
+/* Text subtle (smaller) */
+.ui-subtle {
+  color: var(--color-ink-subtle);
+  font-size: var(--text-xs);
 }
 
 /* Interactive chip (menu filters) */
@@ -150,7 +179,7 @@ body {
   color: var(--color-paper);
 }
 
-/* Button primary */
+/* Button primary (solid burgundy) */
 .ui-btn {
   display: inline-flex;
   align-items: center;
@@ -171,6 +200,37 @@ body {
 .ui-btn:hover,
 .ui-btn:focus-visible {
   background: var(--color-burgundy-light);
+}
+
+/* Button secondary (outline burgundy) */
+.ui-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target);
+  padding: 0.625rem 1.5rem;
+  font-size: var(--text-base);
+  font-weight: 500;
+  border: 1px solid var(--color-burgundy);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-burgundy);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+  text-decoration: none;
+}
+
+.ui-btn-outline:hover,
+.ui-btn-outline:focus-visible {
+  background: var(--color-burgundy);
+  color: var(--color-paper);
+}
+
+/* Card — warm background block */
+.ui-card {
+  background: var(--color-paper-warm);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
 }
 
 /* Search input */
@@ -235,4 +295,56 @@ body {
   .ui-bottom-spacer {
     height: 0;
   }
+}
+
+/* Hero section */
+.ui-hero {
+  padding-block: 3rem 2rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .ui-hero {
+    padding-block: 4.5rem 3rem;
+  }
+}
+
+/* Star rating */
+.ui-star {
+  color: var(--color-gold);
+  font-size: var(--text-sm);
+}
+
+.ui-star--empty {
+  color: var(--color-border-strong);
+  font-size: var(--text-sm);
+}
+
+/* Collapsible details/summary */
+.ui-details summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  color: var(--color-burgundy);
+  min-height: var(--tap-target);
+}
+
+.ui-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.ui-details summary::after {
+  content: "▸";
+  transition: transform 0.2s;
+}
+
+.ui-details[open] summary::after {
+  transform: rotate(90deg);
+}
+
+.ui-details .ui-details-body {
+  padding-top: 0.75rem;
 }

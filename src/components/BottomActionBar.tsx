@@ -1,6 +1,7 @@
 "use client";
 
 import type { Locale } from "@/i18n/config";
+import { getLocalizedPath } from "@/i18n/routes";
 
 type Labels = {
   carta: string;
@@ -8,12 +9,19 @@ type Labels = {
   llegar: string;
 };
 
+type ContactData = {
+  phoneHref: string;
+  mapUrl: string;
+};
+
 export function BottomActionBar({
   labels,
   lang,
+  contact,
 }: {
   labels: Labels;
   lang: Locale;
+  contact: ContactData;
 }) {
   return (
     <div
@@ -36,16 +44,16 @@ export function BottomActionBar({
       }}
       className="bottom-bar"
     >
-      <a href={`/${lang}/menu`} className="ui-tap" style={actionStyle}>
+      <a href={getLocalizedPath(lang, "menu")} className="ui-tap" style={actionStyle}>
         <MenuIcon />
         <span>{labels.carta}</span>
       </a>
-      <a href="tel:+34987000000" className="ui-tap" style={actionStyle}>
+      <a href={`tel:${contact.phoneHref}`} className="ui-tap" style={actionStyle}>
         <PhoneIcon />
         <span>{labels.llamar}</span>
       </a>
       <a
-        href="https://maps.google.com/?q=Bar+León"
+        href={contact.mapUrl}
         target="_blank"
         rel="noopener noreferrer"
         className="ui-tap"

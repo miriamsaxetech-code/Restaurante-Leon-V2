@@ -1,0 +1,149 @@
+import type { RestaurantContent } from "../schema";
+
+export const enContent: RestaurantContent = {
+  site: {
+    brandName: "Bar León",
+    city: "Granada",
+    localeLabel: "English",
+  },
+  hero: {
+    kicker: "Since 1959 · Calle Pan · Plaza Nueva",
+    headline: "Bar León",
+    subline: "Here since 1959. Never moved.",
+  },
+  barGranada: {
+    title: "A bar in Granada",
+    body: "In Granada you eat at the bar. The tapa comes with the drink — you don't order it separately. Bar León is not a conventional restaurant: it's a neighbourhood bar with its own kitchen. The menu exists, but the daily set lunch and the tapa of the moment drive the service. Market produce, daily rotation, no cocktail list. If you're after tablecloths and a long wine list, this isn't the place.",
+  },
+  herencia: {
+    title: "Family heritage",
+    body: "Bar León opened in 1959 on Calle Pan, next to Plaza Nueva. Three generations have kept the bar and dining room running. The kitchen works with seasonal produce and local suppliers. The menu changes based on availability. The daily set menu is served Monday to Friday at lunchtime. There is no cocktail list or background music. Service is direct, at the bar and table.",
+  },
+  cofrade: {
+    title: "Holy Week tradition",
+    body: "During Granada's Semana Santa, Bar León offers extended service hours. The venue is just metres from the official procession routes of the main brotherhoods in the city centre. Check Holy Week hours by phone or at the bar.",
+  },
+  seo: {
+    titleHome: "Bar León — Since 1959 in Granada · Calle Pan, Plaza Nueva",
+    descriptionHome: "Bar León: tapas, sharing plates and daily menu in central Granada. Since 1959 on Calle Pan, next to Plaza Nueva.",
+    titleMenu: "Menu — Bar León · Granada",
+    descriptionMenu: "Bar León menu: tapas, sharing plates, meat, fish, desserts and wines. Daily menu €14.50. Granada.",
+    titleGallery: "Gallery — Bar León · Granada",
+    descriptionGallery: "Photos of the venue, bar, dining room and dishes at Bar León in Granada.",
+    titleContact: "Contact — Bar León · Granada",
+    descriptionContact: "Address, phone and opening hours for Bar León. Calle Pan, Plaza Nueva, Granada.",
+    rating: 4.1,
+    reviewCount: 1900,
+  },
+  menu: {
+    sections: [
+      {
+        id: "tapas",
+        title: "Tapas",
+        items: [
+          { name: "Russian salad", description: "Small portion, house mayo", priceEUR: 4.5 },
+          { name: "Anchovies in vinegar", description: "Olive oil and parsley", priceEUR: 5.5 },
+        ],
+      },
+      {
+        id: "raciones",
+        title: "Sharing plates",
+        items: [
+          { name: "Ham croquettes", description: "8 pieces", priceEUR: 10 },
+          { name: "Fried aubergine", description: "With cane syrup", priceEUR: 9.5 },
+        ],
+      },
+      {
+        id: "carnes",
+        title: "Meat",
+        items: [
+          { name: "Iberian pork cheeks", description: "Red wine sauce", priceEUR: 15.5 },
+          { name: "Grilled sirloin", description: "Side of the day", priceEUR: 19 },
+        ],
+      },
+      {
+        id: "pescados",
+        title: "Fish",
+        items: [
+          { name: "Confit cod", description: "Seasonal ratatouille", priceEUR: 16 },
+          { name: "Grilled squid", description: "Lemon dressing", priceEUR: 14 },
+        ],
+      },
+      {
+        id: "postres",
+        title: "Desserts",
+        items: [
+          { name: "Baked cheesecake", description: "Per slice", priceEUR: 5.5 },
+          { name: "House flan", description: "Liquid caramel", priceEUR: 4.5 },
+        ],
+      },
+      {
+        id: "vinos",
+        title: "Wines",
+        items: [
+          { name: "House red (glass)", description: "Ribera / Rioja by service", priceEUR: 3.2 },
+          { name: "House white (glass)", description: "Verdejo", priceEUR: 3 },
+        ],
+      },
+    ],
+    dailyMenu: {
+      label: "Daily menu",
+      availabilityNote: "Weekdays 13:00 to 16:00",
+      priceEUR: 14.5,
+      firstCourses: ["Stewed lentils", "Mixed salad"],
+      mainCourses: ["Roast chicken", "Hake in green sauce"],
+      dessertOrCoffee: ["Seasonal fruit", "Coffee"],
+    },
+    especialidades: [
+      { name: "Russian salad", description: "House mayo, tuna and potato", since: "1959" },
+      { name: "Ham croquettes", description: "Original house recipe", since: "1965" },
+      { name: "Anchovies in vinegar", description: "Olive oil and parsley", since: "1959" },
+      { name: "Iberian pork cheeks", description: "Red wine sauce, slow-cooked", since: "1998" },
+      { name: "Fried aubergine", description: "With cane syrup", since: "1982" },
+      { name: "House flan", description: "Liquid caramel, family recipe", since: "1959" },
+    ],
+  },
+  reviews: [
+    { source: "Google", date: "2025-01-12", rating: 4, author: "Guest A", text: "Bar seating with tapas and quick lunch service." },
+    { source: "Google", date: "2025-01-28", rating: 5, author: "Guest B", text: "Booked table. Short menu and clear prices." },
+    { source: "Google", date: "2025-02-03", rating: 4, author: "Guest C", text: "Good dining room turnover. Sharing plates work well." },
+  ],
+  gallery: {
+    title: "Gallery",
+    images: [
+      { id: "barra", title: "Bar", alt: "Bar counter at Bar León", note: "Interior view" },
+      { id: "comedor", title: "Dining room", alt: "Tables in the dining room", note: "Main room" },
+      { id: "tapa-dia", title: "Tapas of the day", alt: "Tapas dish of the day", note: "Lunch service" },
+      { id: "fachada", title: "Front facade", alt: "Exterior facade of the venue", note: "Entrance" },
+      { id: "vino-copa", title: "Wine by the glass", alt: "Glass of wine at the bar", note: "Bar service" },
+      { id: "cocina-pase", title: "Kitchen pass", alt: "Kitchen pass with plates", note: "Dish dispatch" },
+    ],
+  },
+  contact: {
+    address: "C. Pan, 1, Albaicín, 18010 Granada, España",
+    addressLines: ["C. Pan, 1", "Albaicín"],
+    city: "Granada",
+    postalCode: "18010",
+    phone: "(+34) 958 22 51 43",
+    phoneDisplay: "(+34) 958 22 51 43",
+    phoneHref: "+34958225143",
+    email: "info@barleon.es",
+    hours: [
+      { days: "Mon-Thu", hours: "13:00-16:00 / 20:00-23:00" },
+      { days: "Fri-Sat", hours: "13:00-16:30 / 20:00-23:30" },
+      { days: "Sun", hours: "Closed" },
+    ],
+    mapQuery: "Bar León Calle Pan Granada",
+    mapUrl: "https://maps.google.com/?q=Bar+León+Calle+Pan+Granada",
+  },
+  legal: {
+    businessName: "Bar León",
+    legalForm: "Owner details pending",
+    taxId: "B00000000",
+    registeredAddress: "Calle Pan, 0, 18010 Granada",
+    contactEmail: "legal@barleon.es",
+    purpose: "Venue information and contact",
+    hosting: "Hosting provider pending",
+    lastUpdatedISO: "2026-02-23",
+  },
+};

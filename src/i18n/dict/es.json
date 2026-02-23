@@ -3,14 +3,27 @@
   "nav": {
     "home": "Inicio",
     "menu": "Carta",
-    "historia": "Historia",
-    "contacto": "Contacto",
-    "vinos": "Vinos",
+    "gallery": "Galería",
+    "contact": "Contacto",
     "legal": "Legal"
   },
   "home": {
     "title": "Bar León",
-    "subtitle": "Cocina de barrio desde 1942"
+    "subtitle": "Desde 1959 en Granada",
+    "reviewsTitle": "Reseñas",
+    "ctaCarta": "Ver la carta",
+    "ctaLlamar": "Llamar",
+    "ctaLlegar": "Cómo llegar",
+    "especialidadesTitle": "Especialidades históricas",
+    "especialidadesSince": "Desde",
+    "dailyMenuTitle": "Hoy en el León",
+    "barGranadaTitle": "Un bar en Granada",
+    "galleryTitle": "El local",
+    "galleryViewAll": "Ver galería",
+    "reviewsSubtitle": "Google Reviews",
+    "reviewsRating": "de 5",
+    "reviewsCount": "opiniones",
+    "reviewsLink": "Ver en Google"
   },
   "menu": {
     "title": "Carta",
@@ -22,17 +35,38 @@
       "pescados": "Pescados",
       "postres": "Postres",
       "vinos": "Vinos"
-    }
+    },
+    "especialidadesTitle": "Especialidades",
+    "dailyMenuTitle": "Menú del día",
+    "reviewsTitle": "Opiniones",
+    "contextoTitle": "Sobre el local",
+    "contextoToggle": "Más información",
+    "noResults": "Sin resultados para esta búsqueda."
   },
   "historia": { "title": "Historia" },
   "contacto": {
     "title": "Contacto",
     "address": "Dirección",
     "phone": "Teléfono",
-    "hours": "Horario"
+    "hours": "Horario",
+    "email": "Email"
+  },
+  "gallery": {
+    "title": "Galería",
+    "viewAll": "Ver galería"
   },
   "vinos": { "title": "Vinos" },
-  "legal": { "title": "Aviso legal" },
+  "legal": {
+    "title": "Aviso legal",
+    "fields": {
+      "owner": "Titular",
+      "taxId": "NIF/CIF",
+      "address": "Dirección",
+      "contact": "Contacto",
+      "purpose": "Finalidad",
+      "hosting": "Hosting"
+    }
+  },
   "bottomBar": {
     "carta": "Carta",
     "llamar": "Llamar",

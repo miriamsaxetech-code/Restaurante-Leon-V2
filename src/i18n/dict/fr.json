@@ -3,14 +3,27 @@
   "nav": {
     "home": "Accueil",
     "menu": "Carte",
-    "historia": "Histoire",
-    "contacto": "Contact",
-    "vinos": "Vins",
+    "gallery": "Galerie",
+    "contact": "Contact",
     "legal": "Mentions légales"
   },
   "home": {
     "title": "Bar León",
-    "subtitle": "Cuisine de quartier depuis 1942"
+    "subtitle": "Depuis 1959 à Grenade",
+    "reviewsTitle": "Avis",
+    "ctaCarta": "Voir la carte",
+    "ctaLlamar": "Appeler",
+    "ctaLlegar": "Itinéraire",
+    "especialidadesTitle": "Spécialités historiques",
+    "especialidadesSince": "Depuis",
+    "dailyMenuTitle": "Aujourd'hui au León",
+    "barGranadaTitle": "Un bar à Grenade",
+    "galleryTitle": "Le local",
+    "galleryViewAll": "Voir la galerie",
+    "reviewsSubtitle": "Google Reviews",
+    "reviewsRating": "sur 5",
+    "reviewsCount": "avis",
+    "reviewsLink": "Voir sur Google"
   },
   "menu": {
     "title": "Carte",
@@ -22,17 +35,38 @@
       "pescados": "Poissons",
       "postres": "Desserts",
       "vinos": "Vins"
-    }
+    },
+    "especialidadesTitle": "Spécialités",
+    "dailyMenuTitle": "Menu du jour",
+    "reviewsTitle": "Avis",
+    "contextoTitle": "À propos du local",
+    "contextoToggle": "Plus d'informations",
+    "noResults": "Aucun résultat pour cette recherche."
   },
   "historia": { "title": "Histoire" },
   "contacto": {
     "title": "Contact",
     "address": "Adresse",
     "phone": "Téléphone",
-    "hours": "Horaires"
+    "hours": "Horaires",
+    "email": "E-mail"
+  },
+  "gallery": {
+    "title": "Galerie",
+    "viewAll": "Voir la galerie"
   },
   "vinos": { "title": "Vins" },
-  "legal": { "title": "Mentions légales" },
+  "legal": {
+    "title": "Mentions légales",
+    "fields": {
+      "owner": "Titulaire",
+      "taxId": "NIF/CIF",
+      "address": "Adresse",
+      "contact": "Contact",
+      "purpose": "Finalité",
+      "hosting": "Hébergement"
+    }
+  },
   "bottomBar": {
     "carta": "Carte",
     "llamar": "Appeler",
