@@ -1,0 +1,41 @@
+{
+  "meta": { "lang": "en", "dir": "ltr" },
+  "nav": {
+    "home": "Home",
+    "menu": "Menu",
+    "historia": "History",
+    "contacto": "Contact",
+    "vinos": "Wines",
+    "legal": "Legal"
+  },
+  "home": {
+    "title": "Bar León",
+    "subtitle": "Neighbourhood kitchen since 1942"
+  },
+  "menu": {
+    "title": "Menu",
+    "search": "Search the menu…",
+    "chips": {
+      "tapas": "Tapas",
+      "raciones": "Sharing plates",
+      "carnes": "Meat",
+      "pescados": "Fish",
+      "postres": "Desserts",
+      "vinos": "Wines"
+    }
+  },
+  "historia": { "title": "History" },
+  "contacto": {
+    "title": "Contact",
+    "address": "Address",
+    "phone": "Phone",
+    "hours": "Hours"
+  },
+  "vinos": { "title": "Wines" },
+  "legal": { "title": "Legal notice" },
+  "bottomBar": {
+    "carta": "Menu",
+    "llamar": "Call",
+    "llegar": "Directions"
+  }
+}

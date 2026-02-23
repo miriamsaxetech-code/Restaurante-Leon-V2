@@ -1,0 +1,41 @@
+{
+  "meta": { "lang": "fr", "dir": "ltr" },
+  "nav": {
+    "home": "Accueil",
+    "menu": "Carte",
+    "historia": "Histoire",
+    "contacto": "Contact",
+    "vinos": "Vins",
+    "legal": "Mentions légales"
+  },
+  "home": {
+    "title": "Bar León",
+    "subtitle": "Cuisine de quartier depuis 1942"
+  },
+  "menu": {
+    "title": "Carte",
+    "search": "Rechercher dans la carte…",
+    "chips": {
+      "tapas": "Tapas",
+      "raciones": "Plats à partager",
+      "carnes": "Viandes",
+      "pescados": "Poissons",
+      "postres": "Desserts",
+      "vinos": "Vins"
+    }
+  },
+  "historia": { "title": "Histoire" },
+  "contacto": {
+    "title": "Contact",
+    "address": "Adresse",
+    "phone": "Téléphone",
+    "hours": "Horaires"
+  },
+  "vinos": { "title": "Vins" },
+  "legal": { "title": "Mentions légales" },
+  "bottomBar": {
+    "carta": "Carte",
+    "llamar": "Appeler",
+    "llegar": "Itinéraire"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "meta": { "lang": "es", "dir": "ltr" },
+  "nav": {
+    "home": "Inicio",
+    "menu": "Carta",
+    "historia": "Historia",
+    "contacto": "Contacto",
+    "vinos": "Vinos",
+    "legal": "Legal"
+  },
+  "home": {
+    "title": "Bar León",
+    "subtitle": "Cocina de barrio desde 1942"
+  },
+  "menu": {
+    "title": "Carta",
+    "search": "Buscar en la carta…",
+    "chips": {
+      "tapas": "Tapas",
+      "raciones": "Raciones",
+      "carnes": "Carnes",
+      "pescados": "Pescados",
+      "postres": "Postres",
+      "vinos": "Vinos"
+    }
+  },
+  "historia": { "title": "Historia" },
+  "contacto": {
+    "title": "Contacto",
+    "address": "Dirección",
+    "phone": "Teléfono",
+    "hours": "Horario"
+  },
+  "vinos": { "title": "Vinos" },
+  "legal": { "title": "Aviso legal" },
+  "bottomBar": {
+    "carta": "Carta",
+    "llamar": "Llamar",
+    "llegar": "Cómo llegar"
+  }
+}

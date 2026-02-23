@@ -1,0 +1,42 @@
+{
+  "color": {
+    "paper": "#FAF8F5",
+    "paper-warm": "#F3EDE6",
+    "ink": "#1A1A1A",
+    "ink-muted": "#6B6B6B",
+    "ink-subtle": "#9C9C9C",
+    "burgundy": "#6B1D2A",
+    "burgundy-light": "#8A2E3E",
+    "burgundy-dark": "#4A1019",
+    "gold": "#B8953F",
+    "gold-muted": "#D4BC7A",
+    "green": "#2D6B4A",
+    "green-light": "#3D8B62",
+    "border": "#E2DDD6",
+    "border-strong": "#C8C0B4"
+  },
+  "font": {
+    "family-body": "system-ui, -apple-system, 'Segoe UI', sans-serif",
+    "family-display": "Georgia, 'Times New Roman', serif",
+    "size-base": "1.125rem",
+    "size-sm": "0.875rem",
+    "size-lg": "1.5rem",
+    "size-xl": "2rem",
+    "size-2xl": "2.75rem",
+    "weight-normal": "400",
+    "weight-medium": "500",
+    "weight-bold": "700",
+    "line-height-body": "1.6",
+    "line-height-heading": "1.2"
+  },
+  "spacing": {
+    "tap-target": "2.75rem",
+    "container-max": "64rem",
+    "gutter": "1.25rem"
+  },
+  "radius": {
+    "sm": "0.25rem",
+    "md": "0.5rem",
+    "full": "9999px"
+  }
+}
