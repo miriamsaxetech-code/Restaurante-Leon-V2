@@ -48,7 +48,7 @@ export default async function HomePage({
         <div className="ui-hero-grid">
           <div
             className="ui-hero-image bg-cover bg-center"
-            style={{ backgroundImage: 'url("/photos/set_20260219_205428.jpg")' }}
+            style={{ backgroundImage: 'url("/photos/set_20260219_204142.jpg")' }}
           >
             <div className="ui-hero-meta">
               <p className="ui-eyebrow text-white/80">{content.site.city}</p>
