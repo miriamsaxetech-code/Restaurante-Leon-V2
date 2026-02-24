@@ -4,9 +4,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { getRestaurantContent } from "@/content";
 import Link from "next/link";
 import { getLocalizedPath } from "@/i18n/routes";
-import { getDayMenu, getSiteLabels } from "@/content/loaders";
-import { Section } from "@/components/ui/Section";
-import { Card } from "@/components/ui/Card";
+import { getDayMenu } from "@/content/loaders";
 
 export async function generateMetadata({
   params,
@@ -31,181 +29,211 @@ export default async function HomePage({
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
-  const dict = await getDictionary(lang as Locale);
   const content = getRestaurantContent(lang as Locale);
   const dayMenu = await getDayMenu(lang as Locale);
-  const home = dict.home;
-  const ui = getSiteLabels(lang as Locale);
-
-  const avgRating =
-    content.reviews.reduce((sum, r) => sum + r.rating, 0) /
-    content.reviews.length;
-  const reviewCount = content.reviews.length;
 
   return (
-    <div className="pb-16">
-      <Section wide flushTop className="pt-4 md:pt-6">
-        <div className="ui-hero-grid">
-          <div
-            className="ui-hero-image bg-cover bg-center"
-            style={{ backgroundImage: 'url("/photos/set_20260219_204142.jpg")' }}
-          >
-            <div className="ui-hero-meta">
-              <p className="ui-eyebrow text-white/80">{content.site.city}</p>
-              <h1 className="ui-title ui-title--xl text-white uppercase">León</h1>
-              <p className="m-0 text-sm text-white/85 font-sans max-w-md">{content.hero.subline}</p>
-              <div className="mt-3 flex flex-wrap gap-2 text-xs text-white/90">
-                <span className="ui-tag border-white/20 bg-white/10 text-white">{content.contact.addressLines[0]}</span>
-                <span className="ui-tag border-white/20 bg-white/10 text-white">
-                  {avgRating.toFixed(1)} / 5 · {reviewCount} {home.reviewsCount}
-                </span>
+    <div className="flex flex-col w-full bg-[var(--color-paper)]">
+      {/* 1. HERO - Fullscreen Immersive */}
+      <section className="relative w-full min-h-[85vh] flex items-center justify-center pt-24 pb-12 px-6">
+        <div className="absolute inset-0 z-0">
+          <img src="/photos/set_20260219_215012.jpg" alt="" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-black/60" />
+        </div>
+        <div className="relative z-10 text-center max-w-5xl mx-auto flex flex-col items-center">
+          <h1 className="ui-title text-white text-5xl md:text-7xl lg:text-[5.5rem] tracking-tight mb-4 drop-shadow-xl">
+            Restaurante Bar León
+          </h1>
+          <p className="text-white/90 text-2xl md:text-3xl font-display italic mb-10 drop-shadow-md font-medium">
+            Desde 1959 · El corazón de Granada
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+            <Link href={getLocalizedPath(lang as Locale, "menu")} className="ui-btn justify-center text-lg px-8 py-4 w-full sm:w-auto">
+              Ver Menú
+            </Link>
+            <Link href={getLocalizedPath(lang as Locale, "reservas")} className="ui-btn-outline border-white text-white hover:bg-white/10 justify-center text-lg px-8 py-4 w-full sm:w-auto">
+              Reservar Mesa
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. NUESTRA HERENCIA - Split Layout */}
+      <section className="ui-section">
+        <div className="ui-container ui-split-grid items-center">
+          <div className="space-y-6 md:pr-8">
+            <p className="ui-eyebrow text-[var(--color-burgundy)] tracking-widest">Nuestra Herencia</p>
+            <h2 className="ui-title ui-title--xl leading-tight">Más que un bar, una familia.</h2>
+            <p className="ui-copy text-lg leading-relaxed text-[var(--color-ink-muted)]">
+              {content.herencia.body}
+            </p>
+            <div className="flex gap-12 py-6 border-b border-[var(--color-border)]">
+              <div>
+                <p className="ui-title text-4xl mb-1 flex items-center">65<span className="text-[var(--color-burgundy)] ml-1">+</span></p>
+                <p className="ui-copy text-xs uppercase tracking-widest text-[var(--color-ink-subtle)] font-bold">Años de historia</p>
+              </div>
+              <div>
+                <p className="ui-title text-4xl mb-1 flex items-center">3<sup className="text-xl">ª</sup></p>
+                <p className="ui-copy text-xs uppercase tracking-widest text-[var(--color-ink-subtle)] font-bold">Generación familiar</p>
+              </div>
+            </div>
+            <Link href="#" className="inline-flex items-center gap-2 text-[var(--color-burgundy)] font-bold hover:underline transition-all group mt-2">
+              Leer nuestra historia completa
+              <span className="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </Link>
+          </div>
+          <div className="relative h-[50vh] md:h-[70vh] min-h-[400px] rounded-2xl overflow-hidden shadow-2xl">
+            <img src="/photos/set_20260219_205428.jpg" alt="Interior Bar Leon" className="absolute inset-0 w-full h-full object-cover" />
+            <div className="absolute bottom-6 left-6 bg-white/95 backdrop-blur-sm p-5 rounded-xl shadow-xl max-w-[220px]">
+              <p className="font-bold text-sm text-[var(--color-ink)]">Legado Familiar</p>
+              <p className="text-xs text-[var(--color-burgundy)] mt-1 font-medium">Generaciones de hostelería.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. MENÚ DEL DÍA - Highlight */}
+      <section className="ui-section bg-[var(--color-paper-warm)]">
+        <div className="ui-container">
+          <div className="text-center max-w-2xl mx-auto mb-10 md:mb-16">
+            <p className="ui-eyebrow text-[var(--color-burgundy)] tracking-widest">Comida Casera</p>
+            <h2 className="ui-title ui-title--xl mt-3">{dayMenu.label}</h2>
+            <p className="ui-copy text-lg mt-5 text-[var(--color-ink-muted)] leading-relaxed">
+              Cocinamos como lo hacía la abuela, pero con un toque moderno. Platos de cuchara, fritos crujientes y postres que te harán volver.
+            </p>
+          </div>
+
+          <div className="ui-split-grid items-stretch">
+            {/* Menu Card */}
+            <div className="bg-white p-8 md:p-10 rounded-2xl shadow-lg border border-[var(--color-border)] flex flex-col justify-between">
+              <div>
+                <div className="flex justify-between items-start mb-6">
+                  <h3 className="ui-title ui-title--lg leading-tight">Menú<br />Tradicional</h3>
+                  <span className="bg-[var(--color-paper-warm)] text-[var(--color-burgundy)] px-3 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase">Popular</span>
+                </div>
+                <div className="mb-8 pb-8 border-b border-[var(--color-border)]">
+                  <p className="text-5xl font-display font-bold text-[var(--color-ink)]">
+                    {dayMenu.priceEUR.toFixed(2).replace(".", ",")}€ <span className="text-base font-sans font-medium text-[var(--color-ink-subtle)]">/persona</span>
+                  </p>
+                  <p className="text-sm text-[var(--color-ink-muted)] mt-2 font-medium">{dayMenu.availabilityNote}</p>
+                </div>
+
+                <ul className="space-y-6">
+                  {dayMenu.sections.map((section, idx) => (
+                    <li key={section.title} className="flex gap-4">
+                      <span className="material-symbols-outlined text-[var(--color-burgundy)] text-xl shrink-0 mt-0.5" aria-hidden="true">
+                        {idx === 0 ? "restaurant" : idx === 1 ? "room_service" : "icecream"}
+                      </span>
+                      <div>
+                        <p className="font-bold text-sm text-[var(--color-ink)]">{section.title}</p>
+                        <p className="text-sm text-[var(--color-ink-muted)] leading-snug mt-1">{section.items.join(" o ")}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <Link href={getLocalizedPath(lang as Locale, "menu")} className="ui-btn-outline w-full justify-center mt-10">
+                Ver platos de hoy
+              </Link>
+            </div>
+
+            {/* Large Image */}
+            <div className="relative rounded-2xl overflow-hidden shadow-lg min-h-[400px] h-full">
+              <img src="/photos/set_20260219_215030.jpg" alt="Rabo de toro estofado" className="absolute inset-0 w-full h-full object-cover" />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1F0A0E] via-[#1F0A0E]/60 to-transparent p-8 md:p-12">
+                <span className="bg-[var(--color-gold)] text-[var(--color-burgundy-dark)] px-3 py-1.5 text-[0.65rem] font-extrabold tracking-[0.2em] uppercase mb-4 inline-block rounded-sm">Especial de la casa</span>
+                <h3 className="ui-title text-white text-3xl md:text-4xl mb-3">Rabo de Toro Estofado</h3>
+                <p className="text-white/80 text-sm md:text-base max-w-md leading-relaxed">Una receta secreta de la casa, cocinada a fuego lento durante 6 horas. Se deshace en la boca.</p>
               </div>
             </div>
           </div>
-
-          <Card tone="panel" className="ui-page-lead">
-            <p className="ui-eyebrow">{content.hero.kicker}</p>
-            <h2 className="ui-title ui-title--lg">{content.hero.headline}</h2>
-            <p className="ui-copy">{content.barGranada.body}</p>
-
-            <div className="ui-divider-soft my-2" />
-
-            <div className="grid gap-3 sm:grid-cols-2">
-              <Link
-                href={getLocalizedPath(lang as Locale, "menu")}
-                className="ui-btn justify-center text-center no-underline"
-              >
-                {ui.heroCtaCarta}
-              </Link>
-              <a
-                href={content.contact.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ui-btn-outline justify-center text-center no-underline"
-              >
-                {ui.heroCtaDirecciones}
-              </a>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3 pt-1">
-              <Card tone="surface" className="p-4">
-                <p className="ui-eyebrow">{home.dailyMenuTitle}</p>
-                <p className="ui-title ui-title--md mt-1">{dayMenu.label}</p>
-                <p className="ui-copy text-sm mt-2">{dayMenu.availabilityNote}</p>
-                {dayMenu.includes?.length ? (
-                  <p className="ui-copy text-xs mt-2">{dayMenu.includes.join(" · ")}</p>
-                ) : null}
-              </Card>
-              <Card tone="surface" className="p-4">
-                <p className="ui-eyebrow">{home.reviewsTitle}</p>
-                <p className="ui-title ui-title--md mt-1">
-                  {avgRating.toFixed(1)} <span className="text-base font-sans font-semibold text-[var(--color-ink-muted)]">{home.reviewsRating}</span>
-                </p>
-                <p className="ui-copy text-sm mt-2">
-                  {content.google.reviewCount ?? reviewCount} {home.reviewsCount}
-                </p>
-              </Card>
-            </div>
-          </Card>
         </div>
-      </Section>
+      </section>
 
-      <Section wide tight>
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          <Card tone="surface" className="p-5 sm:p-6">
-            <p className="ui-eyebrow">{home.especialidadesTitle}</p>
-            <h2 className="ui-title ui-title--lg mt-1">{homeSkeletonText(lang as Locale).sharedPlatesTitle}</h2>
-            <p className="ui-copy mt-3">{content.herencia.body}</p>
-            <ul className="m-0 mt-4 list-none space-y-2 p-0">
-              {content.menu.especialidades.slice(0, 4).map((item) => (
-                <li key={item.name} className="flex items-start justify-between gap-3 border-b border-[var(--color-border)] pb-2 last:border-b-0">
-                  <span className="font-semibold text-[var(--color-ink)]">{item.name}</span>
-                  {item.since ? <span className="ui-eyebrow whitespace-nowrap">{home.especialidadesSince} {item.since}</span> : null}
+      {/* 4. VINOS CON CARÁCTER - Asymmetric Layout */}
+      <section className="ui-section">
+        <div className="ui-container ui-split-grid items-center">
+          <div className="space-y-8 md:pr-12 md:order-1 order-2">
+            <div>
+              <p className="ui-eyebrow text-[var(--color-gold)] tracking-widest">Nuestra Bodega</p>
+              <h2 className="ui-title ui-title--xl mt-2 leading-tight">Vinos con Carácter</h2>
+              <p className="ui-copy text-lg mt-4 text-[var(--color-ink-muted)] leading-relaxed">
+                Seleccionamos los mejores vinos de la tierra y denominaciones de origen nacionales para acompañar cada bocado. Déjate aconsejar por nuestro sumiller.
+              </p>
+            </div>
+
+            <ul className="space-y-6 m-0 p-0 border-y border-[var(--color-border)] py-6">
+              {[
+                { name: "Ribera del Duero · Pago de los Capellanes", detail: "Tinto Roble, 2021", price: "24€" },
+                { name: "Rioja · Marqués de Murrieta", detail: "Reserva, 2018", price: "32€" },
+                { name: "Vino de la Casa · Granada", detail: "Selección especial Bar León", price: "14€" },
+              ].map(wine => (
+                <li key={wine.name} className="flex justify-between items-start gap-4">
+                  <div>
+                    <h4 className="font-bold text-[var(--color-ink)] text-base">{wine.name}</h4>
+                    <p className="text-sm text-[var(--color-ink-muted)] mt-0.5">{wine.detail}</p>
+                  </div>
+                  <span className="font-display font-bold text-xl text-[var(--color-burgundy)] shrink-0">{wine.price}</span>
                 </li>
               ))}
             </ul>
-            <Link href={getLocalizedPath(lang as Locale, "menu")} className="ui-btn mt-4 no-underline">
-              {home.ctaCarta}
-            </Link>
-          </Card>
 
-          <Card tone="surface" className="p-5 sm:p-6">
-            <p className="ui-eyebrow">{ui.vinos}</p>
-            <h2 className="ui-title ui-title--lg mt-1">{homeSkeletonText(lang as Locale).winesTitle}</h2>
-            <p className="ui-copy mt-3">{homeSkeletonText(lang as Locale).winesBody}</p>
-            <Link href={getLocalizedPath(lang as Locale, "vinos")} className="ui-btn-outline mt-4 no-underline justify-center">
-              {ui.vinosTitle}
+            <Link href={getLocalizedPath(lang as Locale, "vinos")} className="inline-block border-b border-[var(--color-ink)] text-[var(--color-ink)] font-bold pb-1 hover:text-[var(--color-burgundy)] hover:border-[var(--color-burgundy)] transition-colors">
+              Ver carta de vinos completa
             </Link>
-          </Card>
-        </div>
-      </Section>
+          </div>
 
-      <Section tight>
-        <Card tone="warm" className="p-5 sm:p-6 border border-[var(--color-border)]">
-          <div className="grid gap-5 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_auto] md:items-start">
-            <div>
-              <p className="ui-eyebrow">{homeSkeletonText(lang as Locale).usefulInfoKicker}</p>
-              <h2 className="ui-title ui-title--lg mt-1">{homeSkeletonText(lang as Locale).usefulInfoTitle}</h2>
-              <p className="ui-copy mt-3">{content.contact.address}</p>
+          <div className="grid grid-cols-2 gap-4 md:order-2 order-1 aspect-square md:aspect-auto">
+            <div className="grid gap-4">
+              <div className="bg-[var(--color-paper-warm)] rounded-2xl overflow-hidden h-full flex flex-col items-center justify-center p-6 text-center shadow-inner border border-[var(--color-border)]">
+                <span className="material-symbols-outlined text-[var(--color-burgundy)] text-4xl mb-3">tapas</span>
+                <p className="font-bold text-[var(--color-ink)] uppercase tracking-wider text-sm">Tapas Gratis</p>
+                <p className="text-xs text-[var(--color-ink-muted)] mt-2">Con cada consumición, una alegría.</p>
+              </div>
+              <div className="rounded-2xl overflow-hidden relative shadow-md aspect-square">
+                <img src="/photos/set_20260219_204144.jpg" className="absolute inset-0 w-full h-full object-cover" alt="Plato de Calamares" />
+              </div>
             </div>
-            <div className="space-y-2">
-              <p className="ui-copy text-xs uppercase tracking-[0.12em]">{homeSkeletonText(lang as Locale).hoursLabel}</p>
-              <ul className="m-0 list-none space-y-1 p-0">
-                {content.contact.hours.map((slot) => (
-                  <li key={slot.days} className="flex items-start justify-between gap-3 text-sm">
-                    <span className="font-semibold text-[var(--color-ink)]">{slot.days}</span>
-                    <span className="text-right text-[var(--color-ink-muted)]">{slot.hours}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="grid gap-2 md:min-w-[10.5rem]">
-              <a href={`tel:${content.contact.phoneHref}`} className="ui-btn no-underline justify-center">
-                {ui.heroCtaLlamar}
-              </a>
-              <a
-                href={content.contact.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ui-btn-outline no-underline justify-center"
-              >
-                {ui.heroCtaDirecciones}
-              </a>
+            <div className="grid gap-4 pt-8 md:pt-12">
+              <div className="bg-[var(--color-primary)] rounded-2xl overflow-hidden h-full flex flex-col items-center justify-center p-6 text-center text-white shadow-lg">
+                <span className="material-symbols-outlined text-white text-4xl mb-3 opacity-90">wine_bar</span>
+                <p className="font-bold uppercase tracking-wider text-sm drop-shadow-sm">Vinos Locales</p>
+                <p className="text-xs text-white/80 mt-2">Apoyamos el producto de Granada.</p>
+              </div>
+              <div className="rounded-2xl overflow-hidden relative shadow-md aspect-square">
+                <img src="/photos/set_20260219_203756.jpg" className="absolute inset-0 w-full h-full object-cover" alt="Jamón ibérico" />
+              </div>
             </div>
           </div>
-        </Card>
-      </Section>
+        </div>
+      </section>
+
+      {/* 5. RINCÓN COFRADE - Dark Immersion Section */}
+      <section className="ui-section bg-[#18080B] text-white py-20 md:py-32 overflow-hidden">
+        <div className="ui-container ui-split-grid items-center">
+          <div className="relative z-10 space-y-6">
+            <span className="inline-flex items-center gap-2 border border-white/20 rounded-full px-4 py-1.5 text-[0.65rem] font-bold tracking-[0.2em] uppercase text-[var(--color-gold)]">
+              <span className="material-symbols-outlined text-base">church</span> Tradición Viva
+            </span>
+            <h2 className="ui-title ui-title--xl text-white">Rincón Cofrade</h2>
+            <p className="text-white/70 text-lg leading-relaxed max-w-md">
+              Sumérgete en la pasión de la Semana Santa granadina. Nuestras paredes son un museo vivo de carteles históricos, recuerdos y la devoción de nuestra tierra. Un espacio de encuentro para cofrades todo el año.
+            </p>
+            <Link href={getLocalizedPath(lang as Locale, "hemeroteca")} className="ui-btn bg-[var(--color-primary)] border-[var(--color-primary)] text-white hover:bg-white hover:text-[var(--color-ink)] hover:border-white mt-4">
+              Ver Archivo Histórico
+            </Link>
+          </div>
+
+          <div className="relative h-[300px] md:h-[500px] w-full mt-10 md:mt-0 flex items-center justify-center">
+            <div className="absolute w-[60%] md:w-[50%] h-[80%] right-[5%] bottom-[10%] rounded-xl shadow-2xl overflow-hidden transform rotate-3 z-10 border-4 border-white/10">
+              <img src="/photos/set_20260219_203743.jpg" className="w-full h-full object-cover sepia-[0.3]" alt="Paso semana santa" />
+            </div>
+            <div className="absolute w-[50%] md:w-[45%] h-[70%] left-[5%] top-[5%] rounded-xl shadow-2xl overflow-hidden transform -rotate-6 z-0 border-4 border-white/5 opacity-80">
+              <img src="/photos/set_20260219_203734.jpg" className="w-full h-full object-cover grayscale opacity-60 mix-blend-screen" alt="Decoración cofrade" />
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
-}
-
-function homeSkeletonText(lang: Locale) {
-  if (lang === "en") {
-    return {
-      sharedPlatesTitle: "Plates to share",
-      winesTitle: "Recommended wines",
-      winesBody: "A short, clear wine list with local bottles, classic Rioja and sherry styles designed to pair with raciones and offal dishes.",
-      usefulInfoKicker: "Useful info",
-      usefulInfoTitle: "Hours, address and call",
-      hoursLabel: "Hours",
-    };
-  }
-  if (lang === "fr") {
-    return {
-      sharedPlatesTitle: "Plats à partager",
-      winesTitle: "Vins recommandés",
-      winesBody: "Une carte courte et claire avec vins de Grenade, classiques de Rioja et généreux pour accompagner rations et plats de tradition.",
-      usefulInfoKicker: "Infos utiles",
-      usefulInfoTitle: "Horaires, adresse et appel",
-      hoursLabel: "Horaires",
-    };
-  }
-  return {
-    sharedPlatesTitle: "Raciones para compartir",
-    winesTitle: "Vinos recomendados",
-    winesBody: "Una carta corta y clara, con vinos de Granada, clásicos de Rioja y generosos para acompañar raciones y cocina tradicional.",
-    usefulInfoKicker: "Info útil",
-    usefulInfoTitle: "Horarios, dirección y llamada",
-    hoursLabel: "Horario",
-  };
 }

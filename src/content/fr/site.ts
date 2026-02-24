@@ -1,4 +1,4 @@
-import type { RestaurantContent } from "../schema";
+import type { RestaurantContent, PressMention } from "../schema";
 
 export const frContent: RestaurantContent = {
   site: {
@@ -8,8 +8,8 @@ export const frContent: RestaurantContent = {
   },
   hero: {
     kicker: "Depuis 1959 · Calle Pan · Plaza Nueva",
-    headline: "Bar León",
-    subline: "Ici depuis 1959. Jamais déménagé.",
+    headline: "Tradition grenadine depuis 1959",
+    subline: "Cuisine andalouse familiale au cœur de l'Albaicín. Trois générations qui préservent la même saveur, juste à côté de Plaza Nueva.",
   },
   barGranada: {
     title: "Un bar à Grenade",
@@ -17,11 +17,11 @@ export const frContent: RestaurantContent = {
   },
   herencia: {
     title: "Héritage familial",
-    body: "Bar León a ouvert en 1959 dans la Calle Pan, à côté de Plaza Nueva. Trois générations ont maintenu le comptoir et la salle. La cuisine travaille avec des produits de saison et des fournisseurs locaux. La carte change selon la disponibilité. Le menu du jour est servi du lundi au vendredi à midi. Il n'y a ni carte de cocktails ni musique d'ambiance. Le service est direct, au comptoir et en salle.",
+    body: "Dans la rue Pan, à deux pas de Plaza Nueva, il y a un bar où il se passe toujours quelque chose. Parfois, c'est une tapa tout juste servie. Parfois, c'est une conversation qui dure plus longtemps que prévu. Et souvent, c'est un morceau de Grenade appuyé au comptoir, en train de refaire le monde.\n\nCet endroit, c'est le León.\n\nFondé en 1959 par Antonio León, le restaurant est resté au même endroit depuis trois générations, sans changer sa manière de faire. Ici, on cuisine traditionnel : plats mijotés, recettes andalouses, tortilla del Sacromonte, flamenquines maison et riz qui rappellent les dimanches en famille.\n\nLe León est aussi profondément lié à la vie locale. Connu comme un lieu de rencontre du monde des confréries de la Semaine Sainte, c'est un endroit où les discussions continuent bien après le repas — et où l'on entend souvent cette phrase : ici, il n'y a pas de clients, seulement des amis.\n\nSi vous êtes de passage à Grenade, installez-vous.\nSi vous vivez ici, vous savez déjà où nous trouver.",
   },
   cofrade: {
     title: "Tradition de la Semaine Sainte",
-    body: "Pendant la Semaine Sainte de Grenade, Bar León propose un service continu avec des horaires spéciaux. Le local se trouve à quelques mètres des parcours officiels des principales confréries du centre. Vérifier les horaires de la Semaine Sainte par téléphone ou au comptoir.",
+    body: "Restaurante Bar León fait partie du tissu confrérique de Grenade. Chaque Semaine Sainte, le bar devient un lieu de rencontre pour les confréries et les visiteurs qui vivent la tradition avec ferveur et proximité. Ici, on partage la table, les histoires se croisent et on célèbre une Grenade qui bat encore au rythme de ses cofradías.",
   },
   seo: {
     titleHome: "Bar León — Depuis 1959 à Grenade · Calle Pan, Plaza Nueva",
@@ -157,4 +157,9 @@ export const frContent: RestaurantContent = {
     rating: 4.1,
     reviewCount: 1894,
   },
+  pressMentions: [
+    { title: "Cuisine andalouse au cœur de Grenade", outlet: "Granada Hoy", url: "", needs_url: true },
+    { title: "Adresses historiques près de Plaza Nueva", outlet: "Ideal", url: "", needs_url: true },
+    { title: "Bars emblématiques de Grenade", outlet: "ABC", url: "", needs_url: true },
+  ],
 };

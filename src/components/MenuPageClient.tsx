@@ -36,14 +36,20 @@ export function MenuPageClient({
   dayMenu: DayMenuJSON;
   uiLabels: Record<string, string>;
 }) {
+  const [activeChip, setActiveChip] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const menuDict = dict.menu;
   const deferredQuery = useDeferredValue(query);
 
   const normalizedQuery = deferredQuery.toLowerCase().trim();
+  const sectionChips = menuSections.map((section) => ({
+    key: slugify(section.title),
+    label: section.title,
+  }));
 
   const filteredSections = menuSections
     .map((section) => ({ ...section, key: slugify(section.title) }))
+    .filter((section) => (activeChip ? section.key === activeChip : true))
     .map((section) => {
       if (!normalizedQuery) return section;
 
@@ -65,6 +71,16 @@ export function MenuPageClient({
       return { ...section, items };
     })
     .filter((section) => section.items.length > 0);
+
+  function handleChip(key: string) {
+    const next = activeChip === key ? null : key;
+    setActiveChip(next);
+    setQuery("");
+    if (next) {
+      const el = document.getElementById(`section-${next}`);
+      el?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
 
   const avgRating =
     content.reviews.reduce((sum, r) => sum + r.rating, 0) /

@@ -28,6 +28,7 @@ export function WinesPageClient({
   uiLabels: Record<string, string>;
   content: RestaurantContent;
 }>) {
+  const [filter, setFilter] = useState<WineTypeFilter>("all");
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query).trim().toLowerCase();
 
@@ -35,6 +36,7 @@ export function WinesPageClient({
     .map((category) => ({
       ...category,
       items: category.items.filter((item) => {
+        if (filter !== "all" && item.type !== filter) return false;
         if (!deferredQuery) return true;
 
         return [item.name, item.region ?? "", item.grape ?? "", item.note ?? "", item.pairing ?? ""]
@@ -44,6 +46,13 @@ export function WinesPageClient({
       }),
     }))
     .filter((category) => category.items.length > 0);
+
+  const filterButtons: Array<{ key: WineTypeFilter; label: string }> = [
+    { key: "all", label: uiLabels.vinosFilterAll ?? localWineText(lang).all },
+    { key: "tinto", label: uiLabels.vinosFilterTinto ?? localWineText(lang).tinto },
+    { key: "blanco", label: uiLabels.vinosFilterBlanco ?? localWineText(lang).blanco },
+    { key: "generoso", label: uiLabels.vinosFilterGeneroso ?? localWineText(lang).generoso },
+  ];
 
   return (
     <div className="pb-16">

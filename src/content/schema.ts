@@ -226,4 +226,5 @@ export type RestaurantContent = {
   contact: ContactPlaceholder;
   legal: LegalPlaceholder;
   google: GoogleBusiness;
+  pressMentions?: PressMention[];
 };

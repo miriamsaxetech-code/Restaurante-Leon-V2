@@ -1,5 +1,6 @@
-import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import type { Locale } from "@/i18n/config";
+import { getRestaurantContent } from "@/content";
 import { HemerotecaPageClient } from "@/components/HemerotecaPageClient";
 
 export function generateStaticParams() {
@@ -17,6 +18,14 @@ export default async function HemerotecaPage({
     params: Promise<{ lang: string }>;
 }) {
     const { lang } = await params;
+    const content = getRestaurantContent(lang as Locale);
 
-    return <HemerotecaPageClient lang={lang as string} />;
+    return (
+        <HemerotecaPageClient
+            lang={lang}
+            pressMentions={content.pressMentions ?? []}
+            brandName={content.site.brandName}
+            cofradeBody={content.cofrade.body}
+        />
+    );
 }

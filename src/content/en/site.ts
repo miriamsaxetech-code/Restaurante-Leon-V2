@@ -1,4 +1,4 @@
-import type { RestaurantContent } from "../schema";
+import type { RestaurantContent, PressMention } from "../schema";
 
 export const enContent: RestaurantContent = {
   site: {
@@ -8,8 +8,8 @@ export const enContent: RestaurantContent = {
   },
   hero: {
     kicker: "Since 1959 · Calle Pan · Plaza Nueva",
-    headline: "Bar León",
-    subline: "Here since 1959. Never moved.",
+    headline: "Granada tradition since 1959",
+    subline: "Homestyle Andalusian cooking in the heart of the Albaicín. Three generations keeping the same flavour alive, right next to Plaza Nueva.",
   },
   barGranada: {
     title: "A bar in Granada",
@@ -17,11 +17,11 @@ export const enContent: RestaurantContent = {
   },
   herencia: {
     title: "Family heritage",
-    body: "Bar León opened in 1959 on Calle Pan, next to Plaza Nueva. Three generations have kept the bar and dining room running. The kitchen works with seasonal produce and local suppliers. The menu changes based on availability. The daily set menu is served Monday to Friday at lunchtime. There is no cocktail list or background music. Service is direct, at the bar and table.",
+    body: "On Calle Pan, just steps from Plaza Nueva, there's a bar where something is always happening. Sometimes it's a freshly prepared tapa. Sometimes it's a conversation that lasts longer than planned. And quite often, it's half of Granada leaning on the bar, putting the world to rights.\n\nThat place is León.\n\nFounded in 1959 by Antonio León, the restaurant has remained in the same spot for three generations, without changing the way things are done. Here, the cooking is traditional: hearty stews, Andalusian classics, tortilla del Sacromonte, homemade flamenquines and rice dishes that taste like Sunday at home.\n\nLeón is also deeply rooted in local life. Known as a meeting place for the city's Holy Week brotherhoods, it's where conversations continue long after the plates are cleared — and where one phrase is often heard: here, there are no customers, only friends.\n\nIf you're visiting Granada, take a seat.\nIf you live here, you already know where we are.",
   },
   cofrade: {
     title: "Holy Week tradition",
-    body: "During Granada's Semana Santa, Bar León offers extended service hours. The venue is just metres from the official procession routes of the main brotherhoods in the city centre. Check Holy Week hours by phone or at the bar.",
+    body: "Restaurante Bar León is woven into Granada's cofradía tradition. Every Holy Week, the bar becomes a meeting point for brotherhoods and visitors who experience the tradition with devotion and warmth. Here, tables are shared, stories cross paths, and a Granada that still beats to the rhythm of its cofradías is celebrated.",
   },
   seo: {
     titleHome: "Bar León — Since 1959 in Granada · Calle Pan, Plaza Nueva",
@@ -157,4 +157,9 @@ export const enContent: RestaurantContent = {
     rating: 4.1,
     reviewCount: 1894,
   },
+  pressMentions: [
+    { title: "Classic Andalusian cooking in old Granada", outlet: "Granada Hoy", url: "", needs_url: true },
+    { title: "Where to eat near Plaza Nueva", outlet: "Ideal", url: "", needs_url: true },
+    { title: "Historic bars of Granada", outlet: "ABC", url: "", needs_url: true },
+  ],
 };
