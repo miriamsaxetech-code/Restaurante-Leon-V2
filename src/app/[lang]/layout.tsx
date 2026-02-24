@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { locales, isValidLocale } from "@/i18n/config";
 import type { Locale } from "@/i18n/config";
+import type { Metadata } from "next";
 import { Inter, Manrope, Playfair_Display } from "next/font/google";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getRestaurantContent } from "@/content";
@@ -27,6 +28,33 @@ const fontHemerotecaDisplay = Manrope({
   display: "swap",
   variable: "--font-hemeroteca-display-next",
 });
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isValidLocale(lang)) return {};
+
+  const content = getRestaurantContent(lang as Locale);
+
+  // SEO Alternates (hreflang)
+  const languages: Record<string, string> = {};
+  locales.forEach((loc) => {
+    languages[loc] = `https://barleon.es/${loc}`;
+  });
+
+  return {
+    title: content.seo.titleHome,
+    description: content.seo.descriptionHome,
+    alternates: {
+      canonical: `https://barleon.es/${lang}`,
+      languages: languages,
+    },
+    openGraph: {
+      title: content.seo.titleHome,
+      description: content.seo.descriptionHome,
+      locale: lang === "es" ? "es_ES" : lang === "en" ? "en_US" : "fr_FR",
+    },
+  };
+}
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));

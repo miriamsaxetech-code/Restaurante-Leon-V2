@@ -50,7 +50,7 @@ export default async function HomePage({
       <section className="relative w-full min-h-[72vh] flex items-center justify-center pt-24 pb-12 px-6">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/photos/optimized/home-hero-215012.webp"
+            src="/photos/optimized/bar-leon-granada-hero.webp"
             alt=""
             fill
             priority
@@ -129,7 +129,7 @@ export default async function HomePage({
             >
               <div className="relative h-48">
                 <Image
-                  src="/photos/optimized/home-raciones-204144.webp"
+                  src="/photos/optimized/raciones-tipicas-granada.webp"
                   alt=""
                   fill
                   sizes="(min-width: 768px) 50vw, 100vw"
@@ -149,7 +149,7 @@ export default async function HomePage({
             >
               <div className="relative h-48">
                 <Image
-                  src="/photos/optimized/home-vinos-203604.webp"
+                  src="/photos/optimized/vinos-bodega-granada.webp"
                   alt=""
                   fill
                   sizes="(min-width: 768px) 50vw, 100vw"

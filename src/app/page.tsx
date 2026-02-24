@@ -20,7 +20,7 @@ export default function SplashPage() {
             {/* Background Image with Overlay */}
             <div className="absolute inset-0 z-0">
                 <Image
-                    src="/photos/optimized/home-hero-215012.webp"
+                    src="/photos/optimized/bar-leon-granada-hero.webp"
                     alt=""
                     fill
                     priority

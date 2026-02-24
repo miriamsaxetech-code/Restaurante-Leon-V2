@@ -96,7 +96,7 @@ export function MenuPageClient({
       <Section wide flushTop className="pt-4 md:pt-6">
         <div className="ui-hero-image mb-6 lg:mb-8">
           <Image
-            src="/photos/optimized/menu-hero-204142.webp"
+            src="/photos/optimized/carta-restaurante-leon-granada.webp"
             alt=""
             fill
             priority
