@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { locales, isValidLocale } from "@/i18n/config";
 import type { Locale } from "@/i18n/config";
+import { Inter, Manrope, Playfair_Display } from "next/font/google";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getRestaurantContent } from "@/content";
 import { getSiteLabels } from "@/content/loaders";
@@ -8,6 +9,24 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BottomActionBar } from "@/components/BottomActionBar";
 import { RestaurantJsonLd } from "@/components/JsonLd";
+
+const fontBody = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-body-next",
+});
+
+const fontDisplay = Playfair_Display({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-display-next",
+});
+
+const fontHemerotecaDisplay = Manrope({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-hemeroteca-display-next",
+});
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -28,7 +47,11 @@ export default async function LangLayout({
   const siteLabels = getSiteLabels(lang as Locale);
 
   return (
-    <html lang={lang} dir={dict.meta.dir}>
+    <html
+      lang={lang}
+      dir={dict.meta.dir}
+      className={`${fontBody.variable} ${fontDisplay.variable} ${fontHemerotecaDisplay.variable}`}
+    >
       <head>
         <RestaurantJsonLd content={content} lang={lang} />
       </head>

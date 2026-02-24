@@ -1,6 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import type { Metadata } from "next";
 import { getRestaurantContent } from "@/content";
+import Image from "next/image";
 import Link from "next/link";
 import { getLocalizedPath } from "@/i18n/routes";
 import { getDayMenu } from "@/content/loaders";
@@ -46,38 +47,28 @@ export default async function HomePage({
     <div className="flex flex-col w-full bg-[var(--color-paper)]">
 
       {/* ── A) HERO ──────────────────────────────────────────── */}
-      <section className="relative w-full min-h-[80vh] flex items-center justify-center pt-24 pb-12 px-6">
+      <section className="relative w-full min-h-[72vh] flex items-center justify-center pt-24 pb-12 px-6">
         <div className="absolute inset-0 z-0">
-          <img src="/photos/set_20260219_215012.jpg" alt="" className="w-full h-full object-cover object-[center_15%]" />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/60" />
+          <Image
+            src="/photos/optimized/home-hero-215012.webp"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[center_15%]"
+          />
+          <div className="absolute inset-0 bg-black/45" />
         </div>
-        <div className="relative z-10 text-center mx-auto flex flex-col items-center max-w-4xl">
-          <p className="text-white/80 text-sm tracking-widest uppercase mb-4 drop-shadow-md">Granada · 1959</p>
-
-          <div className="flex flex-col items-center mb-10">
-            <span className="text-2xl md:text-3xl font-display italic text-white/90 drop-shadow-lg mb-1">Restaurante Bar</span>
-            <h1 className="ui-title text-white text-6xl md:text-[7rem] leading-none tracking-tight drop-shadow-2xl uppercase">
+        <div className="relative z-10 mx-auto max-w-4xl text-center">
+          <div className="flex flex-col items-center mb-8">
+            <span className="text-2xl md:text-3xl font-display italic text-white/90 drop-shadow-lg mb-2">Restaurante Bar</span>
+            <h1 className="ui-title text-white text-7xl md:text-[9rem] leading-[0.8] tracking-tight drop-shadow-2xl uppercase">
               LEÓN
             </h1>
           </div>
-
-          <div className="flex flex-wrap justify-center gap-3 w-full">
-            <Link href={`${getLocalizedPath(lang as Locale, "menu")}#menu-daily`} className="ui-btn-outline border-white/70 text-white hover:bg-white/20 px-6 py-2.5 text-sm uppercase tracking-wider bg-black/20 backdrop-blur-sm">
-              Menú del día
-            </Link>
-            <Link href={getLocalizedPath(lang as Locale, "menu")} className="ui-btn-outline border-white/70 text-white hover:bg-white/20 px-6 py-2.5 text-sm uppercase tracking-wider bg-black/20 backdrop-blur-sm">
-              Carta
-            </Link>
-            <Link href={getLocalizedPath(lang as Locale, "vinos")} className="ui-btn-outline border-white/70 text-white hover:bg-white/20 px-6 py-2.5 text-sm uppercase tracking-wider bg-black/20 backdrop-blur-sm">
-              Vinos
-            </Link>
-            <Link href={getLocalizedPath(lang as Locale, "menu")} className="ui-btn-outline border-white/70 text-white hover:bg-white/20 px-6 py-2.5 text-sm uppercase tracking-wider bg-black/20 backdrop-blur-sm">
-              Cervezas
-            </Link>
-            <Link href={getLocalizedPath(lang as Locale, "menu")} className="ui-btn-outline border-white/70 text-white hover:bg-white/20 px-6 py-2.5 text-sm uppercase tracking-wider bg-black/20 backdrop-blur-sm">
-              Otras bebidas
-            </Link>
-          </div>
+          <p className="mx-auto max-w-2xl text-white/90 text-base md:text-xl leading-relaxed font-medium">
+            {content.hero.subline}
+          </p>
         </div>
       </section>
 
@@ -96,31 +87,31 @@ export default async function HomePage({
       {/* ── B) MENÚ DEL DÍA ─────────────────────────────────── */}
       <section className="ui-section bg-[var(--color-paper-warm)]">
         <Container>
-          <div className="max-w-2xl mx-auto">
-            <h2 className="ui-title ui-title--lg text-center mb-2">{dayMenu.label}</h2>
-            <p className="text-center text-sm text-[var(--color-ink-muted)] mb-8">{dayMenu.availabilityNote}</p>
-
-            <div className="bg-white rounded-xl border border-[var(--color-border)] p-6 md:p-8 shadow-sm">
-              <p className="text-3xl font-display font-bold text-[var(--color-ink)] mb-6">
-                {dayMenu.priceEUR.toFixed(2).replace(".", ",")}€
+          <div className="max-w-2xl mx-auto border-y border-[var(--color-border)] py-8 md:py-10">
+            <h2 className="ui-title ui-title--lg text-center">{dayMenu.label}</h2>
+            <p className="text-center text-sm text-[var(--color-ink-muted)] mt-2">{dayMenu.availabilityNote}</p>
+            {dayMenu.includes?.length ? (
+              <p className="text-center text-xs uppercase tracking-[0.12em] text-[var(--color-ink-subtle)] mt-3">
+                {dayMenu.includes.join(" · ")}
               </p>
+            ) : null}
 
-              <ul className="space-y-5">
-                {dayMenu.sections.map((section, idx) => (
-                  <li key={section.title} className="flex gap-3">
-                    <span className="material-symbols-outlined text-[var(--color-burgundy)] text-lg shrink-0 mt-0.5" aria-hidden="true">
-                      {idx === 0 ? "restaurant" : idx === 1 ? "room_service" : "icecream"}
-                    </span>
-                    <div>
-                      <p className="font-bold text-sm text-[var(--color-ink)]">{section.title}</p>
-                      <p className="text-sm text-[var(--color-ink-muted)] leading-snug mt-0.5">{section.items.join(" · ")}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+            <p className="text-center font-display text-[3rem] md:text-[3.75rem] leading-none text-[var(--color-ink)] mt-6">
+              {dayMenu.priceEUR.toFixed(2).replace(".", ",")} €
+            </p>
 
-              <Link href={getLocalizedPath(lang as Locale, "menu")} className="ui-btn-outline w-full justify-center mt-8">
-                {t.ctaViewFullMenu}
+            <div className="mt-8 space-y-6">
+              {dayMenu.sections.map((section) => (
+                <div key={section.title} className="text-center">
+                  <p className="text-xs uppercase tracking-[0.14em] text-[var(--color-burgundy)]">{section.title}</p>
+                  <p className="mt-2 text-[var(--color-ink-muted)] leading-relaxed">{section.items.join(" · ")}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8 text-center">
+              <Link href={getLocalizedPath(lang as Locale, "menu")} className="text-sm font-medium text-[var(--color-burgundy)] hover:underline">
+                {t.ctaViewFullMenu} →
               </Link>
             </div>
           </div>
@@ -134,10 +125,16 @@ export default async function HomePage({
             {/* Raciones card */}
             <Link
               href={getLocalizedPath(lang as Locale, "menu")}
-              className="group block rounded-xl border border-[var(--color-border)] overflow-hidden hover:shadow-md transition-shadow no-underline"
+              className="group block rounded-md border border-[var(--color-border)] overflow-hidden no-underline"
             >
               <div className="relative h-48">
-                <img src="/photos/set_20260219_204144.jpg" alt="" className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+                <Image
+                  src="/photos/optimized/home-raciones-204144.webp"
+                  alt=""
+                  fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="object-cover"
+                />
               </div>
               <div className="p-5">
                 <h3 className="font-bold text-base text-[var(--color-ink)] mb-1">{t.sharedPlatesTitle}</h3>
@@ -148,10 +145,16 @@ export default async function HomePage({
             {/* Vinos card */}
             <Link
               href={getLocalizedPath(lang as Locale, "vinos")}
-              className="group block rounded-xl border border-[var(--color-border)] overflow-hidden hover:shadow-md transition-shadow no-underline"
+              className="group block rounded-md border border-[var(--color-border)] overflow-hidden no-underline"
             >
               <div className="relative h-48">
-                <img src="/photos/set_20260219_203604.jpg" alt="" className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+                <Image
+                  src="/photos/optimized/home-vinos-203604.webp"
+                  alt=""
+                  fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="object-cover"
+                />
               </div>
               <div className="p-5">
                 <h3 className="font-bold text-base text-[var(--color-ink)] mb-1">{t.recommendedWinesTitle}</h3>
