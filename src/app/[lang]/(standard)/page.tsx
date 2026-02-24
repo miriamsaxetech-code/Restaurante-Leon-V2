@@ -48,29 +48,35 @@ export default async function HomePage({
       {/* ── A) HERO ──────────────────────────────────────────── */}
       <section className="relative w-full min-h-[80vh] flex items-center justify-center pt-24 pb-12 px-6">
         <div className="absolute inset-0 z-0">
-          <img src="/photos/set_20260219_215012.jpg" alt="" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-black/60" />
+          <img src="/photos/set_20260219_215012.jpg" alt="" className="w-full h-full object-cover object-[center_15%]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/60" />
         </div>
-        <div className="relative z-10 text-center max-w-2xl mx-auto flex flex-col items-center">
-          <p className="text-white/70 text-sm tracking-widest uppercase mb-4">{content.hero.kicker}</p>
-          <h1 className="ui-title text-white text-4xl md:text-6xl tracking-tight mb-4 drop-shadow-xl">
-            {content.hero.headline}
-          </h1>
-          <p className="text-white/85 text-lg md:text-xl mb-10 max-w-lg leading-relaxed whitespace-pre-line">
-            {content.hero.subline}
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-            <Link href={getLocalizedPath(lang as Locale, "menu")} className="ui-btn justify-center px-8 py-3.5 w-full sm:w-auto">
-              {t.ctaCarta}
+        <div className="relative z-10 text-center mx-auto flex flex-col items-center max-w-4xl">
+          <p className="text-white/80 text-sm tracking-widest uppercase mb-4 drop-shadow-md">Granada · 1959</p>
+
+          <div className="flex flex-col items-center mb-10">
+            <span className="text-2xl md:text-3xl font-display italic text-white/90 drop-shadow-lg mb-1">Restaurante Bar</span>
+            <h1 className="ui-title text-white text-6xl md:text-[7rem] leading-none tracking-tight drop-shadow-2xl uppercase">
+              LEÓN
+            </h1>
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-3 w-full">
+            <Link href={`${getLocalizedPath(lang as Locale, "menu")}#menu-daily`} className="ui-btn-outline border-white/70 text-white hover:bg-white/20 px-6 py-2.5 text-sm uppercase tracking-wider bg-black/20 backdrop-blur-sm">
+              Menú del día
             </Link>
-            <a
-              href={content.contact.mapUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ui-btn-outline border-white/60 text-white hover:bg-white/10 justify-center px-8 py-3.5 w-full sm:w-auto"
-            >
-              {t.ctaLlegar}
-            </a>
+            <Link href={getLocalizedPath(lang as Locale, "menu")} className="ui-btn-outline border-white/70 text-white hover:bg-white/20 px-6 py-2.5 text-sm uppercase tracking-wider bg-black/20 backdrop-blur-sm">
+              Carta
+            </Link>
+            <Link href={getLocalizedPath(lang as Locale, "vinos")} className="ui-btn-outline border-white/70 text-white hover:bg-white/20 px-6 py-2.5 text-sm uppercase tracking-wider bg-black/20 backdrop-blur-sm">
+              Vinos
+            </Link>
+            <Link href={getLocalizedPath(lang as Locale, "menu")} className="ui-btn-outline border-white/70 text-white hover:bg-white/20 px-6 py-2.5 text-sm uppercase tracking-wider bg-black/20 backdrop-blur-sm">
+              Cervezas
+            </Link>
+            <Link href={getLocalizedPath(lang as Locale, "menu")} className="ui-btn-outline border-white/70 text-white hover:bg-white/20 px-6 py-2.5 text-sm uppercase tracking-wider bg-black/20 backdrop-blur-sm">
+              Otras bebidas
+            </Link>
           </div>
         </div>
       </section>
