@@ -40,8 +40,8 @@ export default async function ContactoPage({
         <div>
           <dt style={{ fontWeight: 500 }}>{dict.contacto.phone}</dt>
           <dd className="ui-muted" style={{ margin: 0 }}>
-            <a href={`tel:${content.contact.phone.replace(/\s+/g, "")}`} style={{ color: "var(--color-burgundy)" }}>
-              {content.contact.phone}
+            <a href={`tel:${content.contact.phoneHref}`} style={{ color: "var(--color-burgundy)" }}>
+              {content.contact.phoneDisplay}
             </a>
           </dd>
         </div>

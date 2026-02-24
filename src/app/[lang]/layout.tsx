@@ -52,6 +52,14 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       title: content.seo.titleHome,
       description: content.seo.descriptionHome,
       locale: lang === "es" ? "es_ES" : lang === "en" ? "en_US" : "fr_FR",
+      images: [
+        {
+          url: "/og-image.jpg",
+          width: 1200,
+          height: 630,
+          alt: "Bar León - Desde 1959 en Granada",
+        },
+      ],
     },
   };
 }
@@ -82,6 +90,15 @@ export default async function LangLayout({
     >
       <head>
         <RestaurantJsonLd content={content} lang={lang} />
+        {/*
+          TODO: Cloudflare Web Analytics
+          Añade tu token de Cloudflare en data-cf-beacon cambiando "YOUR_TOKEN_HERE"
+        */}
+        <script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "YOUR_TOKEN_HERE"}'
+        ></script>
       </head>
       <body className="bg-background-light text-secondary font-sans antialiased selection:bg-primary selection:text-white flex flex-col min-h-screen">
         <a href="#main" className="ui-skip-link">
@@ -100,6 +117,7 @@ export default async function LangLayout({
           contact={{
             phoneHref: content.contact.phoneHref,
             mapUrl: content.contact.mapUrl,
+            callLabel: content.contact.callLabel,
           }}
         />
         <Footer contact={content.contact} lang={lang as Locale} />

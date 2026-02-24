@@ -1,6 +1,7 @@
 import type { Locale } from "@/i18n/config";
-import type { V1MenuSection, WineCategory, DayMenuJSON } from "./schema";
+import type { ContactPlaceholder, ReviewPlaceholder, V1MenuSection, WineCategory, DayMenuJSON } from "./schema";
 import { labels } from "@/i18n/labels";
+import esSiteData from "./data/site.es.json";
 
 /* ── Menu loader ──────────────────────────────────────────────────── */
 
@@ -36,8 +37,74 @@ export async function getWines(lang: Locale): Promise<WineCategory[]> {
 
 /* ── Day-menu loader ──────────────────────────────────────────────── */
 
+type MigrableDayMenuES = {
+  meta: {
+    label: string;
+    priceEUR: number;
+    availabilityNote: string;
+    includes?: string[];
+    aside?: string;
+  };
+  ids: {
+    menu: string;
+    sections: string[];
+  };
+  active: {
+    enabled: boolean;
+    sections: string[];
+    items?: Record<string, string[]>;
+  };
+  sections: Array<{
+    id: string;
+    title: string;
+    items: Array<{ id: string; label: string }>;
+  }>;
+  updatedAt: string;
+};
+
+function normalizeMigrableDayMenu(data: MigrableDayMenuES): DayMenuJSON {
+  const activeSectionIds = new Set(data.active.sections);
+  const orderedSections = data.ids.sections
+    .map((sectionId) => data.sections.find((section) => section.id === sectionId))
+    .filter(Boolean) as MigrableDayMenuES["sections"];
+
+  const sections = orderedSections
+    .filter((section) => activeSectionIds.has(section.id))
+    .map((section) => {
+      const activeItems = new Set(data.active.items?.[section.id] ?? section.items.map((item) => item.id));
+      return {
+        title: section.title,
+        items: section.items.filter((item) => activeItems.has(item.id)).map((item) => item.label),
+      };
+    })
+    .filter((section) => section.items.length > 0);
+
+  if (!data.active.enabled) {
+    return {
+      label: data.meta.label,
+      priceEUR: data.meta.priceEUR,
+      availabilityNote: data.meta.availabilityNote,
+      includes: data.meta.includes ?? [],
+      aside: data.meta.aside ?? "",
+      sections: [],
+    };
+  }
+
+  return {
+    label: data.meta.label,
+    priceEUR: data.meta.priceEUR,
+    availabilityNote: data.meta.availabilityNote,
+    includes: data.meta.includes ?? [],
+    aside: data.meta.aside ?? "",
+    sections,
+  };
+}
+
 const dayMenuByLocale: Record<string, () => Promise<DayMenuJSON>> = {
-  es: () => import("./data/daymenu.es.json").then((m) => m.default as DayMenuJSON),
+  es: () =>
+    import("./data/menu-del-dia.es.json")
+      .then((m) => m.default as MigrableDayMenuES)
+      .then(normalizeMigrableDayMenu),
   en: () => import("./data/daymenu.en.json").then((m) => m.default as DayMenuJSON),
   fr: () => import("./data/daymenu.fr.json").then((m) => m.default as DayMenuJSON),
 };
@@ -45,6 +112,45 @@ const dayMenuByLocale: Record<string, () => Promise<DayMenuJSON>> = {
 export async function getDayMenu(lang: Locale): Promise<DayMenuJSON> {
   const loader = dayMenuByLocale[lang] ?? dayMenuByLocale.es;
   return loader();
+}
+
+/* ── Migrable site data loader (ES operational content) ─────────── */
+
+export type SiteOperationalESJSON = {
+  address: {
+    full: string;
+    lines: string[];
+    city: string;
+    postalCode: string;
+  };
+  phoneTel: string;
+  phoneDisplay: string;
+  label: string;
+  hours: Array<{ days: string; hours: string }>;
+  reviewsFeatured: ReviewPlaceholder[];
+  updatedAt: string;
+};
+
+export function getSiteOperationalES(): SiteOperationalESJSON {
+  return esSiteData as SiteOperationalESJSON;
+}
+
+export function buildEsContactOverrides(
+  base: ContactPlaceholder,
+  siteData: SiteOperationalESJSON = getSiteOperationalES(),
+): ContactPlaceholder {
+  return {
+    ...base,
+    address: siteData.address.full,
+    addressLines: siteData.address.lines,
+    city: siteData.address.city,
+    postalCode: siteData.address.postalCode,
+    phone: siteData.phoneDisplay,
+    phoneDisplay: siteData.phoneDisplay,
+    phoneHref: siteData.phoneTel,
+    callLabel: siteData.label,
+    hours: siteData.hours,
+  };
 }
 
 /* ── Enrichments loader ──────────────────────────────────────────── */
@@ -64,6 +170,34 @@ const enrichmentsByLocale: Record<string, () => Promise<EnrichmentsJSON>> = {
 export async function getEnrichments(lang: Locale): Promise<EnrichmentsJSON> {
   const loader = enrichmentsByLocale[lang] ?? enrichmentsByLocale.es;
   return loader();
+}
+
+/* ── Pairings loader ──────────────────────────────────────────────── */
+
+export type PairingDrink = {
+  name: string;
+  type: "vino" | "generoso" | "cerveza" | "vermut";
+  notes: string;
+  region?: string;
+  grape?: string;
+  price: string;
+  serving: string;
+};
+
+export type PairingEntry = {
+  recommendations: string[];
+  why: Record<string, string>;
+};
+
+export type PairingsJSON = {
+  drinks: Record<string, PairingDrink>;
+  pairings: Record<string, PairingEntry>;
+  labels: Record<string, Record<string, string>>;
+};
+
+export async function getPairings(): Promise<PairingsJSON> {
+  const data = await import("./data/pairings.json");
+  return data.default as PairingsJSON;
 }
 
 /* ── Labels loader ────────────────────────────────────────────────── */

@@ -1,4 +1,5 @@
 import type { RestaurantContent, PressMention } from "../schema";
+import { buildLocalizedGallery } from "../images";
 
 export const enContent: RestaurantContent = {
   site: {
@@ -115,14 +116,7 @@ export const enContent: RestaurantContent = {
   ],
   gallery: {
     title: "Gallery",
-    images: [
-      { src: "/photos/set_20260219_215021.jpg", title: "Bar", alt: "Bar counter at Bar León", note: "Interior view" },
-      { src: "/photos/set_20260219_205429.jpg", title: "Dining room", alt: "Tables in the dining room", note: "Main room" },
-      { src: "/photos/set_20260219_203757.jpg", title: "Tapas of the day", alt: "Tapas dish of the day", note: "Lunch service" },
-      { src: "/photos/set_20260219_205428.jpg", title: "Front facade", alt: "Exterior facade of the venue", note: "Entrance" },
-      { src: "/photos/set_20260219_203604.jpg", title: "Wine by the glass", alt: "Glass of wine at the bar", note: "Bar service" },
-      { src: "/photos/set_20260219_215012.jpg", title: "Kitchen pass", alt: "Kitchen pass with plates", note: "Dish dispatch" },
-    ],
+    images: buildLocalizedGallery("en"),
   },
   contact: {
     address: "C. Pan, 1, Albaicín, 18010 Granada, España",

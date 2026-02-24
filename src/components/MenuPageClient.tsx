@@ -4,6 +4,8 @@ import { useDeferredValue, useState } from "react";
 import Image from "next/image";
 import type { Locale } from "@/i18n/config";
 import type { DayMenuJSON, RestaurantContent, V1MenuSection, V1MenuItem } from "@/content/schema";
+import { getImageAlt, getImageAsset, imageCollections } from "@/content/images";
+import type { PairingsJSON } from "@/content/loaders";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
 
@@ -33,6 +35,7 @@ export function MenuPageClient({
   menuSections,
   dayMenu,
   uiLabels,
+  pairings,
 }: {
   dict: Dict;
   content: RestaurantContent;
@@ -40,6 +43,7 @@ export function MenuPageClient({
   menuSections: V1MenuSection[];
   dayMenu: DayMenuJSON;
   uiLabels: Record<string, string>;
+  pairings?: PairingsJSON;
 }) {
   const [activeChip, setActiveChip] = useState<string | null>(null);
   const [query, setQuery] = useState("");
@@ -90,14 +94,17 @@ export function MenuPageClient({
   const avgRating =
     content.reviews.reduce((sum, r) => sum + r.rating, 0) /
     content.reviews.length;
+  const menuHero = getImageAsset(imageCollections.menu.hero);
+
+  const pairingLabels = pairings?.labels[lang] ?? pairings?.labels.es;
 
   return (
     <div className="pb-16">
       <Section wide flushTop className="pt-4 md:pt-6">
         <div className="ui-hero-image mb-6 lg:mb-8">
           <Image
-            src="/photos/optimized/carta-restaurante-leon-granada.webp"
-            alt=""
+            src={menuHero.src}
+            alt={getImageAlt(imageCollections.menu.hero, lang)}
             fill
             priority
             sizes="100vw"
@@ -198,7 +205,14 @@ export function MenuPageClient({
                 <ul className="m-0 list-none space-y-3 p-0">
                   {section.items.map((item) => (
                     <li key={`${section.key}-${item.name}`}>
-                      <MenuItemRow item={item} lang={lang} menuDict={menuDict} uiLabels={uiLabels} />
+                      <MenuItemRow
+                        item={item}
+                        lang={lang}
+                        menuDict={menuDict}
+                        uiLabels={uiLabels}
+                        pairings={pairings}
+                        pairingLabels={pairingLabels}
+                      />
                     </li>
                   ))}
                 </ul>
@@ -220,29 +234,42 @@ function DailyBlock({ title, items }: { title: string; items: string[] }) {
   );
 }
 
+const TYPE_ICONS: Record<string, string> = {
+  vino: "\uD83C\uDF77",
+  generoso: "\uD83E\uDD43",
+  cerveza: "\uD83C\uDF7A",
+  vermut: "\uD83C\uDF78",
+};
+
 function MenuItemRow({
   item,
   lang,
   menuDict,
   uiLabels,
+  pairings,
+  pairingLabels,
 }: Readonly<{
   item: V1MenuItem;
   lang: Locale;
   menuDict: Dict["menu"];
   uiLabels: Record<string, string>;
+  pairings?: PairingsJSON;
+  pairingLabels?: Record<string, string>;
 }>) {
   const prices = getPriceLines(item, uiLabels);
+  const pairing = pairings?.pairings[item.name];
+  const hasPairing = pairing && pairing.recommendations.length > 0;
 
   return (
     <article className="ui-menu-row group">
-      <div className="flex-1">
-        <h3 className="m-0 text-xl font-display font-bold text-[var(--color-ink)] group-hover:text-[var(--color-burgundy)] transition-colors">
+      <div className="flex-1 min-w-0">
+        <h3 className="m-0 text-xl font-display font-bold text-[var(--color-ink)] group-hover:text-[var(--color-burgundy)] transition-colors break-words">
           {item.name}
         </h3>
 
         {item.description ? (
           <p className="ui-copy text-sm leading-snug italic opacity-90 mt-1">
-            "{formatMenuText(item.description, "description", uiLabels)}"
+            {formatMenuText(item.description, "description", uiLabels)}
           </p>
         ) : null}
 
@@ -260,6 +287,46 @@ function MenuItemRow({
               </span>
             ))}
           </div>
+        ) : null}
+
+        {hasPairing && pairings && pairingLabels ? (
+          <details className="mt-3 border border-[var(--color-border)] rounded-sm overflow-hidden">
+            <summary className="cursor-pointer list-none px-3 py-2 text-xs font-semibold tracking-wide text-[var(--color-burgundy)] bg-[var(--color-paper-warm)] hover:bg-[var(--color-border)]/30 transition-colors select-none flex items-center gap-2">
+              <span className="text-sm" aria-hidden="true">{TYPE_ICONS.vino}</span>
+              {pairingLabels.pairingTitle}
+            </summary>
+            <div className="px-3 py-3 space-y-2 bg-white">
+              {pairing.recommendations.map((drinkId) => {
+                const drink = pairings.drinks[drinkId];
+                if (!drink) return null;
+                const typeLabel = pairingLabels[drink.type === "generoso" ? "sherry" : drink.type === "vino" ? "wine" : drink.type === "cerveza" ? "beer" : "vermouth"] ?? drink.type;
+                const why = pairing.why[drinkId];
+                return (
+                  <div key={drinkId} className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3 py-1.5 border-b border-[var(--color-border)] last:border-0">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-ink-subtle)]">{typeLabel}</span>
+                        <span className="font-display font-bold text-sm text-[var(--color-ink)]">{drink.name}</span>
+                      </div>
+                      <p className="text-xs text-[var(--color-ink-muted)] mt-0.5 leading-relaxed">
+                        {drink.notes}
+                        {drink.region ? ` · ${drink.region}` : ""}
+                      </p>
+                      {why ? (
+                        <p className="text-xs text-[var(--color-burgundy)] mt-0.5 italic">{why}</p>
+                      ) : null}
+                    </div>
+                    <span className="text-sm font-bold text-[var(--color-burgundy)] whitespace-nowrap shrink-0">
+                      {drink.price}
+                      <span className="text-[0.65rem] font-normal text-[var(--color-ink-subtle)] ml-1">
+                        /{pairingLabels[drink.serving] ?? drink.serving}
+                      </span>
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </details>
         ) : null}
       </div>
 

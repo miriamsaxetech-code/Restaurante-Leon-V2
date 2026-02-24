@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import type { PressMention } from "@/content/schema";
+import { getImageAlt, getImageAsset, imageCollections } from "@/content/images";
 
 type HemerotecaProps = {
     lang: string;
@@ -10,12 +12,24 @@ type HemerotecaProps = {
 };
 
 export function HemerotecaPageClient({ lang, pressMentions, brandName, cofradeBody }: HemerotecaProps) {
+    const heroKey = imageCollections.hemeroteca.hero;
+    const heroImage = getImageAsset(heroKey);
+    const stripKeys = imageCollections.hemeroteca.strip;
+
     return (
         <div className="w-full min-h-screen flex flex-col bg-background-light dark:bg-background-dark font-hemeroteca-display text-slate-900 dark:text-slate-100 overflow-x-hidden">
             <div className="relative w-full flex-1 flex flex-col max-w-md mx-auto shadow-2xl overflow-hidden bg-background-dark">
                 {/* Hero */}
                 <div className="relative w-full h-[60vh] min-h-[480px] flex flex-col justify-end p-6 overflow-hidden">
-                    <div className="absolute inset-0 z-0 bg-cover bg-center" style={{ backgroundImage: "url('/photos/set_20260219_215021.jpg')" }}>
+                    <div className="absolute inset-0 z-0">
+                        <Image
+                            src={heroImage.src}
+                            alt={getImageAlt(heroKey, lang)}
+                            fill
+                            priority
+                            sizes="(max-width: 768px) 100vw, 28rem"
+                            className="object-cover object-center"
+                        />
                         <div className="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/60 to-background-dark/30 mix-blend-multiply"></div>
                         <div className="absolute inset-0 bg-gradient-to-t from-background-dark to-transparent"></div>
                     </div>
@@ -28,6 +42,25 @@ export function HemerotecaPageClient({ lang, pressMentions, brandName, cofradeBo
                 {/* Intro — cofrade body from content */}
                 <section className="px-8 py-10 text-center relative bg-background-dark">
                     <p className="text-slate-300 leading-relaxed font-light text-base">{cofradeBody}</p>
+                </section>
+
+                <section className="px-4 pb-6 bg-background-dark">
+                    <div className="grid grid-cols-3 gap-2">
+                        {stripKeys.map((key) => {
+                            const image = getImageAsset(key);
+                            return (
+                                <div key={key} className="relative aspect-[4/5] overflow-hidden rounded-sm border border-gold/15">
+                                    <Image
+                                        src={image.src}
+                                        alt={getImageAlt(key, lang)}
+                                        fill
+                                        sizes="(max-width: 768px) 31vw, 8rem"
+                                        className="object-cover object-center"
+                                    />
+                                </div>
+                            );
+                        })}
+                    </div>
                 </section>
 
                 {/* Press mentions */}

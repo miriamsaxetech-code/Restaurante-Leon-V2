@@ -6,6 +6,7 @@ import { getLocalizedPath } from "@/i18n/routes";
 
 export function Footer({ contact, lang }: { contact: ContactPlaceholder; lang: Locale }) {
   const t = footerTranslations(lang);
+  const contactCtaLabel = contact.callLabel ?? t.contactCta;
 
   return (
     <footer className="w-full bg-[#1A1112] text-white pt-12 pb-8 border-t border-white/5">
@@ -16,7 +17,7 @@ export function Footer({ contact, lang }: { contact: ContactPlaceholder; lang: L
           <div className="space-y-4 max-w-sm">
             <Link href={getLocalizedPath(lang, "home")} className="inline-flex flex-col items-start gap-0 no-underline group">
               <div className="flex items-center gap-3">
-                <img src="/brand/lion-logo.jpg" alt="" className="h-10 w-auto opacity-70 grayscale contrast-125" />
+                <span aria-hidden="true" className="ui-logo-mark ui-logo-mark--light h-10 w-8 opacity-80" />
                 <span className="font-display font-bold text-xl tracking-tight text-white group-hover:text-[var(--color-gold)] transition-colors">Bar León</span>
               </div>
               <span className="text-[9px] tracking-[0.14em] text-white/30 uppercase mt-2">Granada · Desde 1959</span>
@@ -37,6 +38,24 @@ export function Footer({ contact, lang }: { contact: ContactPlaceholder; lang: L
               <a href={`tel:${contact.phoneHref}`} className="block text-sm text-white/60 hover:text-white no-underline transition-colors">
                 {contact.phoneDisplay}
               </a>
+              <div className="flex flex-wrap gap-2 mt-3">
+                <a
+                  href={`tel:${contact.phoneHref}`}
+                  className="inline-flex items-center justify-center gap-2 border border-[var(--color-gold)]/40 bg-[var(--color-gold)]/10 px-4 py-2.5 text-xs font-bold tracking-[0.08em] text-[var(--color-gold)] no-underline transition-colors hover:bg-[var(--color-gold)]/20"
+                >
+                  <PhoneIcon />
+                  {contactCtaLabel}
+                </a>
+                <a
+                  href={contact.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 border border-white/15 px-4 py-2.5 text-xs tracking-[0.08em] text-white/70 no-underline transition-colors hover:border-white/40 hover:text-white"
+                >
+                  <MapIcon />
+                  {t.directions}
+                </a>
+              </div>
             </div>
           </div>
 
@@ -44,7 +63,7 @@ export function Footer({ contact, lang }: { contact: ContactPlaceholder; lang: L
           <div className="min-w-[150px] hidden md:block">
             <h4 className="text-[0.65rem] font-bold uppercase tracking-widest text-[var(--color-gold)] mb-4">{t.hoursTitle}</h4>
             <div className="space-y-1.5">
-              {contact.hours.slice(0, 3).map((h) => (
+              {contact.hours.map((h) => (
                 <div key={h.days} className="flex justify-between text-xs">
                   <span className="text-white/30">{h.days}</span>
                   <span className="text-white/60">{h.hours}</span>
@@ -102,6 +121,8 @@ function footerTranslations(lang: Locale) {
       tagline: "Tradición, cocina andaluza y corazón granadino desde 1959. Tu casa en la calle Pan.",
       navTitle: "Explorar",
       contactTitle: "Contacto",
+      contactCta: "Llamar",
+      directions: "Cómo llegar",
       hoursTitle: "Horario",
       menu: "La Carta",
       wines: "Vinos",
@@ -115,6 +136,8 @@ function footerTranslations(lang: Locale) {
       tagline: "Tradition, Andalusian cuisine, and Granada heart since 1959. Your home on Calle Pan.",
       navTitle: "Explore",
       contactTitle: "Contact",
+      contactCta: "Call",
+      directions: "Directions",
       hoursTitle: "Hours",
       menu: "Menu",
       wines: "Wines",
@@ -128,6 +151,7 @@ function footerTranslations(lang: Locale) {
       tagline: "Tradition, cuisine andalouse et cœur grenadin depuis 1959. Votre maison rue Pan.",
       navTitle: "Explorer",
       contactTitle: "Contact",
+      contactCta: "Contacter",
       hoursTitle: "Horaires",
       menu: "La Carte",
       wines: "Vins",

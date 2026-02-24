@@ -5,26 +5,127 @@
       "items": [
         {
           "name": "Tortilla del Sacromonte",
-          "description": "Recette traditionnelle de Grenade",
-          "explain": "Omelette de Grenade avec abats (cervelle et ris) et légumes.",
+          "description": "Recette traditionnelle de Grenade avec abats (cervelle et ris), jambon et petits pois.",
           "price": "10,00 €",
           "featured": true,
-          "ingredients": "œufs, cervelle, criadillas, jambon, petits pois"
+          "ingredients": "œufs, cervelle, ris, jambon, petits pois",
+          "allergens": ["egg"]
+        },
+        {
+          "name": "Fèves au jambon ibérique et œuf frit",
+          "price": "13,00 €",
+          "featured": true,
+          "ingredients": "fèves, jambon ibérique, œuf, huile d'olive, ail",
+          "allergens": ["egg"]
+        },
+        {
+          "name": "Salade de tomates assaisonnée",
+          "price": "7,50 €",
+          "featured": true,
+          "ingredients": "tomate, oignon nouveau, huile d'olive, sel"
+        },
+        {
+          "name": "Salade russe",
+          "prices": {
+            "media": "5,50 €",
+            "racion": "8,00 €"
+          },
+          "featured": true,
+          "ingredients": "pomme de terre, carotte, petits pois, mayonnaise, crevettes",
+          "allergens": ["egg", "crustacean"]
         },
         {
           "name": "Rognons au Xérès",
-          "description": "Ragoût classique andalou",
-          "explain": "Rognons sautés, sauce au Xérès.",
-          "price": "9,50 €",
+          "description": "Rognons sautés en sauce au Xérès.",
+          "prices": {
+            "media": "9,00 €",
+            "racion": "12,50 €"
+          },
           "featured": true,
           "ingredients": "rognons, vin de Xérès, oignon, ail, huile d'olive"
         },
         {
-          "name": "Flamenquín",
-          "description": "Jambon et longe de porc panée",
-          "price": "8,50 €",
+          "name": "Tripes",
+          "description": "Ragoût de tripes avec chorizo, boudin noir et pois chiches.",
+          "prices": {
+            "media": "7,50 €",
+            "racion": "10,00 €"
+          },
           "featured": true,
-          "ingredients": "longe de porc, jambon, farine, œuf, chapelure"
+          "ingredients": "tripes de bœuf, chorizo, boudin noir, paprika, pois chiches",
+          "allergens": ["gluten"]
+        },
+        {
+          "name": "Ris de veau",
+          "description": "Abats traditionnels, panés ou sautés.",
+          "prices": {
+            "media": "7,50 €",
+            "racion": "10,00 €"
+          },
+          "featured": true,
+          "ingredients": "ris de veau, ail, persil, huile d'olive",
+          "allergens": ["gluten", "egg"]
+        },
+        {
+          "name": "Cervelle",
+          "description": "Abats traditionnels, panés et frits.",
+          "prices": {
+            "media": "7,50 €",
+            "racion": "10,00 €"
+          },
+          "featured": true,
+          "ingredients": "cervelle, farine, œuf, huile d'olive, citron",
+          "allergens": ["gluten", "egg"]
+        },
+        {
+          "name": "Venaison en ragoût",
+          "description": "Cerf en adobo traditionnel, mijoté lentement.",
+          "prices": {
+            "media": "10,50 €",
+            "racion": "13,50 €"
+          },
+          "featured": true,
+          "ingredients": "viande de cerf, oignon, vin rouge, laurier, poivre"
+        },
+        {
+          "name": "Cordobés (bœuf braisé)",
+          "description": "Bœuf braisé en sauce de Cordoue.",
+          "prices": {
+            "media": "9,00 €",
+            "racion": "12,50 €"
+          },
+          "featured": true,
+          "ingredients": "porc, oignon, ail, vin, épices"
+        }
+      ]
+    },
+    {
+      "title": "Soupes et plats à la cuillère",
+      "items": [
+        {
+          "name": "Soupe de fruits de mer",
+          "price": "6,50 €",
+          "ingredients": "bouillon de poisson, fruits de mer, tomate, ail, riz"
+        },
+        {
+          "name": "Soupe de picadillo",
+          "price": "5,00 €",
+          "ingredients": "bouillon de volaille, jambon, œuf, pain, menthe"
+        },
+        {
+          "name": "Soupe à l'ail",
+          "price": "6,00 €",
+          "ingredients": "pain, ail, paprika, bouillon, œuf"
+        },
+        {
+          "name": "Soupe sévillane",
+          "price": "7,00 €",
+          "ingredients": "bouillon, poulet, jambon, riz, légumes"
+        },
+        {
+          "name": "Consommé au Xérès",
+          "price": "5,00 €",
+          "ingredients": "bouillon de volaille, vin de Xérès, sel"
         }
       ]
     },
@@ -73,31 +174,6 @@
           "name": "Gaspacho andalou",
           "price": "4,50 €",
           "ingredients": "tomate, concombre, poivron, ail, pain, huile d'olive"
-        },
-        {
-          "name": "Soupe de fruits de mer",
-          "price": "6,50 €",
-          "ingredients": "bouillon de poisson, fruits de mer, tomate, ail, riz"
-        },
-        {
-          "name": "Soupe de picadillo",
-          "price": "5,00 €",
-          "ingredients": "bouillon de volaille, jambon, œuf, pain, menthe"
-        },
-        {
-          "name": "Soupe à l'ail",
-          "price": "6,00 €",
-          "ingredients": "pain, ail, paprika, bouillon, œuf"
-        },
-        {
-          "name": "Soupe sévillane",
-          "price": "7,00 €",
-          "ingredients": "bouillon, poulet, jambon, riz, légumes"
-        },
-        {
-          "name": "Consommé au Xérès",
-          "price": "5,00 €",
-          "ingredients": "bouillon de volaille, vin de Xérès, sel"
         },
         {
           "name": "Légumes sautés",
@@ -493,10 +569,6 @@
       ]
     },
     {
-      "title": "Vins · Autres",
-      "items": []
-    },
-    {
       "title": "Bières et boissons · Bières",
       "items": [
         {
@@ -560,7 +632,16 @@
     },
     {
       "title": "Bières et boissons · Vins au verre et apéritifs",
-      "items": []
+      "items": [
+        { "name": "Vin rouge maison (verre)", "price": "3,20 €" },
+        { "name": "Vin blanc maison (verre)", "price": "3,00 €" },
+        { "name": "Vermut León", "description": "Vermouth maison, préparé avec Campari et une touche de gin.", "price": "3,50 €" },
+        { "name": "Fino", "price": "3,50 €" },
+        { "name": "Manzanilla", "price": "3,50 €" },
+        { "name": "Amontillado", "price": "4,00 €" },
+        { "name": "Oloroso", "price": "4,00 €" },
+        { "name": "Pedro Ximénez", "price": "4,50 €" }
+      ]
     }
   ]
 }

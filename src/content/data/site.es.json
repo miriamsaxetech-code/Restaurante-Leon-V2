@@ -1,0 +1,44 @@
+{
+  "address": {
+    "full": "C. Pan, 1, Albayzín, 18010 Granada, España",
+    "lines": ["C. Pan, 1", "Albayzín"],
+    "city": "Granada",
+    "postalCode": "18010"
+  },
+  "phoneTel": "+34958225143",
+  "phoneDisplay": "(+34) 958 22 51 43",
+  "label": "Llamar",
+  "hours": [
+    { "days": "Lunes", "hours": "13:00-16:00 / 20:00-23:00" },
+    { "days": "Martes", "hours": "13:00-16:00" },
+    { "days": "Miércoles", "hours": "Cerrado" },
+    { "days": "Jueves", "hours": "13:00-16:00 / 20:00-23:00" },
+    { "days": "Viernes", "hours": "13:00-16:00 / 20:30-23:30" },
+    { "days": "Sábado", "hours": "13:00-16:00 / 20:00-23:30" },
+    { "days": "Domingo", "hours": "13:00-16:00 / 20:00-23:00" }
+  ],
+  "reviewsFeatured": [
+    {
+      "source": "Google",
+      "date": "2025-01-12",
+      "rating": 4,
+      "author": "Cliente A",
+      "text": "Barra con tapas y servicio rápido a mediodía."
+    },
+    {
+      "source": "Google",
+      "date": "2025-01-28",
+      "rating": 5,
+      "author": "Cliente B",
+      "text": "Mesa reservada. Carta corta y precios claros."
+    },
+    {
+      "source": "Google",
+      "date": "2025-02-03",
+      "rating": 4,
+      "author": "Cliente C",
+      "text": "Buena rotación en comedor. Raciones para compartir."
+    }
+  ],
+  "updatedAt": "2026-02-24T00:00:00Z"
+}

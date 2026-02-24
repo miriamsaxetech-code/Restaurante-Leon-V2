@@ -2,10 +2,12 @@ import type { Locale } from "@/i18n/config";
 import type { Metadata } from "next";
 import { getRestaurantContent } from "@/content";
 import Link from "next/link";
+import Image from "next/image";
 import { getLocalizedPath } from "@/i18n/routes";
 import { getDayMenu } from "@/content/loaders";
 import { getDictionary } from "@/i18n/dictionaries";
 import { Container } from "@/components/ui/Container";
+import { getImageAlt, getImageAsset, imageCollections } from "@/content/images";
 
 export async function generateMetadata({
   params,
@@ -34,6 +36,10 @@ export default async function HomePage({
   const content = getRestaurantContent(lang as Locale);
   const dayMenu = await getDayMenu(lang as Locale);
   const t = dict.home as Record<string, string>;
+  const locale = lang as Locale;
+  const homeHero = getImageAsset(imageCollections.home.hero);
+  const heritageImage = getImageAsset(imageCollections.home.heritage);
+  const winesImage = getImageAsset(imageCollections.home.wines);
 
   return (
     <div className="flex flex-col w-full bg-[var(--color-paper)]">
@@ -41,11 +47,13 @@ export default async function HomePage({
       {/* ── A) HERO ──────────────────────────────────────────── */}
       <section className="relative w-full min-h-[70vh] flex items-center justify-center pt-20 pb-12 px-6 overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img
-            src="/photos/optimized/bar-leon-granada-hero.webp"
-            alt=""
-            className="w-full h-full object-cover object-[center_35%]"
-            loading="eager"
+          <Image
+            src={homeHero.src}
+            alt={getImageAlt(imageCollections.home.hero, locale)}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
           />
           {/* Simple burgundy overlay for legibility */}
           <div className="absolute inset-0 bg-[rgba(74,16,25,0.52)]" />
@@ -73,7 +81,7 @@ export default async function HomePage({
       </section>
 
       {/* ── B) IDENTITY ──────────────────────────────────────── */}
-      <section className="ui-section bg-white border-b border-[var(--color-border)]">
+      <section id="historia" className="ui-section bg-white border-b border-[var(--color-border)]">
         <Container>
           <div className="max-w-3xl mx-auto text-center space-y-6">
             <span className="ui-kicker">{t.kickerIdentity}</span>
@@ -87,12 +95,13 @@ export default async function HomePage({
               </Link>
             </div>
           </div>
-          <div className="mt-12 max-w-4xl mx-auto aspect-[16/9] rounded-sm overflow-hidden border border-[var(--color-border)]">
-            <img
-              src="/photos/optimized/raciones-tipicas-granada.webp"
-              alt="Bar León"
-              className="w-full h-full object-cover"
-              loading="lazy"
+          <div className="mt-12 max-w-4xl mx-auto aspect-[16/9] rounded-sm overflow-hidden border border-[var(--color-border)] relative">
+            <Image
+              src={heritageImage.src}
+              alt={getImageAlt(imageCollections.home.heritage, locale)}
+              fill
+              sizes="(max-width: 767px) 100vw, (max-width: 1279px) 90vw, 56rem"
+              className="object-cover object-center"
             />
           </div>
         </Container>
@@ -160,12 +169,13 @@ export default async function HomePage({
                 </Link>
               </div>
               <div className="flex-1 w-full max-w-sm">
-                <div className="aspect-[3/4] rounded-sm overflow-hidden border border-[var(--color-border)]">
-                  <img
-                    src="/photos/optimized/vinos-bodega-granada.webp"
-                    alt={content.vinosHome.title}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
+                <div className="aspect-[3/4] rounded-sm overflow-hidden border border-[var(--color-border)] relative">
+                  <Image
+                    src={winesImage.src}
+                    alt={getImageAlt(imageCollections.home.wines, locale)}
+                    fill
+                    sizes="(max-width: 767px) 100vw, 22rem"
+                    className="object-cover object-center"
                   />
                 </div>
               </div>

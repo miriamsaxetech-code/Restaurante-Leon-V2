@@ -12,6 +12,7 @@ type Labels = {
 type ContactData = {
   phoneHref: string;
   mapUrl: string;
+  callLabel?: string;
 };
 
 export function BottomActionBar({
@@ -23,15 +24,17 @@ export function BottomActionBar({
   lang: Locale;
   contact: ContactData;
 }) {
+  const callLabel = contact.callLabel ?? labels.llamar;
+
   return (
     <div role="navigation" aria-label={lang === "fr" ? "Actions rapides" : lang === "en" ? "Quick actions" : "Acciones rápidas"} className="ui-appbar">
       <a href={getLocalizedPath(lang, "menu")} aria-label={labels.carta}>
         <MenuIcon />
         <span>{labels.carta}</span>
       </a>
-      <a href={`tel:${contact.phoneHref}`} aria-label={labels.llamar}>
+      <a href={`tel:${contact.phoneHref}`} aria-label={callLabel}>
         <PhoneIcon />
-        <span>{labels.llamar}</span>
+        <span>{callLabel}</span>
       </a>
       <a
         href={contact.mapUrl}

@@ -1,4 +1,5 @@
 import type { RestaurantContent, PressMention } from "../schema";
+import { buildLocalizedGallery } from "../images";
 
 export const frContent: RestaurantContent = {
   site: {
@@ -115,14 +116,7 @@ export const frContent: RestaurantContent = {
   ],
   gallery: {
     title: "Galerie",
-    images: [
-      { src: "/photos/set_20260219_215021.jpg", title: "Comptoir", alt: "Comptoir du Bar León", note: "Vue intérieure" },
-      { src: "/photos/set_20260219_205429.jpg", title: "Salle", alt: "Tables de la salle", note: "Salle principale" },
-      { src: "/photos/set_20260219_203757.jpg", title: "Tapa du jour", alt: "Assiette de tapa du jour", note: "Service du midi" },
-      { src: "/photos/set_20260219_205428.jpg", title: "Façade", alt: "Façade extérieure du local", note: "Entrée" },
-      { src: "/photos/set_20260219_203604.jpg", title: "Verre de vin", alt: "Verre de vin au comptoir", note: "Service au comptoir" },
-      { src: "/photos/set_20260219_215012.jpg", title: "Passe", alt: "Passe en cuisine", note: "Sortie des plats" },
-    ],
+    images: buildLocalizedGallery("fr"),
   },
   contact: {
     address: "C. Pan, 1, Albaicín, 18010 Granada, España",

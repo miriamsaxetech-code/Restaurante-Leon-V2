@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "label": "Menú del día",
+    "priceEUR": 12.5,
+    "availabilityNote": "De lunes a viernes, 13:00–16:00",
+    "includes": ["Pan", "Postre"],
+    "aside": "IVA incluido. Bebida aparte."
+  },
+  "ids": {
+    "menu": "menu-del-dia-es",
+    "sections": ["primeros", "plato-del-dia"]
+  },
+  "active": {
+    "enabled": true,
+    "sections": ["primeros", "plato-del-dia"],
+    "items": {
+      "primeros": ["gazpacho", "sopa-picadillo", "ensalada", "salmorejo-verano"],
+      "plato-del-dia": [
+        "lunes-cocido",
+        "martes-macarrones",
+        "miercoles-cerrado",
+        "jueves-cazuela-fideos",
+        "viernes-lentejas-o-potaje",
+        "verano-arroz-cubana",
+        "viernes-santo-potaje-vigilia"
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "primeros",
+      "title": "Primeros",
+      "items": [
+        { "id": "gazpacho", "label": "Gazpacho" },
+        { "id": "sopa-picadillo", "label": "Sopa de picadillo" },
+        { "id": "ensalada", "label": "Ensalada" },
+        { "id": "salmorejo-verano", "label": "Salmorejo (en temporada de verano)" }
+      ]
+    },
+    {
+      "id": "plato-del-dia",
+      "title": "Plato del día",
+      "items": [
+        { "id": "lunes-cocido", "label": "Lunes: Cocido" },
+        { "id": "martes-macarrones", "label": "Martes: Macarrones" },
+        { "id": "miercoles-cerrado", "label": "Miércoles: Cerrado" },
+        { "id": "jueves-cazuela-fideos", "label": "Jueves: Cazuela de fideos" },
+        { "id": "viernes-lentejas-o-potaje", "label": "Viernes: Lentejas (alternando con potaje de habichuelas)" },
+        { "id": "verano-arroz-cubana", "label": "En verano: Arroz a la cubana" },
+        { "id": "viernes-santo-potaje-vigilia", "label": "Viernes Santo: Potaje de vigilia" }
+      ]
+    }
+  ],
+  "updatedAt": "2026-02-24T00:00:00Z"
+}

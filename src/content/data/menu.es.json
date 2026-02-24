@@ -566,10 +566,6 @@
       ]
     },
     {
-      "title": "Vinos · Otros",
-      "items": []
-    },
-    {
       "title": "Cervezas y bebidas · Cervezas",
       "items": [
         {
@@ -633,7 +629,16 @@
     },
     {
       "title": "Cervezas y bebidas · Vinos por copa y aperitivos",
-      "items": []
+      "items": [
+        { "name": "Copa de tinto de la casa", "price": "3,20 €" },
+        { "name": "Copa de blanco de la casa", "price": "3,00 €" },
+        { "name": "Vermut León", "description": "Vermut de la casa, preparado con campari y toque de ginebra.", "price": "3,50 €" },
+        { "name": "Fino", "price": "3,50 €" },
+        { "name": "Manzanilla", "price": "3,50 €" },
+        { "name": "Amontillado", "price": "4,00 €" },
+        { "name": "Oloroso", "price": "4,00 €" },
+        { "name": "Pedro Ximénez", "price": "4,50 €" }
+      ]
     }
   ]
 }

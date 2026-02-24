@@ -172,6 +172,12 @@
       "uva": "Moscatel, Palomino",
       "nota": "Blanco semidulce suave y aromático. Ligero y fácil de beber.",
       "pairing_suggestion": "Aperitivo, ensaladas, postres caseros"
+    },
+    "vermut_leon": {
+      "denominacion": "Elaboración propia",
+      "uva": "",
+      "nota": "Vermut de la casa preparado con campari y toque de ginebra. Fresco, amargo y aromático.",
+      "pairing_suggestion": "Aceitunas, jamón ibérico, croquetas, tapas de aperitivo"
     }
   },
   "generosos": [
@@ -209,6 +215,13 @@
       "nota": "Dulce, denso, con notas de pasas, higos y miel. Uva secada al sol.",
       "pairing_suggestion": "Postres, helado, queso azul",
       "price": "4,50 €"
+    },
+    {
+      "name": "Vermut León",
+      "denominacion": "Elaboración propia",
+      "nota": "Vermut de la casa preparado con campari y toque de ginebra. Fresco, amargo y aromático.",
+      "pairing_suggestion": "Aceitunas, jamón ibérico, croquetas, tapas de aperitivo",
+      "price": "3,50 €"
     }
   ]
 }

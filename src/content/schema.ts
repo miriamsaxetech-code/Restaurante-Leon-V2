@@ -48,6 +48,7 @@ export type ContactPlaceholder = {
   phone: string;
   phoneDisplay: string;
   phoneHref: string;
+  callLabel?: string;
   email: string;
   hours: Array<{ days: string; hours: string }>;
   mapQuery: string;

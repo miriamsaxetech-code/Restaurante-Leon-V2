@@ -1,4 +1,8 @@
 import type { RestaurantContent, PressMention } from "../schema";
+import { buildLocalizedGallery } from "../images";
+import { buildEsContactOverrides, getSiteOperationalES } from "../loaders";
+
+const esSiteOperational = getSiteOperationalES();
 
 export const esContent: RestaurantContent = {
   site: {
@@ -108,43 +112,24 @@ export const esContent: RestaurantContent = {
       { name: "Flan casero", description: "Caramelo líquido, receta familiar", since: "1959" },
     ],
   },
-  reviews: [
-    { source: "Google", date: "2025-01-12", rating: 4, author: "Cliente A", text: "Barra con tapas y servicio rápido a mediodía." },
-    { source: "Google", date: "2025-01-28", rating: 5, author: "Cliente B", text: "Mesa reservada. Carta corta y precios claros." },
-    { source: "Google", date: "2025-02-03", rating: 4, author: "Cliente C", text: "Buena rotación en comedor. Raciones para compartir." },
-  ],
+  reviews: esSiteOperational.reviewsFeatured,
   gallery: {
     title: "Galería",
-    images: [
-      { src: "/photos/set_20260219_215021.jpg", title: "Barra", alt: "Barra de Bar León", note: "Plano interior" },
-      { src: "/photos/set_20260219_205429.jpg", title: "Comedor", alt: "Mesas del comedor", note: "Sala principal" },
-      { src: "/photos/set_20260219_203757.jpg", title: "Tapa del día", alt: "Plato de tapa del día", note: "Servicio mediodía" },
-      { src: "/photos/set_20260219_205428.jpg", title: "Fachada", alt: "Fachada exterior del local", note: "Entrada" },
-      { src: "/photos/set_20260219_203604.jpg", title: "Copa de vino", alt: "Copa de vino en barra", note: "Servicio de barra" },
-      { src: "/photos/set_20260219_215012.jpg", title: "Pase", alt: "Pase de cocina", note: "Salida de platos" },
-    ],
+    images: buildLocalizedGallery("es"),
   },
-  contact: {
-    address: "C. Pan, 1, Albaicín, 18010 Granada, España",
-    addressLines: ["C. Pan, 1", "Albaicín"],
-    city: "Granada",
-    postalCode: "18010",
-    phone: "(+34) 958 22 51 43",
-    phoneDisplay: "(+34) 958 22 51 43",
-    phoneHref: "+34958225143",
+  contact: buildEsContactOverrides({
+    address: "",
+    addressLines: [],
+    city: "",
+    postalCode: "",
+    phone: "",
+    phoneDisplay: "",
+    phoneHref: "",
     email: "info@barleon.es",
-    hours: [
-      { days: "Lunes", hours: "13:00-16:00 / 20:00-23:00" },
-      { days: "Martes", hours: "13:00-16:00" },
-      { days: "Miércoles", hours: "Cerrado" },
-      { days: "Jueves", hours: "13:00-16:00 / 20:00-23:00" },
-      { days: "Viernes", hours: "13:00-16:00 / 20:30-23:30" },
-      { days: "Sábado", hours: "13:00-16:00 / 20:00-23:30" },
-      { days: "Domingo", hours: "13:00-16:00 / 20:00-23:00" },
-    ],
+    hours: [],
     mapQuery: "Bar León Calle Pan Granada",
     mapUrl: "https://maps.google.com/?q=Bar+León+Calle+Pan+Granada",
-  },
+  }, esSiteOperational),
   legal: {
     businessName: "Bar León",
     legalForm: "Titular pendiente de completar",

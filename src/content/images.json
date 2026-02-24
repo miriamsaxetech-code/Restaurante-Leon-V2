@@ -1,0 +1,512 @@
+{
+  "version": 1,
+  "generatedAt": "2026-02-24T23:14:22.098602+00:00",
+  "source": "public/images/* (fallback: _incoming missing)",
+  "images": {
+    "homeHeroMain": {
+      "src": "/images/hero/bar-leon-granada-fachada-terraza-01.webp",
+      "category": "hero",
+      "filename": "bar-leon-granada-fachada-terraza-01.webp",
+      "originalFilename": "barleongranada_1746213291_3623822194924299930_7733168671.webp",
+      "width": 1440,
+      "height": 1800,
+      "alt": {
+        "es": "Fachada de Bar Leon con terraza exterior en Granada",
+        "en": "Bar Leon facade with outdoor terrace in Granada",
+        "fr": "Facade du Bar Leon avec terrasse exterieure a Grenade"
+      }
+    },
+    "splashHeroSign": {
+      "src": "/images/hero/bar-leon-granada-rotulo-calle-pan-01.jpg",
+      "category": "hero",
+      "filename": "bar-leon-granada-rotulo-calle-pan-01.jpg",
+      "originalFilename": "barleongranada_1526160950_1777889371833683082_7733168671.jpg",
+      "width": 1080,
+      "height": 1080,
+      "alt": {
+        "es": "Rotulo de Bar Leon en la calle Pan de Granada",
+        "en": "Bar Leon sign on Calle Pan in Granada",
+        "fr": "Enseigne du Bar Leon dans la rue Pan a Grenade"
+      }
+    },
+    "homeHeritageFeature": {
+      "src": "/images/hero/bar-leon-granada-fachada-azulejo-principal-01.jpg",
+      "category": "hero",
+      "filename": "bar-leon-granada-fachada-azulejo-principal-01.jpg",
+      "originalFilename": "gallery-2.jpg",
+      "width": 1500,
+      "height": 2000,
+      "alt": {
+        "es": "Azulejo historico de la fachada de Bar Leon",
+        "en": "Historic tile sign on the Bar Leon facade",
+        "fr": "Azulejo historique sur la facade du Bar Leon"
+      }
+    },
+    "galleryInteriorCofrade": {
+      "src": "/images/gallery/bar-leon-granada-interior-rincon-cofrade-01.jpg",
+      "category": "gallery",
+      "filename": "bar-leon-granada-interior-rincon-cofrade-01.jpg",
+      "originalFilename": "gallery-1.jpg",
+      "width": 1116,
+      "height": 1312,
+      "alt": {
+        "es": "Rincon interior de Bar Leon con elementos cofrades",
+        "en": "Interior corner of Bar Leon with Holy Week memorabilia",
+        "fr": "Coin interieur du Bar Leon avec souvenirs de la Semaine sainte"
+      }
+    },
+    "galleryLionPlaque": {
+      "src": "/images/gallery/bar-leon-granada-emblema-leon-interior-01.jpg",
+      "category": "gallery",
+      "filename": "bar-leon-granada-emblema-leon-interior-01.jpg",
+      "originalFilename": "gallery-3.jpg",
+      "width": 1500,
+      "height": 2000,
+      "alt": {
+        "es": "Emblema del leon en el interior de Bar Leon",
+        "en": "Lion emblem inside Bar Leon",
+        "fr": "Embleme du lion a l interieur du Bar Leon"
+      }
+    },
+    "galleryTilePattern": {
+      "src": "/images/gallery/bar-leon-granada-azulejo-patron-andalusi-01.jpg",
+      "category": "gallery",
+      "filename": "bar-leon-granada-azulejo-patron-andalusi-01.jpg",
+      "originalFilename": "hero.jpg",
+      "width": 884,
+      "height": 1586,
+      "alt": {
+        "es": "Foto de galeria 03 de Bar Leon en Granada",
+        "en": "Gallery photo 03 of Bar Leon in Granada",
+        "fr": "Photo de galerie 03 du Bar Leon a Grenade"
+      }
+    },
+    "galleryFacadeFlowers": {
+      "src": "/images/gallery/bar-leon-granada-fachada-azulejo-flores-01.jpg",
+      "category": "gallery",
+      "filename": "bar-leon-granada-fachada-azulejo-flores-01.jpg",
+      "originalFilename": "barleongranada_1771331239_3834526817286167447_7733168671.jpg",
+      "width": 267,
+      "height": 333,
+      "alt": {
+        "es": "Foto de galeria 04 de Bar Leon en Granada",
+        "en": "Gallery photo 04 of Bar Leon in Granada",
+        "fr": "Photo de galerie 04 du Bar Leon a Grenade"
+      }
+    },
+    "menuTortillaTapa": {
+      "src": "/images/menu/bar-leon-granada-tortilla-tapa-cerveza-01.jpg",
+      "category": "menu",
+      "filename": "bar-leon-granada-tortilla-tapa-cerveza-01.jpg",
+      "originalFilename": "gallery-4.jpg",
+      "width": 1274,
+      "height": 1996,
+      "alt": {
+        "es": "Foto de carta 01 de Bar Leon en Granada",
+        "en": "Menu photo 01 at Bar Leon in Granada",
+        "fr": "Photo de menu 01 du Bar Leon a Grenade"
+      }
+    },
+    "menuPotajeGarbanzos": {
+      "src": "/images/menu/bar-leon-granada-potaje-garbanzos-01.jpg",
+      "category": "menu",
+      "filename": "bar-leon-granada-potaje-garbanzos-01.jpg",
+      "originalFilename": "barleongranada_1583410830_2258136171230115395_7733168671.jpg",
+      "width": 1080,
+      "height": 1350,
+      "alt": {
+        "es": "Foto de carta 02 de Bar Leon en Granada",
+        "en": "Menu photo 02 at Bar Leon in Granada",
+        "fr": "Photo de menu 02 du Bar Leon a Grenade"
+      }
+    },
+    "menuPucheroAndaluz": {
+      "src": "/images/menu/bar-leon-granada-puchero-andaluz-01.jpg",
+      "category": "menu",
+      "filename": "bar-leon-granada-puchero-andaluz-01.jpg",
+      "originalFilename": "barleongranada_1605528811_2443675247994630417_7733168671.jpg",
+      "width": 1080,
+      "height": 1350,
+      "alt": {
+        "es": "Foto de carta 03 de Bar Leon en Granada",
+        "en": "Menu photo 03 at Bar Leon in Granada",
+        "fr": "Photo de menu 03 du Bar Leon a Grenade"
+      }
+    },
+    "menuGuisoCuchara": {
+      "src": "/images/menu/bar-leon-granada-guiso-cuchara-01.jpg",
+      "category": "menu",
+      "filename": "bar-leon-granada-guiso-cuchara-01.jpg",
+      "originalFilename": "barleongranada_1605777926_2445764973299952170_7733168671.jpg",
+      "width": 540,
+      "height": 675,
+      "alt": {
+        "es": "Foto de carta 04 de Bar Leon en Granada",
+        "en": "Menu photo 04 at Bar Leon in Granada",
+        "fr": "Photo de menu 04 du Bar Leon a Grenade"
+      }
+    },
+    "menuArrozMarisco": {
+      "src": "/images/menu/bar-leon-granada-arroz-marisco-01.jpg",
+      "category": "menu",
+      "filename": "bar-leon-granada-arroz-marisco-01.jpg",
+      "originalFilename": "barleongranada_1605990467_2447547898840384188_7733168671.jpg",
+      "width": 1080,
+      "height": 1080,
+      "alt": {
+        "es": "Arroz marinero servido en Bar Leon",
+        "en": "Seafood rice served at Bar Leon",
+        "fr": "Riz aux fruits de mer servi au Bar Leon"
+      }
+    },
+    "menuCroquetaPatatas": {
+      "src": "/images/menu/bar-leon-granada-croqueta-patatas-01.jpg",
+      "category": "menu",
+      "filename": "bar-leon-granada-croqueta-patatas-01.jpg",
+      "originalFilename": "barleongranada_1607000135_2456017607340431625_7733168671.jpg",
+      "width": 1080,
+      "height": 810,
+      "alt": {
+        "es": "Foto de carta 06 de Bar Leon en Granada",
+        "en": "Menu photo 06 at Bar Leon in Granada",
+        "fr": "Photo de menu 06 du Bar Leon a Grenade"
+      }
+    },
+    "menuCervezaTapaBarra": {
+      "src": "/images/menu/bar-leon-granada-cerveza-tapa-barra-01.jpg",
+      "category": "menu",
+      "filename": "bar-leon-granada-cerveza-tapa-barra-01.jpg",
+      "originalFilename": "barleongranada_1607000135_2456017607357200329_7733168671.jpg",
+      "width": 1080,
+      "height": 844,
+      "alt": {
+        "es": "Cerveza y tapa en la barra de Bar Leon",
+        "en": "Beer and tapa at the Bar Leon counter",
+        "fr": "Biere et tapa au comptoir du Bar Leon"
+      }
+    },
+    "menuPlatoCucharaVino": {
+      "src": "/images/menu/bar-leon-granada-plato-cuchara-vino-01.webp",
+      "category": "menu",
+      "filename": "bar-leon-granada-plato-cuchara-vino-01.webp",
+      "originalFilename": "barleongranada_1669670826_2981737461943775285_7733168671.webp",
+      "width": 1080,
+      "height": 1080,
+      "alt": {
+        "es": "Plato de cuchara con copa de vino en Bar Leon",
+        "en": "Stew dish with a glass of wine at Bar Leon",
+        "fr": "Plat mijote avec un verre de vin au Bar Leon"
+      }
+    },
+    "historyCaricatureBelda": {
+      "src": "/images/history/bar-leon-granada-caricatura-carlos-belda-01.jpg",
+      "category": "history",
+      "filename": "bar-leon-granada-caricatura-carlos-belda-01.jpg",
+      "originalFilename": "lascaricaturasdecarlosbelda_1708094499_3304058594414151218_64054255837.jpg",
+      "width": 1440,
+      "height": 1440,
+      "alt": {
+        "es": "Imagen historica 01 de Bar Leon en Granada",
+        "en": "Historic image 01 of Bar Leon in Granada",
+        "fr": "Image historique 01 du Bar Leon a Grenade"
+      }
+    },
+    "historyGroupPortrait": {
+      "src": "/images/history/bar-leon-granada-equipo-reconocimiento-01.jpg",
+      "category": "history",
+      "filename": "bar-leon-granada-equipo-reconocimiento-01.jpg",
+      "originalFilename": "barleongranada_1578314627_2215386120766742632_7733168671.jpg",
+      "width": 1080,
+      "height": 1080,
+      "alt": {
+        "es": "Imagen historica 02 de Bar Leon en Granada",
+        "en": "Historic image 02 of Bar Leon in Granada",
+        "fr": "Image historique 02 du Bar Leon a Grenade"
+      }
+    },
+    "historyCofradePortrait": {
+      "src": "/images/history/bar-leon-granada-clientes-cofrades-01.jpg",
+      "category": "history",
+      "filename": "bar-leon-granada-clientes-cofrades-01.jpg",
+      "originalFilename": "barleongranada_1606390889_2450906878392265057_7733168671.jpg",
+      "width": 1080,
+      "height": 1350,
+      "alt": {
+        "es": "Imagen historica 03 de Bar Leon en Granada",
+        "en": "Historic image 03 of Bar Leon in Granada",
+        "fr": "Image historique 03 du Bar Leon a Grenade"
+      }
+    },
+    "hemerotecaIdealArticle": {
+      "src": "/images/hemeroteca/bar-leon-granada-prensa-ideal-loteria-01.jpg",
+      "category": "hemeroteca",
+      "filename": "bar-leon-granada-prensa-ideal-loteria-01.jpg",
+      "originalFilename": "delatorrearaus_1766397086_3793136144876419856_952309.jpg",
+      "width": 1440,
+      "height": 1798,
+      "alt": {
+        "es": "Captura de prensa de Ideal sobre Bar Leon",
+        "en": "Ideal newspaper screenshot about Bar Leon",
+        "fr": "Capture de presse Ideal au sujet du Bar Leon"
+      }
+    },
+    "hemerotecaProcession": {
+      "src": "/images/hemeroteca/bar-leon-granada-semana-santa-procesion-01.jpg",
+      "category": "hemeroteca",
+      "filename": "bar-leon-granada-semana-santa-procesion-01.jpg",
+      "originalFilename": "barleongranada_1622644480_2587251880373313871_7733168671.jpg",
+      "width": 1080,
+      "height": 1350,
+      "alt": {
+        "es": "Paso de Semana Santa vinculado a la hemeroteca de Bar Leon",
+        "en": "Holy Week procession image for the Bar Leon archive",
+        "fr": "Image de procession de la Semaine sainte pour les archives du Bar Leon"
+      }
+    },
+    "hemerotecaCruzMayo": {
+      "src": "/images/hemeroteca/bar-leon-granada-cruz-mayo-fachada-01.jpg",
+      "category": "hemeroteca",
+      "filename": "bar-leon-granada-cruz-mayo-fachada-01.jpg",
+      "originalFilename": "barleongranada_1656061502_2867574176321195465_7733168671.jpg",
+      "width": 1080,
+      "height": 1080,
+      "alt": {
+        "es": "Fachada de Bar Leon decorada para la Cruz de Mayo",
+        "en": "Bar Leon facade decorated for Cruz de Mayo",
+        "fr": "Facade du Bar Leon decoree pour la Croix de Mai"
+      }
+    },
+    "hemerotecaAyto01": {
+      "src": "/images/hemeroteca/bar-leon-granada-ayuntamiento-reconocimiento-01.jpg",
+      "category": "hemeroteca",
+      "filename": "bar-leon-granada-ayuntamiento-reconocimiento-01.jpg",
+      "originalFilename": "aytogr_1761468900_3751795521879835510_7115720420.jpg",
+      "width": 1440,
+      "height": 1080,
+      "alt": {
+        "es": "Imagen de hemeroteca 04 relacionada con Bar Leon en Granada",
+        "en": "Archive image 04 related to Bar Leon in Granada",
+        "fr": "Image d archives 04 liee au Bar Leon a Grenade"
+      }
+    },
+    "hemerotecaAyto02": {
+      "src": "/images/hemeroteca/bar-leon-granada-ayuntamiento-reconocimiento-02.jpg",
+      "category": "hemeroteca",
+      "filename": "bar-leon-granada-ayuntamiento-reconocimiento-02.jpg",
+      "originalFilename": "aytogr_1761468900_3751795521888206566_7115720420.jpg",
+      "width": 1440,
+      "height": 1080,
+      "alt": {
+        "es": "Imagen de hemeroteca 05 relacionada con Bar Leon en Granada",
+        "en": "Archive image 05 related to Bar Leon in Granada",
+        "fr": "Image d archives 05 liee au Bar Leon a Grenade"
+      }
+    },
+    "hemerotecaAyto03": {
+      "src": "/images/hemeroteca/bar-leon-granada-ayuntamiento-reconocimiento-03.jpg",
+      "category": "hemeroteca",
+      "filename": "bar-leon-granada-ayuntamiento-reconocimiento-03.jpg",
+      "originalFilename": "aytogr_1761468900_3751795521888216811_7115720420.jpg",
+      "width": 1440,
+      "height": 1080,
+      "alt": {
+        "es": "Imagen de hemeroteca 06 relacionada con Bar Leon en Granada",
+        "en": "Archive image 06 related to Bar Leon in Granada",
+        "fr": "Image d archives 06 liee au Bar Leon a Grenade"
+      }
+    },
+    "hemerotecaAyto04": {
+      "src": "/images/hemeroteca/bar-leon-granada-ayuntamiento-reconocimiento-04.jpg",
+      "category": "hemeroteca",
+      "filename": "bar-leon-granada-ayuntamiento-reconocimiento-04.jpg",
+      "originalFilename": "aytogr_1761468900_3751795521888247394_7115720420.jpg",
+      "width": 1440,
+      "height": 1080,
+      "alt": {
+        "es": "Imagen de hemeroteca 07 relacionada con Bar Leon en Granada",
+        "en": "Archive image 07 related to Bar Leon in Granada",
+        "fr": "Image d archives 07 liee au Bar Leon a Grenade"
+      }
+    },
+    "hemerotecaAyto05": {
+      "src": "/images/hemeroteca/bar-leon-granada-ayuntamiento-reconocimiento-05.jpg",
+      "category": "hemeroteca",
+      "filename": "bar-leon-granada-ayuntamiento-reconocimiento-05.jpg",
+      "originalFilename": "aytogr_1761468900_3751795521896595130_7115720420.jpg",
+      "width": 1440,
+      "height": 1080,
+      "alt": {
+        "es": "Imagen de hemeroteca 08 relacionada con Bar Leon en Granada",
+        "en": "Archive image 08 related to Bar Leon in Granada",
+        "fr": "Image d archives 08 liee au Bar Leon a Grenade"
+      }
+    },
+    "hemerotecaAyto06": {
+      "src": "/images/hemeroteca/bar-leon-granada-ayuntamiento-reconocimiento-06.jpg",
+      "category": "hemeroteca",
+      "filename": "bar-leon-granada-ayuntamiento-reconocimiento-06.jpg",
+      "originalFilename": "aytogr_1761468900_3751795521896624772_7115720420.jpg",
+      "width": 1440,
+      "height": 1080,
+      "alt": {
+        "es": "Imagen de hemeroteca 09 relacionada con Bar Leon en Granada",
+        "en": "Archive image 09 related to Bar Leon in Granada",
+        "fr": "Image d archives 09 liee au Bar Leon a Grenade"
+      }
+    },
+    "hemerotecaAyto07": {
+      "src": "/images/hemeroteca/bar-leon-granada-ayuntamiento-reconocimiento-07.jpg",
+      "category": "hemeroteca",
+      "filename": "bar-leon-granada-ayuntamiento-reconocimiento-07.jpg",
+      "originalFilename": "aytogr_1761468900_3751795521896625510_7115720420.jpg",
+      "width": 1440,
+      "height": 1080,
+      "alt": {
+        "es": "Imagen de hemeroteca 10 relacionada con Bar Leon en Granada",
+        "en": "Archive image 10 related to Bar Leon in Granada",
+        "fr": "Image d archives 10 liee au Bar Leon a Grenade"
+      }
+    },
+    "hemerotecaAyto08": {
+      "src": "/images/hemeroteca/bar-leon-granada-ayuntamiento-reconocimiento-08.jpg",
+      "category": "hemeroteca",
+      "filename": "bar-leon-granada-ayuntamiento-reconocimiento-08.jpg",
+      "originalFilename": "aytogr_1761468900_3751795521896636794_7115720420.jpg",
+      "width": 1440,
+      "height": 1080,
+      "alt": {
+        "es": "Imagen de hemeroteca 11 relacionada con Bar Leon en Granada",
+        "en": "Archive image 11 related to Bar Leon in Granada",
+        "fr": "Image d archives 11 liee au Bar Leon a Grenade"
+      }
+    },
+    "hemerotecaAyto09": {
+      "src": "/images/hemeroteca/bar-leon-granada-ayuntamiento-reconocimiento-09.jpg",
+      "category": "hemeroteca",
+      "filename": "bar-leon-granada-ayuntamiento-reconocimiento-09.jpg",
+      "originalFilename": "aytogr_1761468900_3751795521904981485_7115720420.jpg",
+      "width": 1440,
+      "height": 1080,
+      "alt": {
+        "es": "Imagen de hemeroteca 12 relacionada con Bar Leon en Granada",
+        "en": "Archive image 12 related to Bar Leon in Granada",
+        "fr": "Image d archives 12 liee au Bar Leon a Grenade"
+      }
+    },
+    "hemerotecaAyto10": {
+      "src": "/images/hemeroteca/bar-leon-granada-ayuntamiento-reconocimiento-10.jpg",
+      "category": "hemeroteca",
+      "filename": "bar-leon-granada-ayuntamiento-reconocimiento-10.jpg",
+      "originalFilename": "aytogr_1761468900_3751795521905029416_7115720420.jpg",
+      "width": 1440,
+      "height": 1080,
+      "alt": {
+        "es": "Imagen de hemeroteca 13 relacionada con Bar Leon en Granada",
+        "en": "Archive image 13 related to Bar Leon in Granada",
+        "fr": "Image d archives 13 liee au Bar Leon a Grenade"
+      }
+    },
+    "hemerotecaAyto11": {
+      "src": "/images/hemeroteca/bar-leon-granada-ayuntamiento-reconocimiento-11.jpg",
+      "category": "hemeroteca",
+      "filename": "bar-leon-granada-ayuntamiento-reconocimiento-11.jpg",
+      "originalFilename": "aytogr_1761468900_3751795521963719042_7115720420.jpg",
+      "width": 1440,
+      "height": 1080,
+      "alt": {
+        "es": "Imagen de hemeroteca 14 relacionada con Bar Leon en Granada",
+        "en": "Archive image 14 related to Bar Leon in Granada",
+        "fr": "Image d archives 14 liee au Bar Leon a Grenade"
+      }
+    },
+    "hemerotecaAyto12": {
+      "src": "/images/hemeroteca/bar-leon-granada-ayuntamiento-reconocimiento-12.jpg",
+      "category": "hemeroteca",
+      "filename": "bar-leon-granada-ayuntamiento-reconocimiento-12.jpg",
+      "originalFilename": "aytogr_1761468900_3751795521972128026_7115720420.jpg",
+      "width": 1440,
+      "height": 1080,
+      "alt": {
+        "es": "Imagen de hemeroteca 15 relacionada con Bar Leon en Granada",
+        "en": "Archive image 15 related to Bar Leon in Granada",
+        "fr": "Image d archives 15 liee au Bar Leon a Grenade"
+      }
+    },
+    "hemerotecaAyto13": {
+      "src": "/images/hemeroteca/bar-leon-granada-ayuntamiento-reconocimiento-13.jpg",
+      "category": "hemeroteca",
+      "filename": "bar-leon-granada-ayuntamiento-reconocimiento-13.jpg",
+      "originalFilename": "aytogr_1761468900_3751795522005657629_7115720420.jpg",
+      "width": 1440,
+      "height": 1080,
+      "alt": {
+        "es": "Imagen de hemeroteca 16 relacionada con Bar Leon en Granada",
+        "en": "Archive image 16 related to Bar Leon in Granada",
+        "fr": "Image d archives 16 liee au Bar Leon a Grenade"
+      }
+    },
+    "hemerotecaAyto14": {
+      "src": "/images/hemeroteca/bar-leon-granada-ayuntamiento-reconocimiento-14.jpg",
+      "category": "hemeroteca",
+      "filename": "bar-leon-granada-ayuntamiento-reconocimiento-14.jpg",
+      "originalFilename": "aytogr_1761468900_3751795522097911085_7115720420.jpg",
+      "width": 1440,
+      "height": 1080,
+      "alt": {
+        "es": "Imagen de hemeroteca 17 relacionada con Bar Leon en Granada",
+        "en": "Archive image 17 related to Bar Leon in Granada",
+        "fr": "Image d archives 17 liee au Bar Leon a Grenade"
+      }
+    }
+  },
+  "collections": {
+    "home": {
+      "hero": "homeHeroMain",
+      "heritage": "homeHeritageFeature",
+      "wines": "menuPlatoCucharaVino"
+    },
+    "splash": {
+      "hero": "splashHeroSign"
+    },
+    "menu": {
+      "hero": "menuArrozMarisco",
+      "featured": [
+        "menuTortillaTapa",
+        "menuCroquetaPatatas",
+        "menuCervezaTapaBarra"
+      ]
+    },
+    "wines": {
+      "hero": "menuPlatoCucharaVino"
+    },
+    "historia": {
+      "hero": "homeHeritageFeature",
+      "grid": [
+        "galleryInteriorCofrade",
+        "galleryLionPlaque",
+        "historyCaricatureBelda",
+        "historyGroupPortrait",
+        "historyCofradePortrait",
+        "galleryFacadeFlowers"
+      ]
+    },
+    "hemeroteca": {
+      "hero": "hemerotecaIdealArticle",
+      "strip": [
+        "hemerotecaCruzMayo",
+        "hemerotecaProcession",
+        "hemerotecaAyto01",
+        "hemerotecaAyto02",
+        "hemerotecaAyto03"
+      ]
+    },
+    "gallery": [
+      "galleryInteriorCofrade",
+      "homeHeritageFeature",
+      "galleryLionPlaque",
+      "menuArrozMarisco",
+      "menuCervezaTapaBarra",
+      "galleryFacadeFlowers"
+    ]
+  }
+}

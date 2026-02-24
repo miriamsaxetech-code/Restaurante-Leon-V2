@@ -1,8 +1,10 @@
 "use client";
 
 import { useDeferredValue, useState } from "react";
+import Image from "next/image";
 import type { Locale } from "@/i18n/config";
 import type { RestaurantContent, WineCategory } from "@/content/schema";
+import { getImageAlt, getImageAsset, imageCollections } from "@/content/images";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
 
@@ -58,12 +60,21 @@ export function WinesPageClient({
     { key: "generoso", label: uiLabels.vinosFilterGeneroso ?? localWineText(lang).generoso },
   ];
   const vinosDict = dict.vinos;
+  const winesHero = getImageAsset(imageCollections.wines.hero);
 
   return (
     <div className="pb-16">
       {/* Hero Section */}
       <Section wide flushTop className="pt-4 md:pt-6">
-        <div className="ui-hero-image bg-cover bg-center mb-6 lg:mb-8" style={{ backgroundImage: 'url("/photos/set_20260219_203604.jpg")' }}>
+        <div className="ui-hero-image mb-6 lg:mb-8">
+          <Image
+            src={winesHero.src}
+            alt={getImageAlt(imageCollections.wines.hero, lang)}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
           <div className="ui-hero-meta max-w-2xl px-4 md:px-8 pb-4 md:pb-8">
             <p className="ui-eyebrow text-[var(--color-gold)]">{uiLabels.vinos ?? vinosDict.title}</p>
             <h1 className="ui-title ui-title--xl text-white mt-2 leading-none drop-shadow-md">
