@@ -1,6 +1,6 @@
 import type { Locale } from "./config";
 
-export type AppRouteKey = "home" | "menu" | "gallery" | "contact" | "legal";
+export type AppRouteKey = "home" | "menu" | "gallery" | "contact" | "legal" | "vinos" | "hemeroteca" | "reservas";
 
 const routeSegments: Record<AppRouteKey, Record<Locale, string>> = {
   home: { es: "", en: "", fr: "" },
@@ -8,6 +8,9 @@ const routeSegments: Record<AppRouteKey, Record<Locale, string>> = {
   gallery: { es: "galeria", en: "gallery", fr: "galerie" },
   contact: { es: "contacto", en: "contacto", fr: "contacto" },
   legal: { es: "legal", en: "legal", fr: "legal" },
+  vinos: { es: "vinos", en: "wines", fr: "vins" },
+  hemeroteca: { es: "hemeroteca", en: "archive", fr: "archives" },
+  reservas: { es: "reservas", en: "reservations", fr: "reservations" },
 };
 
 export function getLocalizedPath(lang: Locale, route: AppRouteKey) {

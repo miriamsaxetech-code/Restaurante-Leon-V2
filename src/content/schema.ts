@@ -34,7 +34,7 @@ export type ReviewPlaceholder = {
 };
 
 export type GalleryImagePlaceholder = {
-  id: string;
+  src: string;
   title: string;
   alt: string;
   note: string;
@@ -225,4 +225,5 @@ export type RestaurantContent = {
   };
   contact: ContactPlaceholder;
   legal: LegalPlaceholder;
+  google: GoogleBusiness;
 };

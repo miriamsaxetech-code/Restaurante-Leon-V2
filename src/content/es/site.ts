@@ -33,7 +33,7 @@ export const esContent: RestaurantContent = {
     titleContact: "Contacto — Bar León · Granada",
     descriptionContact: "Dirección, teléfono y horario de Bar León. Calle Pan, Plaza Nueva, Granada.",
     rating: 4.1,
-    reviewCount: 1900,
+    reviewCount: 1894,
   },
   menu: {
     sections: [
@@ -111,12 +111,12 @@ export const esContent: RestaurantContent = {
   gallery: {
     title: "Galería",
     images: [
-      { id: "barra", title: "Barra", alt: "Barra de Bar León", note: "Plano interior" },
-      { id: "comedor", title: "Comedor", alt: "Mesas del comedor", note: "Sala principal" },
-      { id: "tapa-dia", title: "Tapa del día", alt: "Plato de tapa del día", note: "Servicio mediodía" },
-      { id: "fachada", title: "Fachada", alt: "Fachada exterior del local", note: "Entrada" },
-      { id: "vino-copa", title: "Copa de vino", alt: "Copa de vino en barra", note: "Servicio de barra" },
-      { id: "cocina-pase", title: "Pase", alt: "Pase de cocina", note: "Salida de platos" },
+      { src: "/photos/set_20260219_215021.jpg", title: "Barra", alt: "Barra de Bar León", note: "Plano interior" },
+      { src: "/photos/set_20260219_205429.jpg", title: "Comedor", alt: "Mesas del comedor", note: "Sala principal" },
+      { src: "/photos/set_20260219_203757.jpg", title: "Tapa del día", alt: "Plato de tapa del día", note: "Servicio mediodía" },
+      { src: "/photos/set_20260219_205428.jpg", title: "Fachada", alt: "Fachada exterior del local", note: "Entrada" },
+      { src: "/photos/set_20260219_203604.jpg", title: "Copa de vino", alt: "Copa de vino en barra", note: "Servicio de barra" },
+      { src: "/photos/set_20260219_215012.jpg", title: "Pase", alt: "Pase de cocina", note: "Salida de platos" },
     ],
   },
   contact: {
@@ -129,9 +129,13 @@ export const esContent: RestaurantContent = {
     phoneHref: "+34958225143",
     email: "info@barleon.es",
     hours: [
-      { days: "Lun-Jue", hours: "13:00-16:00 / 20:00-23:00" },
-      { days: "Vie-Sáb", hours: "13:00-16:30 / 20:00-23:30" },
-      { days: "Dom", hours: "Cerrado" },
+      { days: "Lunes", hours: "13:00-16:00 / 20:00-23:00" },
+      { days: "Martes", hours: "13:00-16:00" },
+      { days: "Miércoles", hours: "Cerrado" },
+      { days: "Jueves", hours: "13:00-16:00 / 20:00-23:00" },
+      { days: "Viernes", hours: "13:00-16:00 / 20:30-23:30" },
+      { days: "Sábado", hours: "13:00-16:00 / 20:00-23:30" },
+      { days: "Domingo", hours: "13:00-16:00 / 20:00-23:00" },
     ],
     mapQuery: "Bar León Calle Pan Granada",
     mapUrl: "https://maps.google.com/?q=Bar+León+Calle+Pan+Granada",
@@ -145,5 +149,12 @@ export const esContent: RestaurantContent = {
     purpose: "Información del establecimiento y contacto",
     hosting: "Proveedor pendiente de completar",
     lastUpdatedISO: "2026-02-23",
+  },
+  google: {
+    mapsUrl: "https://share.google/xJVQZSEIEcJKQ0uD3",
+    reviewsUrl: "https://search.google.com/local/reviews?placeid=ChIJy0azKad5cQ0RRKraBMzGJEE",
+    writeReviewUrl: "https://search.google.com/local/writereview?placeid=ChIJy0azKad5cQ0RRKraBMzGJEE",
+    rating: 4.1,
+    reviewCount: 1894,
   },
 };

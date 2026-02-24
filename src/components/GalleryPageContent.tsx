@@ -6,16 +6,20 @@ import { GalleryGrid } from "@/components/GalleryGrid";
 export async function GalleryPageContent({ lang }: { lang: Locale }) {
   const dict = await getDictionary(lang);
   const content = getRestaurantContent(lang);
-  const realImageCount = Math.min(content.gallery.images.length, 4);
+  const realImageCount = content.gallery.images.length;
 
   return (
-    <section className="ui-container ui-section" aria-labelledby="gallery-title">
-      <h1 id="gallery-title" className="ui-heading-1" style={{ marginBottom: "0.75rem" }}>
-        {dict.gallery.title}
-      </h1>
-      <p className="ui-muted" style={{ marginTop: 0, marginBottom: "1.5rem" }}>
-        {realImageCount} items
-      </p>
+    <section className="w-full max-w-5xl mx-auto px-4 py-12" aria-labelledby="gallery-title">
+      <div className="flex flex-col items-center text-center space-y-4 mb-12">
+        <h1 id="gallery-title" className="font-display text-5xl font-black text-secondary dark:text-white mt-4 tracking-tight">
+          {dict.gallery.title}
+        </h1>
+        <div className="h-px w-16 bg-primary/30 my-4"></div>
+        <p className="text-secondary/60 dark:text-gray-400 font-sans font-medium uppercase tracking-widest text-sm">
+          {realImageCount} Fotografías
+        </p>
+      </div>
+
       <GalleryGrid items={content.gallery.images} />
     </section>
   );

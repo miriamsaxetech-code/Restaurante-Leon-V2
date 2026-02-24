@@ -33,7 +33,7 @@ export const frContent: RestaurantContent = {
     titleContact: "Contact — Bar León · Grenade",
     descriptionContact: "Adresse, téléphone et horaires du Bar León. Calle Pan, Plaza Nueva, Grenade.",
     rating: 4.1,
-    reviewCount: 1900,
+    reviewCount: 1894,
   },
   menu: {
     sections: [
@@ -111,12 +111,12 @@ export const frContent: RestaurantContent = {
   gallery: {
     title: "Galerie",
     images: [
-      { id: "barra", title: "Comptoir", alt: "Comptoir du Bar León", note: "Vue intérieure" },
-      { id: "comedor", title: "Salle", alt: "Tables de la salle", note: "Salle principale" },
-      { id: "tapa-dia", title: "Tapa du jour", alt: "Assiette de tapa du jour", note: "Service du midi" },
-      { id: "fachada", title: "Façade", alt: "Façade extérieure du local", note: "Entrée" },
-      { id: "vino-copa", title: "Verre de vin", alt: "Verre de vin au comptoir", note: "Service au comptoir" },
-      { id: "cocina-pase", title: "Passe", alt: "Passe en cuisine", note: "Sortie des plats" },
+      { src: "/photos/set_20260219_215021.jpg", title: "Comptoir", alt: "Comptoir du Bar León", note: "Vue intérieure" },
+      { src: "/photos/set_20260219_205429.jpg", title: "Salle", alt: "Tables de la salle", note: "Salle principale" },
+      { src: "/photos/set_20260219_203757.jpg", title: "Tapa du jour", alt: "Assiette de tapa du jour", note: "Service du midi" },
+      { src: "/photos/set_20260219_205428.jpg", title: "Façade", alt: "Façade extérieure du local", note: "Entrée" },
+      { src: "/photos/set_20260219_203604.jpg", title: "Verre de vin", alt: "Verre de vin au comptoir", note: "Service au comptoir" },
+      { src: "/photos/set_20260219_215012.jpg", title: "Passe", alt: "Passe en cuisine", note: "Sortie des plats" },
     ],
   },
   contact: {
@@ -129,9 +129,13 @@ export const frContent: RestaurantContent = {
     phoneHref: "+34958225143",
     email: "info@barleon.es",
     hours: [
-      { days: "Lun-Jeu", hours: "13:00-16:00 / 20:00-23:00" },
-      { days: "Ven-Sam", hours: "13:00-16:30 / 20:00-23:30" },
-      { days: "Dim", hours: "Fermé" },
+      { days: "Lundi", hours: "13:00-16:00 / 20:00-23:00" },
+      { days: "Mardi", hours: "13:00-16:00" },
+      { days: "Mercredi", hours: "Fermé" },
+      { days: "Jeudi", hours: "13:00-16:00 / 20:00-23:00" },
+      { days: "Vendredi", hours: "13:00-16:00 / 20:30-23:30" },
+      { days: "Samedi", hours: "13:00-16:00 / 20:00-23:30" },
+      { days: "Dimanche", hours: "13:00-16:00 / 20:00-23:00" },
     ],
     mapQuery: "Bar León Calle Pan Granada",
     mapUrl: "https://maps.google.com/?q=Bar+León+Calle+Pan+Granada",
@@ -145,5 +149,12 @@ export const frContent: RestaurantContent = {
     purpose: "Informations sur l'établissement et contact",
     hosting: "Hébergeur en attente",
     lastUpdatedISO: "2026-02-23",
+  },
+  google: {
+    mapsUrl: "https://share.google/xJVQZSEIEcJKQ0uD3",
+    reviewsUrl: "https://search.google.com/local/reviews?placeid=ChIJy0azKad5cQ0RRKraBMzGJEE",
+    writeReviewUrl: "https://search.google.com/local/writereview?placeid=ChIJy0azKad5cQ0RRKraBMzGJEE",
+    rating: 4.1,
+    reviewCount: 1894,
   },
 };

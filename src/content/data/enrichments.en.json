@@ -1,0 +1,214 @@
+{
+  "dishes": {
+    "tortilla_del_sacromonte": {
+      "description": "Omelette with brains, sweetbreads, ham, peppers and broad beans",
+      "info": "Iconic dish from Granada's Sacromonte quarter, born of resourceful Romani cooking. Made with offal the slaughterhouses discarded. Now a symbol of the city's cuisine.",
+      "pairing": "Manzanilla or white wine from Granada"
+    },
+    "habas_con_jamon_iberico_y_huevo_frito": {
+      "description": "Fresh broad beans with Iberian ham and fried egg",
+      "info": "Seasonal dish from the Granada plains. The beans are harvested between March and May, barely sautéed, with just enough ham for flavour.",
+      "pairing": "Young red from Granada or lager"
+    },
+    "carne_de_monte_ciervo": {
+      "description": "Venison in traditional marinade, slow-cooked",
+      "info": "Game recipe rooted in the mountains around Granada. The meat is marinated in vinegar, garlic and spices before slow-braising.",
+      "pairing": "Full-bodied red · Ribera del Duero or Muñana Rojo"
+    },
+    "rinones_al_jerez": {
+      "description": "Veal kidneys braised in sherry sauce",
+      "info": "Classic Andalusian offal dish. The fino sherry sauce is key: it reduces with the kidney juices into a concentrated, aromatic glaze.",
+      "pairing": "Fino or amontillado sherry"
+    },
+    "san_jacobo": {
+      "description": "Pork loin stuffed with ham and cheese, breaded and fried",
+      "info": "Spanish take on cordon bleu. At León it's made with fresh loin, Iberian ham and cured cheese.",
+      "pairing": "Young red or beer"
+    },
+    "callos": {
+      "description": "Tripe stew with chickpeas, chorizo and black pudding",
+      "info": "Hearty offal stew from the Andalusian and Madrid popular kitchen. At León, served tender with a smoky paprika base.",
+      "pairing": "Rioja crianza"
+    },
+    "criadillas": {
+      "description": "Veal sweetbreads, breaded or in sauce",
+      "info": "Traditional offal rarely found on modern menus. Creamy inside, crisp outside.",
+      "pairing": "Manzanilla or fino"
+    },
+    "sesos": {
+      "description": "Breaded veal brains",
+      "info": "Creamy texture and mild flavour. A cornerstone of Andalusian nose-to-tail cooking and the base of tortilla del Sacromonte.",
+      "pairing": "Dry white wine"
+    },
+    "cordobes_carne_en_salsa": {
+      "description": "Beef braised in Córdoba-style sauce",
+      "info": "Slow-cooked stew from Córdoba, with tomato, peppers and garden spices.",
+      "pairing": "Full-bodied red · Ribera or Rioja"
+    }
+  },
+  "wines": {
+    "calvente": {
+      "denominacion": "V.T. Cuesta del Sol, Granada",
+      "uva": "Vigiriega (native Granada grape)",
+      "nota": "Dry white with floral notes and mineral finish. Fresh, clean, Mediterranean character.",
+      "pairing_suggestion": "Fried fish, seafood, Russian salad"
+    },
+    "calvente_guindalera": {
+      "denominacion": "V.T. Cuesta del Sol, Granada",
+      "uva": "Grenache",
+      "nota": "Young, fruity red with cherry notes and a light body. Perfect for tapas.",
+      "pairing_suggestion": "Grilled meats, cured cheese, charcuterie"
+    },
+    "fontedei_prado_negro": {
+      "denominacion": "D.O.P. Granada Quality Wine",
+      "uva": "Tempranillo, Cabernet Sauvignon",
+      "nota": "Medium-bodied red with ripe fruit and a spiced finish.",
+      "pairing_suggestion": "Game, tripe, hearty stews"
+    },
+    "xateo": {
+      "denominacion": "V.T. Cuesta del Sol, Granada",
+      "uva": "Muscat, Vigiriega",
+      "nota": "Young aromatic white. Light sweetness and freshness, ideal as an aperitif.",
+      "pairing_suggestion": "Gazpacho, sautéed vegetables, light tapas"
+    },
+    "senorio_de_nevada": {
+      "denominacion": "D.O.P. Granada Quality Wine",
+      "uva": "Tempranillo, Cabernet",
+      "nota": "Oak-aged red, medium body, notes of oak and dark fruit.",
+      "pairing_suggestion": "Red meats, game, cured cheeses"
+    },
+    "munana_rojo": {
+      "denominacion": "D.O.P. Granada Quality Wine",
+      "uva": "Tempranillo, Grenache",
+      "nota": "Robust red with soft tannins and ripe fruit notes.",
+      "pairing_suggestion": "Game, entrecôte, lamb"
+    },
+    "munana_3_cepas": {
+      "denominacion": "D.O.P. Granada Quality Wine",
+      "uva": "Tempranillo, Cabernet, Merlot",
+      "nota": "Balanced blend with body, fruit and spice notes.",
+      "pairing_suggestion": "Stews, red meats, cheeses"
+    },
+    "delirio": {
+      "denominacion": "D.O.P. Granada Quality Wine",
+      "uva": "Tempranillo, Syrah",
+      "nota": "Young Granada red, fresh and fruity with a spiced finish.",
+      "pairing_suggestion": "Mixed tapas, charcuterie, sautéed vegetables"
+    },
+    "marques_de_caceres_reserva": {
+      "denominacion": "D.O.Ca. Rioja",
+      "uva": "Tempranillo, Grenache, Graciano",
+      "nota": "Reserva aged 24 months in oak. Complex, elegant, with ripe fruit and vanilla.",
+      "pairing_suggestion": "Roast lamb, game, cured cheeses"
+    },
+    "alcorta_crianza": {
+      "denominacion": "D.O.Ca. Rioja",
+      "uva": "Tempranillo",
+      "nota": "Round, approachable crianza. Cherry notes and a touch of oak.",
+      "pairing_suggestion": "Croquettes, entrecôte, hearty stews"
+    },
+    "faustino_crianza": {
+      "denominacion": "D.O.Ca. Rioja",
+      "uva": "Tempranillo",
+      "nota": "Classic Rioja crianza. Red fruit, gentle spice and a clean finish.",
+      "pairing_suggestion": "Grilled meats, tripe, semi-cured cheese"
+    },
+    "antano_crianza": {
+      "denominacion": "D.O.Ca. Rioja",
+      "uva": "Tempranillo",
+      "nota": "Light, straightforward crianza. Well-integrated fruit and oak.",
+      "pairing_suggestion": "Tapas, charcuterie, spoon dishes"
+    },
+    "protos_roble": {
+      "denominacion": "D.O. Ribera del Duero",
+      "uva": "Tinto Fino (Tempranillo)",
+      "nota": "Oak-aged 6 months. Fresh fruit, soft tannins and a vanilla hint.",
+      "pairing_suggestion": "Red meats, game, cheeses"
+    },
+    "valdesantos_roble": {
+      "denominacion": "D.O. Ribera del Duero",
+      "uva": "Tempranillo",
+      "nota": "Young, balanced oak-aged red. Dark fruit and a smooth palate.",
+      "pairing_suggestion": "Entrecôte, lamb, Iberian charcuterie"
+    },
+    "castillo_de_aza_crianza": {
+      "denominacion": "D.O. Ribera del Duero",
+      "uva": "Tempranillo",
+      "nota": "Crianza aged 12 months in oak. Medium body, fruit and leather notes.",
+      "pairing_suggestion": "Game, tripe, robust stews"
+    },
+    "ribera_de_los_molinos": {
+      "denominacion": "D.O. Ribera del Duero",
+      "uva": "Tempranillo",
+      "nota": "Young Ribera red. Fresh, fruity, with light tannins.",
+      "pairing_suggestion": "Tapas, grilled meats, cured cheese"
+    },
+    "munana_flamenco_semi": {
+      "denominacion": "D.O.P. Granada Quality Wine",
+      "uva": "Muscat, Chardonnay",
+      "nota": "Semi-sweet Granada white. Aromatic, with tropical fruit and orange blossom.",
+      "pairing_suggestion": "Aperitif, salads, light desserts"
+    },
+    "d_o_rueda_verdejo": {
+      "denominacion": "D.O. Rueda",
+      "uva": "Verdejo",
+      "nota": "Dry, fresh and herbaceous white. Fresh grass and citrus notes.",
+      "pairing_suggestion": "Seafood, fried fish, Russian salad"
+    },
+    "yllera_5_5": {
+      "denominacion": "V.T. Castilla y León",
+      "uva": "Verdejo, Muscat",
+      "nota": "Low-alcohol white (5.5°), light and fruity. Subtle sweetness.",
+      "pairing_suggestion": "Aperitif, light tapas, desserts"
+    },
+    "castillo_de_san_diego": {
+      "denominacion": "V.T. Cádiz",
+      "uva": "Palomino Fino",
+      "nota": "Dry white from Cádiz, light and fresh with a saline hint.",
+      "pairing_suggestion": "Fried fish, anchovies, seafood"
+    },
+    "maestrante_semi": {
+      "denominacion": "V.T. Andalucía",
+      "uva": "Muscat, Palomino",
+      "nota": "Soft, aromatic semi-sweet white. Light and easy-drinking.",
+      "pairing_suggestion": "Aperitif, salads, homemade desserts"
+    }
+  },
+  "generosos": [
+    {
+      "name": "Fino",
+      "denominacion": "D.O. Jerez",
+      "nota": "Dry, pale, with almond and yeast notes. Aged under flor veil.",
+      "pairing_suggestion": "Iberian ham, olives, fried fish",
+      "price": "3,50 €"
+    },
+    {
+      "name": "Manzanilla",
+      "denominacion": "D.O. Manzanilla-Sanlúcar",
+      "nota": "Sanlúcar's fino: more saline and lighter, with Atlantic breeze. Dry and fresh.",
+      "pairing_suggestion": "Seafood, tortilla del Sacromonte, anchovies",
+      "price": "3,50 €"
+    },
+    {
+      "name": "Amontillado",
+      "denominacion": "D.O. Jerez",
+      "nota": "Starts as fino, then ages oxidatively. Amber, with walnut and hazelnut notes.",
+      "pairing_suggestion": "Kidneys al Jerez, consommé, cured cheese",
+      "price": "4,00 €"
+    },
+    {
+      "name": "Oloroso",
+      "denominacion": "D.O. Jerez",
+      "nota": "Full oxidative ageing. Dry, complex, with notes of walnut, tobacco and leather.",
+      "pairing_suggestion": "Game, tripe, hearty stews",
+      "price": "4,00 €"
+    },
+    {
+      "name": "Pedro Ximénez",
+      "denominacion": "D.O. Jerez / Montilla-Moriles",
+      "nota": "Sweet and dense, with raisin, fig and honey notes. Sun-dried grapes.",
+      "pairing_suggestion": "Desserts, ice cream, blue cheese",
+      "price": "4,50 €"
+    }
+  ]
+}

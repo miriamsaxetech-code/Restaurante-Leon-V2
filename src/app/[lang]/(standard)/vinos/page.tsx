@@ -1,8 +1,9 @@
 import type { Locale } from "@/i18n/config";
-import type { Metadata } from "next";
 import { getDictionary } from "@/i18n/dictionaries";
-import { MenuPageClient } from "@/components/MenuPageClient";
 import { getRestaurantContent } from "@/content";
+import { getSiteLabels, getWines } from "@/content/loaders";
+import { WinesPageClient } from "@/components/WinesPageClient";
+import type { Metadata } from "next";
 
 export async function generateMetadata({
   params,
@@ -15,13 +16,13 @@ export async function generateMetadata({
     title: content.seo.titleMenu,
     description: content.seo.descriptionMenu,
     alternates: {
-      canonical: `/${lang}/menu`,
-      languages: { es: "/es/menu", en: "/en/menu", fr: "/fr/menu" },
+      canonical: `/${lang}/vinos`,
+      languages: { es: "/es/vinos", en: "/en/wines", fr: "/fr/vins" },
     },
   };
 }
 
-export default async function MenuPage({
+export default async function VinosPage({
   params,
 }: {
   params: Promise<{ lang: string }>;
@@ -29,12 +30,8 @@ export default async function MenuPage({
   const { lang } = await params;
   const dict = await getDictionary(lang as Locale);
   const content = getRestaurantContent(lang as Locale);
+  const wines = await getWines(lang as Locale);
+  const uiLabels = getSiteLabels(lang as Locale);
 
-  return (
-    <MenuPageClient
-      dict={dict}
-      content={content}
-      lang={lang as Locale}
-    />
-  );
+  return <WinesPageClient lang={lang as Locale} dict={dict} wines={wines} uiLabels={uiLabels} content={content} />;
 }

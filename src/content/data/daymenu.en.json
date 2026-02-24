@@ -1,24 +1,31 @@
 {
   "label": "Daily menu",
   "priceEUR": 12.50,
-  "availabilityNote": "Weekdays 13:00–16:00",
-  "includes": ["Bread", "Dessert or coffee"],
-  "aside": "Drinks not included",
+  "availabilityNote": "Monday to Friday, 13:00–16:00",
+  "includes": ["Bread", "Dessert"],
+  "aside": "VAT included. Drinks not included.",
   "sections": [
     {
-      "title": "First courses",
+      "title": "Starters",
       "items": [
-        "Stewed lentils",
-        "Granada-style stew",
-        "Mixed salad"
+        "Sopa de picadillo",
+        "Ensaladilla rusa",
+        "Gazpacho andaluz"
       ]
     },
     {
-      "title": "Main courses",
+      "title": "Mains",
       "items": [
-        "Roast chicken with side dish",
-        "Hake in green sauce",
-        "Grilled pork loin with potatoes"
+        "Lomo salteado",
+        "Calamares fritos",
+        "Dish of the day"
+      ]
+    },
+    {
+      "title": "Included",
+      "items": [
+        "Bread",
+        "Dessert of the day"
       ]
     }
   ]

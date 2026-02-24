@@ -1,66 +1,261 @@
 {
   "categories": [
     {
-      "title": "Red Wines",
+      "title": "Granada Wines",
       "items": [
         {
-          "name": "Señorío de Nevada Tinto",
+          "name": "Señorío de Nevada",
           "type": "tinto",
-          "region": "Granada",
+          "region": "D.O.P. Granada Quality Wine",
+          "grape": "Tempranillo, Cabernet",
+          "note": "Oak-aged red, medium body, notes of oak and dark fruit.",
+          "pairing": "Red meats, game, cured cheeses",
+          "price": "20,00 €"
+        },
+        {
+          "name": "Calvente Guindalera",
+          "type": "tinto",
+          "region": "V.T. Cuesta del Sol, Granada",
+          "grape": "Grenache",
+          "note": "Young, fruity red with cherry notes and a light body. Perfect for tapas.",
+          "pairing": "Grilled meats, cured cheese, charcuterie",
+          "price": "18,00 €"
+        },
+        {
+          "name": "Fontedei Prado Negro",
+          "type": "tinto",
+          "region": "D.O.P. Granada Quality Wine",
           "grape": "Tempranillo, Cabernet Sauvignon",
-          "note": "Fruity, soft tannins. Short barrel ageing.",
-          "pairing": "Pork cheeks, red meats",
-          "price": "€18.00"
+          "note": "Medium-bodied red with ripe fruit and a spiced finish.",
+          "pairing": "Game, tripe, hearty stews",
+          "price": "17,00 €"
         },
         {
-          "name": "Marqués de Cáceres Crianza",
+          "name": "Delirio",
           "type": "tinto",
-          "region": "Rioja",
-          "grape": "Tempranillo",
-          "note": "Balanced, notes of vanilla and red berries.",
-          "pairing": "Croquettes, meat sharing plates",
-          "price": "€16.00"
+          "region": "D.O.P. Granada Quality Wine",
+          "grape": "Tempranillo, Syrah",
+          "note": "Young Granada red, fresh and fruity with a spiced finish.",
+          "pairing": "Mixed tapas, charcuterie, sautéed vegetables",
+          "price": "17,00 €"
         },
         {
-          "name": "Protos Roble",
+          "name": "Muñana Rojo",
           "type": "tinto",
-          "region": "Ribera del Duero",
-          "grape": "Tinto Fino (Tempranillo)",
-          "note": "Intense, fruity with a touch of oak.",
-          "pairing": "Kidneys in sherry, tripe",
-          "price": "€17.50"
+          "region": "D.O.P. Granada Quality Wine",
+          "grape": "Tempranillo, Grenache",
+          "note": "Robust red with soft tannins and ripe fruit notes.",
+          "pairing": "Game, entrecôte, lamb",
+          "price": "19,00 €"
+        },
+        {
+          "name": "Muñana 3 Cepas",
+          "type": "tinto",
+          "region": "D.O.P. Granada Quality Wine",
+          "grape": "Tempranillo, Cabernet, Merlot",
+          "note": "Balanced blend with body, fruit and spice notes.",
+          "pairing": "Stews, red meats, cheeses",
+          "price": "21,00 €"
         }
       ]
     },
     {
-      "title": "White & Fortified Wines",
+      "title": "Rioja",
       "items": [
         {
-          "name": "Verdejo Rueda",
+          "name": "Marqués de Cáceres Reserva",
+          "type": "tinto",
+          "region": "D.O.Ca. Rioja",
+          "grape": "Tempranillo, Grenache, Graciano",
+          "note": "Reserva aged 24 months in oak. Complex, elegant, with ripe fruit and vanilla.",
+          "pairing": "Roast lamb, game, cured cheeses",
+          "price": "26,00 €"
+        },
+        {
+          "name": "Alcorta Crianza",
+          "type": "tinto",
+          "region": "D.O.Ca. Rioja",
+          "grape": "Tempranillo",
+          "note": "Round, approachable crianza. Cherry notes and a touch of oak.",
+          "pairing": "Croquettes, entrecôte, hearty stews",
+          "price": "18,00 €"
+        },
+        {
+          "name": "Faustino Crianza",
+          "type": "tinto",
+          "region": "D.O.Ca. Rioja",
+          "grape": "Tempranillo",
+          "note": "Classic Rioja crianza. Red fruit, gentle spice and a clean finish.",
+          "pairing": "Grilled meats, tripe, semi-cured cheese",
+          "price": "18,00 €"
+        },
+        {
+          "name": "Antaño Crianza",
+          "type": "tinto",
+          "region": "D.O.Ca. Rioja",
+          "grape": "Tempranillo",
+          "note": "Light, straightforward crianza. Well-integrated fruit and oak.",
+          "pairing": "Tapas, charcuterie, spoon dishes",
+          "price": "17,00 €"
+        }
+      ]
+    },
+    {
+      "title": "Ribera del Duero",
+      "items": [
+        {
+          "name": "Protos Roble",
+          "type": "tinto",
+          "region": "D.O. Ribera del Duero",
+          "grape": "Tinto Fino (Tempranillo)",
+          "note": "Oak-aged 6 months. Fresh fruit, soft tannins and a vanilla hint.",
+          "pairing": "Red meats, game, cheeses",
+          "price": "19,00 €"
+        },
+        {
+          "name": "Valdesantos Roble",
+          "type": "tinto",
+          "region": "D.O. Ribera del Duero",
+          "grape": "Tempranillo",
+          "note": "Young, balanced oak-aged red. Dark fruit and a smooth palate.",
+          "pairing": "Entrecôte, lamb, Iberian charcuterie",
+          "price": "17,00 €"
+        },
+        {
+          "name": "Castillo de Aza Crianza",
+          "type": "tinto",
+          "region": "D.O. Ribera del Duero",
+          "grape": "Tempranillo",
+          "note": "Crianza aged 12 months in oak. Medium body, fruit and leather notes.",
+          "pairing": "Game, tripe, robust stews",
+          "price": "19,00 €"
+        },
+        {
+          "name": "Ribera de los Molinos",
+          "type": "tinto",
+          "region": "D.O. Ribera del Duero",
+          "grape": "Tempranillo",
+          "note": "Young Ribera red. Fresh, fruity, with light tannins.",
+          "pairing": "Tapas, grilled meats, cured cheese",
+          "price": "17,00 €"
+        }
+      ]
+    },
+    {
+      "title": "Whites",
+      "items": [
+        {
+          "name": "Calvente",
           "type": "blanco",
-          "region": "Rueda",
+          "region": "V.T. Cuesta del Sol, Granada",
+          "grape": "Vigiriega (native Granada grape)",
+          "note": "Dry white with floral notes and mineral finish. Fresh, clean, Mediterranean character.",
+          "pairing": "Fried fish, seafood, Russian salad",
+          "price": "21,00 €"
+        },
+        {
+          "name": "Xateo",
+          "type": "blanco",
+          "region": "V.T. Cuesta del Sol, Granada",
+          "grape": "Muscat, Vigiriega",
+          "note": "Young aromatic white. Light sweetness and freshness, ideal as an aperitif.",
+          "pairing": "Gazpacho, sautéed vegetables, light tapas",
+          "price": "18,00 €"
+        },
+        {
+          "name": "Muñana Flamenco Semi",
+          "type": "blanco",
+          "region": "D.O.P. Granada Quality Wine",
+          "grape": "Muscat, Chardonnay",
+          "note": "Semi-sweet Granada white. Aromatic, with tropical fruit and orange blossom.",
+          "pairing": "Aperitif, salads, light desserts",
+          "price": "18,00 €"
+        },
+        {
+          "name": "D.O. Rueda Verdejo",
+          "type": "blanco",
+          "region": "D.O. Rueda",
           "grape": "Verdejo",
-          "note": "Fresh, herbaceous, pleasant bitter finish.",
-          "pairing": "Russian salad, fish dishes",
-          "price": "€14.00"
+          "note": "Dry, fresh and herbaceous white. Fresh grass and citrus notes.",
+          "pairing": "Seafood, fried fish, Russian salad",
+          "price": "17,00 €"
         },
         {
-          "name": "Fino Tío Pepe",
-          "type": "generoso",
-          "region": "Jerez",
-          "grape": "Palomino Fino",
-          "note": "Dry, almond notes, flor yeast character.",
-          "pairing": "Sacromonte omelette, cold tapas",
-          "price": "€3.50"
+          "name": "Yllera 5.5",
+          "type": "blanco",
+          "region": "V.T. Castilla y León",
+          "grape": "Verdejo, Muscat",
+          "note": "Low-alcohol white (5.5°), light and fruity. Subtle sweetness.",
+          "pairing": "Aperitif, light tapas, desserts",
+          "price": "19,00 €"
         },
         {
-          "name": "Manzanilla La Gitana",
-          "type": "generoso",
-          "region": "Sanlúcar de Barrameda",
+          "name": "Castillo de San Diego",
+          "type": "blanco",
+          "region": "V.T. Cádiz",
           "grape": "Palomino Fino",
-          "note": "Light, saline, chamomile aroma.",
-          "pairing": "Anchovies, seafood",
-          "price": "€3.50"
+          "note": "Dry white from Cádiz, light and fresh with a saline hint.",
+          "pairing": "Fried fish, anchovies, seafood",
+          "price": "17,50 €"
+        },
+        {
+          "name": "Maestrante Semi",
+          "type": "blanco",
+          "region": "V.T. Andalucía",
+          "grape": "Muscat, Palomino",
+          "note": "Soft, aromatic semi-sweet white. Light and easy-drinking.",
+          "pairing": "Aperitif, salads, homemade desserts",
+          "price": "17,50 €"
+        }
+      ]
+    },
+    {
+      "title": "Fortified Wines",
+      "items": [
+        {
+          "name": "Fino",
+          "type": "generoso",
+          "region": "D.O. Jerez",
+          "grape": "",
+          "note": "Dry, pale, with almond and yeast notes. Aged under flor veil.",
+          "pairing": "Iberian ham, olives, fried fish",
+          "price": "3,50 €"
+        },
+        {
+          "name": "Manzanilla",
+          "type": "generoso",
+          "region": "D.O. Manzanilla-Sanlúcar",
+          "grape": "",
+          "note": "Sanlúcar's fino: more saline and lighter, with Atlantic breeze. Dry and fresh.",
+          "pairing": "Seafood, tortilla del Sacromonte, anchovies",
+          "price": "3,50 €"
+        },
+        {
+          "name": "Amontillado",
+          "type": "generoso",
+          "region": "D.O. Jerez",
+          "grape": "",
+          "note": "Starts as fino, then ages oxidatively. Amber, with walnut and hazelnut notes.",
+          "pairing": "Kidneys al Jerez, consommé, cured cheese",
+          "price": "4,00 €"
+        },
+        {
+          "name": "Oloroso",
+          "type": "generoso",
+          "region": "D.O. Jerez",
+          "grape": "",
+          "note": "Full oxidative ageing. Dry, complex, with notes of walnut, tobacco and leather.",
+          "pairing": "Game, tripe, hearty stews",
+          "price": "4,00 €"
+        },
+        {
+          "name": "Pedro Ximénez",
+          "type": "generoso",
+          "region": "D.O. Jerez / Montilla-Moriles",
+          "grape": "",
+          "note": "Sweet and dense, with raisin, fig and honey notes. Sun-dried grapes.",
+          "pairing": "Desserts, ice cream, blue cheese",
+          "price": "4,50 €"
         }
       ]
     }

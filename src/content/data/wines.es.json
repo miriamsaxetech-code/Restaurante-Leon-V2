@@ -1,66 +1,261 @@
 {
   "categories": [
     {
-      "title": "Tintos",
+      "title": "Vinos de Granada",
       "items": [
         {
-          "name": "Señorío de Nevada Tinto",
+          "name": "Señorío de Nevada",
           "type": "tinto",
-          "region": "Granada",
-          "grape": "Tempranillo, Cabernet Sauvignon",
-          "note": "Afrutado, taninos suaves. Crianza corta en barrica.",
-          "pairing": "Carrillada, carnes rojas",
+          "region": "D.O.P. Vino de Calidad de Granada",
+          "grape": "Tempranillo, Cabernet",
+          "note": "Tinto con crianza, cuerpo medio y notas de roble y fruta negra.",
+          "pairing": "Carnes rojas, caza, quesos curados",
+          "price": "20,00 €"
+        },
+        {
+          "name": "Calvente Guindalera",
+          "type": "tinto",
+          "region": "V.T. Cuesta del Sol, Granada",
+          "grape": "Garnacha tinta",
+          "note": "Tinto joven, afrutado, con notas de cereza y un paso ligero. Ideal para tapeo.",
+          "pairing": "Carnes a la brasa, queso curado, embutidos",
           "price": "18,00 €"
         },
         {
-          "name": "Marqués de Cáceres Crianza",
+          "name": "Fontedei Prado Negro",
           "type": "tinto",
-          "region": "Rioja",
-          "grape": "Tempranillo",
-          "note": "Equilibrado, notas de vainilla y frutos rojos.",
-          "pairing": "Croquetas, raciones de carne",
-          "price": "16,00 €"
+          "region": "D.O.P. Vino de Calidad de Granada",
+          "grape": "Tempranillo, Cabernet Sauvignon",
+          "note": "Tinto con estructura media, notas de fruta madura y un final especiado.",
+          "pairing": "Carne de monte, callos, guisos de cuchara",
+          "price": "17,00 €"
         },
+        {
+          "name": "Delirio",
+          "type": "tinto",
+          "region": "D.O.P. Vino de Calidad de Granada",
+          "grape": "Tempranillo, Syrah",
+          "note": "Tinto joven de Granada, fresco y afrutado con fondo especiado.",
+          "pairing": "Tapas variadas, embutidos, verduras salteadas",
+          "price": "17,00 €"
+        },
+        {
+          "name": "Muñana Rojo",
+          "type": "tinto",
+          "region": "D.O.P. Vino de Calidad de Granada",
+          "grape": "Tempranillo, Garnacha",
+          "note": "Tinto robusto con taninos suaves y fondo de fruta madura.",
+          "pairing": "Carne de monte, entrecot, cordero",
+          "price": "19,00 €"
+        },
+        {
+          "name": "Muñana 3 Cepas",
+          "type": "tinto",
+          "region": "D.O.P. Vino de Calidad de Granada",
+          "grape": "Tempranillo, Cabernet, Merlot",
+          "note": "Coupage con cuerpo, equilibrado, con notas de fruta y especias.",
+          "pairing": "Guisos, carnes rojas, quesos",
+          "price": "21,00 €"
+        }
+      ]
+    },
+    {
+      "title": "Rioja",
+      "items": [
+        {
+          "name": "Marqués de Cáceres Reserva",
+          "type": "tinto",
+          "region": "D.O.Ca. Rioja",
+          "grape": "Tempranillo, Garnacha, Graciano",
+          "note": "Reserva con 24 meses en barrica. Complejo, elegante, con fruta madura y vainilla.",
+          "pairing": "Cordero asado, carne de monte, quesos curados",
+          "price": "26,00 €"
+        },
+        {
+          "name": "Alcorta Crianza",
+          "type": "tinto",
+          "region": "D.O.Ca. Rioja",
+          "grape": "Tempranillo",
+          "note": "Tinto crianza redondo y accesible. Notas de cereza y un toque de roble.",
+          "pairing": "Croquetas, entrecot, guisos de cuchara",
+          "price": "18,00 €"
+        },
+        {
+          "name": "Faustino Crianza",
+          "type": "tinto",
+          "region": "D.O.Ca. Rioja",
+          "grape": "Tempranillo",
+          "note": "Crianza clásico riojano. Fruta roja, especias suaves y final limpio.",
+          "pairing": "Carnes a la brasa, callos, queso semicurado",
+          "price": "18,00 €"
+        },
+        {
+          "name": "Antaño Crianza",
+          "type": "tinto",
+          "region": "D.O.Ca. Rioja",
+          "grape": "Tempranillo",
+          "note": "Crianza ligero y franco. Fruta y madera bien integrada.",
+          "pairing": "Tapas, embutidos, platos de cuchara",
+          "price": "17,00 €"
+        }
+      ]
+    },
+    {
+      "title": "Ribera del Duero",
+      "items": [
         {
           "name": "Protos Roble",
           "type": "tinto",
-          "region": "Ribera del Duero",
+          "region": "D.O. Ribera del Duero",
           "grape": "Tinto Fino (Tempranillo)",
-          "note": "Intenso, frutal con toque de roble.",
-          "pairing": "Riñones al Jerez, callos",
+          "note": "Roble con 6 meses en barrica. Fruta fresca, taninos suaves y recuerdo a vainilla.",
+          "pairing": "Carnes rojas, carne de monte, quesos",
+          "price": "19,00 €"
+        },
+        {
+          "name": "Valdesantos Roble",
+          "type": "tinto",
+          "region": "D.O. Ribera del Duero",
+          "grape": "Tempranillo",
+          "note": "Tinto roble joven y equilibrado. Fruta negra y paso amable.",
+          "pairing": "Entrecot, cordero, embutidos ibéricos",
+          "price": "17,00 €"
+        },
+        {
+          "name": "Castillo de Aza Crianza",
+          "type": "tinto",
+          "region": "D.O. Ribera del Duero",
+          "grape": "Tempranillo",
+          "note": "Crianza con 12 meses en barrica. Estructura media, notas de fruta y cuero.",
+          "pairing": "Carne de monte, callos, guisos contundentes",
+          "price": "19,00 €"
+        },
+        {
+          "name": "Ribera de los Molinos",
+          "type": "tinto",
+          "region": "D.O. Ribera del Duero",
+          "grape": "Tempranillo",
+          "note": "Tinto joven de Ribera. Fresco, afrutado, con taninos ligeros.",
+          "pairing": "Tapas, carnes a la plancha, queso curado",
+          "price": "17,00 €"
+        }
+      ]
+    },
+    {
+      "title": "Blancos",
+      "items": [
+        {
+          "name": "Calvente",
+          "type": "blanco",
+          "region": "V.T. Cuesta del Sol, Granada",
+          "grape": "Vigiriega (variedad autóctona granadina)",
+          "note": "Blanco seco con notas florales y fondo mineral. Fresco, limpio y con personalidad mediterránea.",
+          "pairing": "Fritura de pescado, mariscos, ensaladilla",
+          "price": "21,00 €"
+        },
+        {
+          "name": "Xateo",
+          "type": "blanco",
+          "region": "V.T. Cuesta del Sol, Granada",
+          "grape": "Moscatel, Vigiriega",
+          "note": "Blanco joven y aromático. Ligero dulzor y frescura, perfecto para el aperitivo.",
+          "pairing": "Gazpacho, verduras salteadas, tapas ligeras",
+          "price": "18,00 €"
+        },
+        {
+          "name": "Muñana Flamenco Semi",
+          "type": "blanco",
+          "region": "D.O.P. Vino de Calidad de Granada",
+          "grape": "Moscatel, Chardonnay",
+          "note": "Blanco semidulce de Granada. Aromático, con fruta tropical y flor de azahar.",
+          "pairing": "Aperitivo, ensaladas, postres ligeros",
+          "price": "18,00 €"
+        },
+        {
+          "name": "D.O. Rueda Verdejo",
+          "type": "blanco",
+          "region": "D.O. Rueda",
+          "grape": "Verdejo",
+          "note": "Blanco seco, fresco y herbáceo. Hierba fresca y cítricos.",
+          "pairing": "Mariscos, fritura de pescado, ensaladilla",
+          "price": "17,00 €"
+        },
+        {
+          "name": "Yllera 5.5",
+          "type": "blanco",
+          "region": "V.T. Castilla y León",
+          "grape": "Verdejo, Moscatel",
+          "note": "Blanco de baja graduación (5,5°), ligero y afrutado. Dulzor sutil.",
+          "pairing": "Aperitivo, tapas ligeras, postres",
+          "price": "19,00 €"
+        },
+        {
+          "name": "Castillo de San Diego",
+          "type": "blanco",
+          "region": "V.T. Cádiz",
+          "grape": "Palomino Fino",
+          "note": "Blanco seco gaditano, ligero y fresco, con recuerdo salino.",
+          "pairing": "Fritura de pescado, boquerones, mariscos",
+          "price": "17,50 €"
+        },
+        {
+          "name": "Maestrante Semi",
+          "type": "blanco",
+          "region": "V.T. Andalucía",
+          "grape": "Moscatel, Palomino",
+          "note": "Blanco semidulce suave y aromático. Ligero y fácil de beber.",
+          "pairing": "Aperitivo, ensaladas, postres caseros",
           "price": "17,50 €"
         }
       ]
     },
     {
-      "title": "Blancos y generosos",
+      "title": "Generosos",
       "items": [
         {
-          "name": "Verdejo Rueda",
-          "type": "blanco",
-          "region": "Rueda",
-          "grape": "Verdejo",
-          "note": "Fresco, herbáceo, final amargo agradable.",
-          "pairing": "Ensaladilla rusa, pescados",
-          "price": "14,00 €"
-        },
-        {
-          "name": "Fino Tío Pepe",
+          "name": "Fino",
           "type": "generoso",
-          "region": "Jerez",
-          "grape": "Palomino Fino",
-          "note": "Seco, almendrado, levadura de flor.",
-          "pairing": "Tortilla del Sacromonte, tapas frías",
+          "region": "D.O. Jerez",
+          "grape": "",
+          "note": "Seco, pálido, con notas de almendra y levadura. Crianza biológica bajo velo de flor.",
+          "pairing": "Jamón ibérico, aceitunas, fritura de pescado",
           "price": "3,50 €"
         },
         {
-          "name": "Manzanilla La Gitana",
+          "name": "Manzanilla",
           "type": "generoso",
-          "region": "Sanlúcar de Barrameda",
-          "grape": "Palomino Fino",
-          "note": "Ligero, salino, aroma a camomila.",
-          "pairing": "Boquerones, marisco",
+          "region": "D.O. Manzanilla-Sanlúcar de Barrameda",
+          "grape": "",
+          "note": "Fino de Sanlúcar: más salino y ligero, con brisa atlántica. Seco y fresco.",
+          "pairing": "Mariscos, tortilla del Sacromonte, boquerones",
           "price": "3,50 €"
+        },
+        {
+          "name": "Amontillado",
+          "type": "generoso",
+          "region": "D.O. Jerez",
+          "grape": "",
+          "note": "Comienza como fino y evoluciona con crianza oxidativa. Color ámbar, notas de nuez y avellana.",
+          "pairing": "Riñones al Jerez, consomé, queso curado",
+          "price": "4,00 €"
+        },
+        {
+          "name": "Oloroso",
+          "type": "generoso",
+          "region": "D.O. Jerez",
+          "grape": "",
+          "note": "Crianza oxidativa completa. Seco, complejo, con notas de nuez, tabaco y cuero.",
+          "pairing": "Carne de monte, callos, guisos de cuchara",
+          "price": "4,00 €"
+        },
+        {
+          "name": "Pedro Ximénez",
+          "type": "generoso",
+          "region": "D.O. Jerez / Montilla-Moriles",
+          "grape": "",
+          "note": "Dulce, denso, con notas de pasas, higos y miel. Uva secada al sol.",
+          "pairing": "Postres, helado, queso azul",
+          "price": "4,50 €"
         }
       ]
     }

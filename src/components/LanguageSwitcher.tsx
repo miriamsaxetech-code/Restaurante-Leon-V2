@@ -15,7 +15,7 @@ export function LanguageSwitcher({ currentLang }: { currentLang: Locale }) {
   const pathname = usePathname() || `/${currentLang}`;
 
   return (
-    <div aria-label="Language switcher" style={{ display: "flex", gap: "0.25rem" }}>
+    <div aria-label="Language switcher" className="flex items-center gap-1">
       {locales.map((locale) => {
         const active = locale === currentLang;
         return (
@@ -24,16 +24,8 @@ export function LanguageSwitcher({ currentLang }: { currentLang: Locale }) {
             href={localizePathname(pathname, locale)}
             hrefLang={locale}
             aria-current={active ? "page" : undefined}
-            className="ui-tap"
-            style={{
-              minWidth: "2.5rem",
-              justifyContent: "center",
-              border: `1px solid ${active ? "var(--color-burgundy)" : "var(--color-border)"}`,
-              color: active ? "var(--color-burgundy)" : "var(--color-ink-muted)",
-              textDecoration: "none",
-              fontSize: "var(--text-xs)",
-              fontWeight: 600,
-            }}
+            className="ui-pill ui-tap min-w-10 px-3 text-[11px] tracking-[0.12em]"
+            data-active={active ? "true" : "false"}
           >
             {labels[locale]}
           </Link>

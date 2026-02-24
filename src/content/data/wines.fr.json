@@ -1,0 +1,263 @@
+{
+  "categories": [
+    {
+      "title": "Vins de Grenade",
+      "items": [
+        {
+          "name": "Señorío de Nevada",
+          "type": "tinto",
+          "region": "D.O.P. Vin de Qualité de Grenade",
+          "grape": "Tempranillo, Cabernet",
+          "note": "Rouge élevé en fût, corps moyen, notes de chêne et fruits noirs.",
+          "pairing": "Viandes rouges, gibier, fromages affinés",
+          "price": "20,00 €"
+        },
+        {
+          "name": "Calvente Guindalera",
+          "type": "tinto",
+          "region": "V.T. Cuesta del Sol, Grenade",
+          "grape": "Grenache",
+          "note": "Rouge jeune, fruité, notes de cerise et bouche légère. Idéal pour le tapeo.",
+          "pairing": "Viandes grillées, fromage affiné, charcuterie",
+          "price": "18,00 €"
+        },
+        {
+          "name": "Fontedei Prado Negro",
+          "type": "tinto",
+          "region": "D.O.P. Vin de Qualité de Grenade",
+          "grape": "Tempranillo, Cabernet Sauvignon",
+          "note": "Rouge de structure moyenne, fruits mûrs et finale épicée.",
+          "pairing": "Gibier, tripes, ragoûts",
+          "price": "17,00 €"
+        },
+        {
+          "name": "Delirio",
+          "type": "tinto",
+          "region": "D.O.P. Vin de Qualité de Grenade",
+          "grape": "Tempranillo, Syrah",
+          "note": "Rouge jeune de Grenade, frais et fruité, fond épicé.",
+          "pairing": "Tapas variées, charcuterie, légumes sautés",
+          "price": "17,00 €"
+        },
+        {
+          "name": "Muñana Rojo",
+          "type": "tinto",
+          "region": "D.O.P. Vin de Qualité de Grenade",
+          "grape": "Tempranillo, Grenache",
+          "note": "Rouge robuste aux tanins souples et fruits mûrs.",
+          "pairing": "Gibier, entrecôte, agneau",
+          "price": "19,00 €"
+        },
+        {
+          "name": "Muñana 3 Cepas",
+          "type": "tinto",
+          "region": "D.O.P. Vin de Qualité de Grenade",
+          "grape": "Tempranillo, Cabernet, Merlot",
+          "note": "Assemblage équilibré, structuré, notes de fruits et d'épices.",
+          "pairing": "Ragoûts, viandes rouges, fromages",
+          "price": "21,00 €"
+        }
+      ]
+    },
+    {
+      "title": "Rioja",
+      "items": [
+        {
+          "name": "Marqués de Cáceres Reserva",
+          "type": "tinto",
+          "region": "D.O.Ca. Rioja",
+          "grape": "Tempranillo, Grenache, Graciano",
+          "note": "Reserva élevé 24 mois en fût. Complexe, élégant, fruits mûrs et vanille.",
+          "pairing": "Agneau rôti, gibier, fromages affinés",
+          "price": "26,00 €"
+        },
+        {
+          "name": "Alcorta Crianza",
+          "type": "tinto",
+          "region": "D.O.Ca. Rioja",
+          "grape": "Tempranillo",
+          "note": "Crianza rond et accessible. Notes de cerise et touche boisée.",
+          "pairing": "Croquettes, entrecôte, ragoûts",
+          "price": "18,00 €"
+        },
+        {
+          "name": "Faustino Crianza",
+          "type": "tinto",
+          "region": "D.O.Ca. Rioja",
+          "grape": "Tempranillo",
+          "note": "Crianza classique de la Rioja. Fruits rouges, épices douces et finale nette.",
+          "pairing": "Viandes grillées, tripes, fromage demi-affiné",
+          "price": "18,00 €"
+        },
+        {
+          "name": "Antaño Crianza",
+          "type": "tinto",
+          "region": "D.O.Ca. Rioja",
+          "grape": "Tempranillo",
+          "note": "Crianza léger et franc. Fruit et bois bien intégrés.",
+          "pairing": "Tapas, charcuterie, plats mijotés",
+          "price": "17,00 €"
+        }
+      ]
+    },
+    {
+      "title": "Ribera del Duero",
+      "items": [
+        {
+          "name": "Protos Roble",
+          "type": "tinto",
+          "region": "D.O. Ribera del Duero",
+          "grape": "Tinto Fino (Tempranillo)",
+          "note": "Élevé 6 mois en fût. Fruit frais, tanins souples et touche vanillée.",
+          "pairing": "Viandes rouges, gibier, fromages",
+          "price": "19,00 €"
+        },
+        {
+          "name": "Valdesantos Roble",
+          "type": "tinto",
+          "region": "D.O. Ribera del Duero",
+          "grape": "Tempranillo",
+          "note": "Rouge jeune élevé en fût, équilibré. Fruits noirs et bouche aimable.",
+          "pairing": "Entrecôte, agneau, charcuterie ibérique",
+          "price": "17,00 €"
+        },
+        {
+          "name": "Castillo de Aza Crianza",
+          "type": "tinto",
+          "region": "D.O. Ribera del Duero",
+          "grape": "Tempranillo",
+          "note": "Crianza 12 mois en fût. Structure moyenne, notes de fruit et de cuir.",
+          "pairing": "Gibier, tripes, ragoûts consistants",
+          "price": "19,00 €"
+        },
+        {
+          "name": "Ribera de los Molinos",
+          "type": "tinto",
+          "region": "D.O. Ribera del Duero",
+          "grape": "Tempranillo",
+          "note": "Rouge jeune de Ribera. Frais, fruité, tanins légers.",
+          "pairing": "Tapas, viandes grillées, fromage affiné",
+          "price": "17,00 €"
+        }
+      ]
+    },
+    {
+      "title": "Blancs",
+      "items": [
+        {
+          "name": "Calvente",
+          "type": "blanco",
+          "region": "V.T. Cuesta del Sol, Grenade",
+          "grape": "Vigiriega (cépage autochtone de Grenade)",
+          "note": "Blanc sec aux notes florales et fond minéral. Frais, net, caractère méditerranéen.",
+          "pairing": "Friture de poisson, fruits de mer, salade russe",
+          "price": "21,00 €"
+        },
+        {
+          "name": "Xateo",
+          "type": "blanco",
+          "region": "V.T. Cuesta del Sol, Grenade",
+          "grape": "Muscat, Vigiriega",
+          "note": "Blanc jeune et aromatique. Légère douceur et fraîcheur, parfait en apéritif.",
+          "pairing": "Gaspacho, légumes sautés, tapas légères",
+          "price": "18,00 €"
+        },
+        {
+          "name": "Muñana Flamenco Semi",
+          "type": "blanco",
+          "region": "D.O.P. Vin de Qualité de Grenade",
+          "grape": "Muscat, Chardonnay",
+          "note": "Blanc demi-sec de Grenade. Aromatique, fruits tropicaux et fleur d'oranger.",
+          "pairing": "Apéritif, salades, desserts légers",
+          "price": "18,00 €"
+        },
+        {
+          "name": "D.O. Rueda Verdejo",
+          "type": "blanco",
+          "region": "D.O. Rueda",
+          "grape": "Verdejo",
+          "note": "Blanc sec, frais et herbacé. Notes d'herbe fraîche et d'agrumes.",
+          "pairing": "Fruits de mer, friture de poisson, salade russe",
+          "price": "17,00 €"
+        },
+        {
+          "name": "Yllera 5.5",
+          "type": "blanco",
+          "region": "V.T. Castilla y León",
+          "grape": "Verdejo, Muscat",
+          "note": "Blanc à faible degré (5,5°), léger et fruité. Douceur subtile.",
+          "pairing": "Apéritif, tapas légères, desserts",
+          "price": "19,00 €"
+        },
+        {
+          "name": "Castillo de San Diego",
+          "type": "blanco",
+          "region": "V.T. Cádiz",
+          "grape": "Palomino Fino",
+          "note": "Blanc sec de Cadix, léger et frais, avec un rappel salin.",
+          "pairing": "Friture de poisson, anchois, fruits de mer",
+          "price": "17,50 €"
+        },
+        {
+          "name": "Maestrante Semi",
+          "type": "blanco",
+          "region": "V.T. Andalousie",
+          "grape": "Muscat, Palomino",
+          "note": "Blanc demi-sec doux et aromatique. Léger et facile à boire.",
+          "pairing": "Apéritif, salades, desserts maison",
+          "price": "17,50 €"
+        }
+      ]
+    },
+    {
+      "title": "Vins Généreux",
+      "items": [
+        {
+          "name": "Fino",
+          "type": "generoso",
+          "region": "D.O. Jerez",
+          "grape": "",
+          "note": "Sec, pâle, notes d'amande et de levure. Élevé sous voile de flor.",
+          "pairing": "Jambon ibérique, olives, friture de poisson",
+          "price": "3,50 €"
+        },
+        {
+          "name": "Manzanilla",
+          "type": "generoso",
+          "region": "D.O. Manzanilla-Sanlúcar",
+          "grape": "",
+          "note": "Le fino de Sanlúcar : plus salin et léger, brise atlantique. Sec et frais.",
+          "pairing": "Fruits de mer, tortilla del Sacromonte, anchois",
+          "price": "3,50 €"
+        },
+        {
+          "name": "Amontillado",
+          "type": "generoso",
+          "region": "D.O. Jerez",
+          "grape": "",
+          "note": "D'abord fino, puis vieilli en oxydation. Ambré, notes de noix et noisette.",
+          "pairing": "Rognons au xérès, consommé, fromage affiné",
+          "price": "4,00 €"
+        },
+        {
+          "name": "Oloroso",
+          "type": "generoso",
+          "region": "D.O. Jerez",
+          "grape": "",
+          "note": "Élevage oxydatif complet. Sec, complexe, notes de noix, tabac et cuir.",
+          "pairing": "Gibier, tripes, ragoûts",
+          "price": "4,00 €"
+        },
+        {
+          "name": "Pedro Ximénez",
+          "type": "generoso",
+          "region": "D.O. Jerez / Montilla-Moriles",
+          "grape": "",
+          "note": "Doux et dense, notes de raisins secs, figues et miel. Raisins séchés au soleil.",
+          "pairing": "Desserts, glace, fromage bleu",
+          "price": "4,50 €"
+        }
+      ]
+    }
+  ]
+}

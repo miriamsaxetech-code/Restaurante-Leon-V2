@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hemeroteca Cofrade - Restaurante Bar León</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d41132",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221013",
+                        "gold": "#D4AF37", 
+                        "gold-dim": "#A08226",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 overflow-x-hidden">
+<div class="relative min-h-screen w-full flex flex-col max-w-md mx-auto shadow-2xl overflow-hidden">
+<!-- Header / Nav -->
+<div class="absolute top-0 left-0 w-full z-20 p-4 pt-6 flex items-center justify-between bg-gradient-to-b from-black/80 to-transparent">
+<button class="text-slate-100 flex items-center gap-2 group">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">arrow_back</span>
+<span class="text-sm font-semibold tracking-wide uppercase text-gold group-hover:text-gold-dim transition-colors">Volver</span>
+</button>
+</div>
+<!-- Hero Section -->
+<div class="relative w-full h-[60vh] min-h-[480px] flex flex-col justify-end p-6 overflow-hidden">
+<!-- Background Image with Overlay -->
+<div class="absolute inset-0 z-0 bg-cover bg-center" data-alt="Moody dark photo of candlelight and incense smoke" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDsCxW_Fmi-i4Xig4KiSBbbrLsll6wph-V3srVK0ZeqvFZgJ6kxq_KfP5Ta22UnqW7B_B-YbDC7LHt6N2VAG871Efp9mCcltKiOCSq_RTmS-mXvBWdK5PFbDf_XQjoF3dct--kk5-IziPDnCRX84vUZqT5xoduHsh3vm3uPoH-wjvLjSBCA0BeP0igg9ANbvYcqhmpdp-wHVT_5Qk8NXAqc80dZ3Sm1JOYCIxfmxWtYCwLBUwTI2w6xeK9BjFstJzYems0Si5YuZN92');">
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/60 to-background-dark/30 mix-blend-multiply"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark to-transparent"></div>
+</div>
+<!-- Content -->
+<div class="relative z-10 text-center space-y-4 pb-4">
+<div class="w-12 h-1 bg-primary mx-auto rounded-full mb-2"></div>
+<h1 class="font-serif text-5xl font-bold text-gold drop-shadow-lg leading-tight">
+                    Hemeroteca<br/>Cofrade
+                </h1>
+<p class="text-slate-200 text-lg font-light tracking-wide italic font-serif opacity-90">
+                    "La fe y el arte en las paredes del León"
+                </p>
+</div>
+</div>
+<!-- Intro Section -->
+<section class="px-8 py-10 text-center relative">
+<div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 text-gold opacity-20">
+<span class="material-symbols-outlined text-4xl">church</span>
+</div>
+<p class="text-slate-300 leading-relaxed font-light text-base">
+                El <strong class="text-gold font-medium">Restaurante Bar León</strong> no es solo un lugar de encuentro, es un santuario donde la fe y la cultura se unen en cada rincón, conservando viva la historia de nuestra Semana Santa a través de las décadas.
+            </p>
+</section>
+<!-- Gallery Grid -->
+<section class="px-4 pb-8 space-y-6">
+<h3 class="text-center font-serif text-2xl text-slate-100 mb-6 flex items-center justify-center gap-4">
+<span class="h-px w-8 bg-gold/30"></span>
+                Archivo Histórico
+                <span class="h-px w-8 bg-gold/30"></span>
+</h3>
+<div class="columns-2 gap-4 space-y-4">
+<!-- Gallery Item 1 -->
+<div class="break-inside-avoid">
+<div class="group relative overflow-hidden rounded-sm border border-gold/20 hover:border-gold/50 transition-all duration-500 bg-background-dark shadow-lg">
+<div class="aspect-[2/3] w-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105 opacity-90 hover:opacity-100" data-alt="Vintage Holy Week poster 1994" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAU_J6S9uqP87zq7BSL6NUJeJmGniSHgc1uRXBAEcoueZCQaHCaVoQ2BNLbPZZCkzNgnUblKBx1HnfXSbhFi_LIMD6YmHfBgYG4m6H3mh7MxHL1JU0dVtK3u27O7EwjDg8vOw2dYZvwNYZQ27EsYejmKlYuT0v_KopkUdlMc0fgM9ci4K3qK35OBvZg-dAmYaL4Ajzm5K4o043UDA3zwwqStKguoeWCn0tblcPzZjib5gEgUpxpbnqXeedHSojZCutg2i8_-hXYwhnU');">
+</div>
+<div class="p-3 bg-gradient-to-t from-black to-transparent absolute bottom-0 w-full">
+<p class="text-gold text-xs font-bold uppercase tracking-widest mb-0.5">Semana Santa</p>
+<p class="text-white font-serif text-lg leading-none">1994</p>
+</div>
+</div>
+</div>
+<!-- Gallery Item 2 -->
+<div class="break-inside-avoid">
+<div class="group relative overflow-hidden rounded-sm border border-gold/20 hover:border-gold/50 transition-all duration-500 bg-background-dark shadow-lg">
+<div class="aspect-[3/4] w-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105 opacity-90 hover:opacity-100" data-alt="Vintage Holy Week poster 2002" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBwBmXMH2uOL4kCFt4uhjQ6EBbPpHpxvGrRFA3ifV23O4I8o326YkDVbrAuQlZGFdBuekMld3uRbbGO_cYmXy1mjYXYDUwx0GYJWwnSDnhAuV_9xr4OLjEmeaTa2AK6L6LweuzaKsy6_2IizKWeZnq1-WmzJztUPGpI7cGJvuh1u38ksT9vCi1kw5vmfizn415SYJ9stnI2d5KaoHRqY-OorefEAhG7dDN8GFXoqbJLU52mO67Fj9YaDowQqof-rnCX4xF-VuobqhRl');">
+</div>
+<div class="p-3 bg-gradient-to-t from-black to-transparent absolute bottom-0 w-full">
+<p class="text-gold text-xs font-bold uppercase tracking-widest mb-0.5">Semana Santa</p>
+<p class="text-white font-serif text-lg leading-none">2002</p>
+</div>
+</div>
+</div>
+<!-- Gallery Item 3 -->
+<div class="break-inside-avoid">
+<div class="group relative overflow-hidden rounded-sm border border-gold/20 hover:border-gold/50 transition-all duration-500 bg-background-dark shadow-lg">
+<div class="aspect-[3/4] w-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105 opacity-90 hover:opacity-100" data-alt="Vintage Holy Week poster 2010" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBMG_gHh3S4lHson16yE7gPooByaB1bg4GKEdRar-F9Ow5QF6Mh9CZ7HWnRBQBb7bQ9501uNEfUIha9kzcX9vkAbuEcNl3DOGGuGQRIJUuQYrp5VrfFLjm5mGfwa_i7D6Z9Q4n198ZPM_8v6GKpv5acpNSV3lgS5wU6F9gUoaR994vZPiTFaH32Hgb08zkbROs0PfxSANccu-paUPj9ZGIyHB9OlexEysLZgeM7T7c_SwIVXlisc5ecOauk1Jv-etD9HD1adIiT3Vbo');">
+</div>
+<div class="p-3 bg-gradient-to-t from-black to-transparent absolute bottom-0 w-full">
+<p class="text-gold text-xs font-bold uppercase tracking-widest mb-0.5">Semana Santa</p>
+<p class="text-white font-serif text-lg leading-none">2010</p>
+</div>
+</div>
+</div>
+<!-- Gallery Item 4 -->
+<div class="break-inside-avoid">
+<div class="group relative overflow-hidden rounded-sm border border-gold/20 hover:border-gold/50 transition-all duration-500 bg-background-dark shadow-lg">
+<div class="aspect-[2/3] w-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105 opacity-90 hover:opacity-100" data-alt="Vintage Holy Week poster 2018" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCq2rZhkvdl34PbSVwuslVNpWtO_SiUVcWRTakoIG-NoxnejmF98d8IR8TFCON6dgrAiR0Eff_uGAcwkMbFCAYTj5fejogUQ868gDS6ostz1_knAUQKgJr-WanWmqbwfW3EgCKNtt7xXroORi5uHe6awnFALjDwtkMZynMEmwwUkLItp-qi8nZboMU9P0ckiwz2TvWOtvUSbvkV56nrkhd8cf_VUdm8ff0ehOajpJv_y-Iw6BLCu8YU8E61hguzOmXZrVbGuQvbYth1');">
+</div>
+<div class="p-3 bg-gradient-to-t from-black to-transparent absolute bottom-0 w-full">
+<p class="text-gold text-xs font-bold uppercase tracking-widest mb-0.5">Semana Santa</p>
+<p class="text-white font-serif text-lg leading-none">2018</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex justify-center pt-2">
+<button class="text-slate-400 text-sm hover:text-gold transition-colors flex items-center gap-1">
+                    Ver archivo completo <span class="material-symbols-outlined text-sm">arrow_downward</span>
+</button>
+</div>
+</section>
+<!-- Contest Section -->
+<section class="px-4 py-8">
+<div class="relative bg-gradient-to-br from-[#2a1418] to-background-dark border border-gold/30 rounded-lg p-6 overflow-hidden shadow-xl">
+<!-- Decorative Circle -->
+<div class="absolute -top-10 -right-10 w-32 h-32 rounded-full border border-gold/10 z-0"></div>
+<div class="absolute -bottom-10 -left-10 w-24 h-24 rounded-full border border-gold/10 z-0"></div>
+<div class="relative z-10 flex flex-col items-center text-center space-y-4">
+<div class="p-3 rounded-full bg-primary/10 border border-gold/20">
+<span class="material-symbols-outlined text-gold text-2xl">camera_alt</span>
+</div>
+<h3 class="font-serif text-2xl text-white">Certamen de Fotografía</h3>
+<p class="text-sm text-slate-300 font-light px-2">
+                        ¿Tienes imágenes históricas de nuestra Semana Santa? Comparte tu mirada con el museo y forma parte de nuestra historia.
+                    </p>
+<button class="mt-2 w-full bg-primary hover:bg-red-700 text-slate-50 font-bold py-3.5 px-6 rounded shadow-lg shadow-primary/20 transition-all uppercase tracking-wider text-sm border border-white/10 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">send</span>
+                        Enviar Fotografía
+                    </button>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="py-10 bg-black/40 text-center border-t border-white/5">
+<div class="flex items-center justify-center gap-2 mb-3">
+<span class="material-symbols-outlined text-gold text-xl">restaurant</span>
+</div>
+<p class="font-serif text-slate-400 text-sm tracking-widest uppercase">Restaurante Bar León</p>
+<div class="flex items-center justify-center gap-2 mt-1 opacity-50">
+<span class="h-px w-3 bg-slate-500"></span>
+<span class="text-[10px] text-slate-500">Desde 1959</span>
+<span class="h-px w-3 bg-slate-500"></span>
+</div>
+</footer>
+</div>
+</body></html>

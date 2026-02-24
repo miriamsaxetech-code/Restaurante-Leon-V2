@@ -1,0 +1,214 @@
+{
+  "dishes": {
+    "tortilla_del_sacromonte": {
+      "description": "Omelette aux cervelles, ris, jambon, poivrons et fèves",
+      "info": "Plat emblématique du Sacromonte gitan, né de la cuisine du recyclage. Préparé avec les abats que les abattoirs jetaient. Aujourd'hui symbole gastronomique de Grenade.",
+      "pairing": "Manzanilla ou blanc de Grenade"
+    },
+    "habas_con_jamon_iberico_y_huevo_frito": {
+      "description": "Fèves fraîches sautées au jambon ibérique et œuf frit",
+      "info": "Plat de saison de la plaine de Grenade. Les fèves se récoltent de mars à mai, à peine sautées, avec juste ce qu'il faut de jambon.",
+      "pairing": "Rouge jeune de Grenade ou bière blonde"
+    },
+    "carne_de_monte_ciervo": {
+      "description": "Cerf en adobo traditionnel, mijoté lentement",
+      "info": "Recette de gibier des montagnes de Grenade. La viande marine dans le vinaigre, l'ail et les épices avant d'être braisée longuement.",
+      "pairing": "Rouge charpenté · Ribera del Duero ou Muñana Rojo"
+    },
+    "rinones_al_jerez": {
+      "description": "Rognons de veau braisés au xérès",
+      "info": "Grand classique andalou d'abats. La sauce au fino de Jerez est la clé : elle réduit avec le jus des rognons en un concentré aromatique.",
+      "pairing": "Fino ou amontillado de Jerez"
+    },
+    "san_jacobo": {
+      "description": "Longe de porc farcie de jambon et fromage, panée et frite",
+      "info": "Version espagnole du cordon bleu. Au León, préparé avec de la longe fraîche, du jambon ibérique et du fromage affiné.",
+      "pairing": "Rouge jeune ou bière"
+    },
+    "callos": {
+      "description": "Tripes mijotées aux pois chiches, chorizo et boudin",
+      "info": "Ragoût populaire d'abats, héritage de la cuisine andalouse et madrilène. Au León, tendres et fumées au paprika.",
+      "pairing": "Rioja crianza"
+    },
+    "criadillas": {
+      "description": "Ris de veau panés ou en sauce",
+      "info": "Abats traditionnels rares dans les cartes modernes. Crémeux à l'intérieur, croustillants à l'extérieur.",
+      "pairing": "Manzanilla ou fino"
+    },
+    "sesos": {
+      "description": "Cervelles de veau panées",
+      "info": "Texture crémeuse et saveur douce. Pilier de la cuisine andalouse du « tout se mange » et base de la tortilla del Sacromonte.",
+      "pairing": "Blanc sec"
+    },
+    "cordobes_carne_en_salsa": {
+      "description": "Bœuf braisé sauce cordouane",
+      "info": "Ragoût d'origine cordouane, mijoté avec tomate, poivrons et épices du potager.",
+      "pairing": "Rouge charpenté · Ribera ou Rioja"
+    }
+  },
+  "wines": {
+    "calvente": {
+      "denominacion": "V.T. Cuesta del Sol, Grenade",
+      "uva": "Vigiriega (cépage autochtone de Grenade)",
+      "nota": "Blanc sec aux notes florales et fond minéral. Frais, net, caractère méditerranéen.",
+      "pairing_suggestion": "Friture de poisson, fruits de mer, salade russe"
+    },
+    "calvente_guindalera": {
+      "denominacion": "V.T. Cuesta del Sol, Grenade",
+      "uva": "Grenache",
+      "nota": "Rouge jeune, fruité, notes de cerise et bouche légère. Idéal pour le tapeo.",
+      "pairing_suggestion": "Viandes grillées, fromage affiné, charcuterie"
+    },
+    "fontedei_prado_negro": {
+      "denominacion": "D.O.P. Vin de Qualité de Grenade",
+      "uva": "Tempranillo, Cabernet Sauvignon",
+      "nota": "Rouge de structure moyenne, fruits mûrs et finale épicée.",
+      "pairing_suggestion": "Gibier, tripes, ragoûts"
+    },
+    "xateo": {
+      "denominacion": "V.T. Cuesta del Sol, Grenade",
+      "uva": "Muscat, Vigiriega",
+      "nota": "Blanc jeune et aromatique. Légère douceur et fraîcheur, parfait en apéritif.",
+      "pairing_suggestion": "Gaspacho, légumes sautés, tapas légères"
+    },
+    "senorio_de_nevada": {
+      "denominacion": "D.O.P. Vin de Qualité de Grenade",
+      "uva": "Tempranillo, Cabernet",
+      "nota": "Rouge élevé en fût, corps moyen, notes de chêne et fruits noirs.",
+      "pairing_suggestion": "Viandes rouges, gibier, fromages affinés"
+    },
+    "munana_rojo": {
+      "denominacion": "D.O.P. Vin de Qualité de Grenade",
+      "uva": "Tempranillo, Grenache",
+      "nota": "Rouge robuste aux tanins souples et fruits mûrs.",
+      "pairing_suggestion": "Gibier, entrecôte, agneau"
+    },
+    "munana_3_cepas": {
+      "denominacion": "D.O.P. Vin de Qualité de Grenade",
+      "uva": "Tempranillo, Cabernet, Merlot",
+      "nota": "Assemblage équilibré, structuré, notes de fruits et d'épices.",
+      "pairing_suggestion": "Ragoûts, viandes rouges, fromages"
+    },
+    "delirio": {
+      "denominacion": "D.O.P. Vin de Qualité de Grenade",
+      "uva": "Tempranillo, Syrah",
+      "nota": "Rouge jeune de Grenade, frais et fruité, fond épicé.",
+      "pairing_suggestion": "Tapas variées, charcuterie, légumes sautés"
+    },
+    "marques_de_caceres_reserva": {
+      "denominacion": "D.O.Ca. Rioja",
+      "uva": "Tempranillo, Grenache, Graciano",
+      "nota": "Reserva élevé 24 mois en fût. Complexe, élégant, fruits mûrs et vanille.",
+      "pairing_suggestion": "Agneau rôti, gibier, fromages affinés"
+    },
+    "alcorta_crianza": {
+      "denominacion": "D.O.Ca. Rioja",
+      "uva": "Tempranillo",
+      "nota": "Crianza rond et accessible. Notes de cerise et touche boisée.",
+      "pairing_suggestion": "Croquettes, entrecôte, ragoûts"
+    },
+    "faustino_crianza": {
+      "denominacion": "D.O.Ca. Rioja",
+      "uva": "Tempranillo",
+      "nota": "Crianza classique de la Rioja. Fruits rouges, épices douces et finale nette.",
+      "pairing_suggestion": "Viandes grillées, tripes, fromage demi-affiné"
+    },
+    "antano_crianza": {
+      "denominacion": "D.O.Ca. Rioja",
+      "uva": "Tempranillo",
+      "nota": "Crianza léger et franc. Fruit et bois bien intégrés.",
+      "pairing_suggestion": "Tapas, charcuterie, plats mijotés"
+    },
+    "protos_roble": {
+      "denominacion": "D.O. Ribera del Duero",
+      "uva": "Tinto Fino (Tempranillo)",
+      "nota": "Élevé 6 mois en fût. Fruit frais, tanins souples et touche vanillée.",
+      "pairing_suggestion": "Viandes rouges, gibier, fromages"
+    },
+    "valdesantos_roble": {
+      "denominacion": "D.O. Ribera del Duero",
+      "uva": "Tempranillo",
+      "nota": "Rouge jeune élevé en fût, équilibré. Fruits noirs et bouche aimable.",
+      "pairing_suggestion": "Entrecôte, agneau, charcuterie ibérique"
+    },
+    "castillo_de_aza_crianza": {
+      "denominacion": "D.O. Ribera del Duero",
+      "uva": "Tempranillo",
+      "nota": "Crianza 12 mois en fût. Structure moyenne, notes de fruit et de cuir.",
+      "pairing_suggestion": "Gibier, tripes, ragoûts consistants"
+    },
+    "ribera_de_los_molinos": {
+      "denominacion": "D.O. Ribera del Duero",
+      "uva": "Tempranillo",
+      "nota": "Rouge jeune de Ribera. Frais, fruité, tanins légers.",
+      "pairing_suggestion": "Tapas, viandes grillées, fromage affiné"
+    },
+    "munana_flamenco_semi": {
+      "denominacion": "D.O.P. Vin de Qualité de Grenade",
+      "uva": "Muscat, Chardonnay",
+      "nota": "Blanc demi-sec de Grenade. Aromatique, fruits tropicaux et fleur d'oranger.",
+      "pairing_suggestion": "Apéritif, salades, desserts légers"
+    },
+    "d_o_rueda_verdejo": {
+      "denominacion": "D.O. Rueda",
+      "uva": "Verdejo",
+      "nota": "Blanc sec, frais et herbacé. Notes d'herbe fraîche et d'agrumes.",
+      "pairing_suggestion": "Fruits de mer, friture de poisson, salade russe"
+    },
+    "yllera_5_5": {
+      "denominacion": "V.T. Castilla y León",
+      "uva": "Verdejo, Muscat",
+      "nota": "Blanc à faible degré (5,5°), léger et fruité. Douceur subtile.",
+      "pairing_suggestion": "Apéritif, tapas légères, desserts"
+    },
+    "castillo_de_san_diego": {
+      "denominacion": "V.T. Cádiz",
+      "uva": "Palomino Fino",
+      "nota": "Blanc sec de Cadix, léger et frais, avec un rappel salin.",
+      "pairing_suggestion": "Friture de poisson, anchois, fruits de mer"
+    },
+    "maestrante_semi": {
+      "denominacion": "V.T. Andalousie",
+      "uva": "Muscat, Palomino",
+      "nota": "Blanc demi-sec doux et aromatique. Léger et facile à boire.",
+      "pairing_suggestion": "Apéritif, salades, desserts maison"
+    }
+  },
+  "generosos": [
+    {
+      "name": "Fino",
+      "denominacion": "D.O. Jerez",
+      "nota": "Sec, pâle, notes d'amande et de levure. Élevé sous voile de flor.",
+      "pairing_suggestion": "Jambon ibérique, olives, friture de poisson",
+      "price": "3,50 €"
+    },
+    {
+      "name": "Manzanilla",
+      "denominacion": "D.O. Manzanilla-Sanlúcar",
+      "nota": "Le fino de Sanlúcar : plus salin et léger, brise atlantique. Sec et frais.",
+      "pairing_suggestion": "Fruits de mer, tortilla del Sacromonte, anchois",
+      "price": "3,50 €"
+    },
+    {
+      "name": "Amontillado",
+      "denominacion": "D.O. Jerez",
+      "nota": "D'abord fino, puis vieilli en oxydation. Ambré, notes de noix et noisette.",
+      "pairing_suggestion": "Rognons au xérès, consommé, fromage affiné",
+      "price": "4,00 €"
+    },
+    {
+      "name": "Oloroso",
+      "denominacion": "D.O. Jerez",
+      "nota": "Élevage oxydatif complet. Sec, complexe, notes de noix, tabac et cuir.",
+      "pairing_suggestion": "Gibier, tripes, ragoûts",
+      "price": "4,00 €"
+    },
+    {
+      "name": "Pedro Ximénez",
+      "denominacion": "D.O. Jerez / Montilla-Moriles",
+      "nota": "Doux et dense, notes de raisins secs, figues et miel. Raisins séchés au soleil.",
+      "pairing_suggestion": "Desserts, glace, fromage bleu",
+      "price": "4,50 €"
+    }
+  ]
+}

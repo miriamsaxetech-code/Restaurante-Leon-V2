@@ -1,13 +1,6 @@
 import Image from "next/image";
 import type { GalleryImagePlaceholder } from "@/content/schema";
 
-const REAL_GALLERY_IMAGES = [
-  { src: "/images/gallery-1.jpg", width: 1116, height: 1312 },
-  { src: "/images/gallery-2.jpg", width: 1500, height: 2000 },
-  { src: "/images/gallery-3.jpg", width: 1500, height: 2000 },
-  { src: "/images/gallery-4.jpg", width: 1274, height: 1996 },
-] as const;
-
 function tileStyle(): React.CSSProperties {
   return {
     margin: 0,
@@ -21,48 +14,32 @@ export function GalleryGrid({
   items: GalleryImagePlaceholder[];
   limit?: number;
 }) {
-  const visibleItems = (typeof limit === "number" ? items.slice(0, limit) : items).slice(
-    0,
-    REAL_GALLERY_IMAGES.length,
-  );
+  const visibleItems = typeof limit === "number" ? items.slice(0, limit) : items;
 
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-        gap: "0.875rem",
-      }}
-    >
-      {visibleItems.map((item, index) => {
-        const image = REAL_GALLERY_IMAGES[index];
-
-        if (!image) return null;
-
+    <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+      {visibleItems.map((item) => {
         return (
-        <figure key={item.id} style={{ display: "grid", gap: "0.5rem" }}>
-          <Image
-            src={image.src}
-            alt={item.alt}
-            width={image.width}
-            height={image.height}
-            loading="lazy"
-            unoptimized
-            sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 25vw"
-            style={{
-              ...tileStyle(),
-              width: "100%",
-              height: "auto",
-              aspectRatio: "4 / 3",
-              objectFit: "cover",
-              borderRadius: "0.5rem",
-              border: "1px solid var(--color-border)",
-            }}
-          />
-          <figcaption className="ui-muted" style={{ fontSize: "var(--text-sm)" }}>
-            {item.note}
-          </figcaption>
-        </figure>
+          <figure key={item.src} className="break-inside-avoid relative group rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+            <Image
+              src={item.src}
+              alt={item.alt}
+              width={4000}
+              height={3000}
+              loading="lazy"
+              unoptimized
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out"
+            />
+            {/* Gradient overlay on hover */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+              <figcaption className="p-6 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                <p className="text-white font-sans text-sm md:text-base leading-snug drop-shadow-md">
+                  {item.note}
+                </p>
+              </figcaption>
+            </div>
+          </figure>
         );
       })}
     </div>

@@ -4,6 +4,7 @@ import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getRestaurantContent } from "@/content";
 import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 import { BottomActionBar } from "@/components/BottomActionBar";
 import { RestaurantJsonLd } from "@/components/JsonLd";
 
@@ -29,12 +30,16 @@ export default async function LangLayout({
       <head>
         <RestaurantJsonLd content={content} lang={lang} />
       </head>
-      <body>
+      <body className="bg-background-light text-secondary font-sans antialiased selection:bg-primary selection:text-white flex flex-col min-h-screen">
         <a href="#main" className="ui-skip-link">
           Skip to content
         </a>
         <Header lang={lang as Locale} nav={dict.nav} />
-        <main id="main">{children}</main>
+
+        <main id="main" className="flex-1 w-full flex flex-col">
+          {children}
+        </main>
+
         <div className="ui-bottom-spacer" />
         <BottomActionBar
           labels={dict.bottomBar}
@@ -44,6 +49,7 @@ export default async function LangLayout({
             mapUrl: content.contact.mapUrl,
           }}
         />
+        <Footer contact={content.contact} />
       </body>
     </html>
   );

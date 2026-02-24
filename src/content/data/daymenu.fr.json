@@ -1,0 +1,32 @@
+{
+  "label": "Menu du jour",
+  "priceEUR": 12.50,
+  "availabilityNote": "Du lundi au vendredi, 13h00–16h00",
+  "includes": ["Pain", "Dessert"],
+  "aside": "TVA incluse. Boisson non incluse.",
+  "sections": [
+    {
+      "title": "Entrées",
+      "items": [
+        "Sopa de picadillo",
+        "Ensaladilla rusa",
+        "Gazpacho andaluz"
+      ]
+    },
+    {
+      "title": "Plats",
+      "items": [
+        "Lomo salteado",
+        "Calamares fritos",
+        "Plat du jour"
+      ]
+    },
+    {
+      "title": "Inclus",
+      "items": [
+        "Pain",
+        "Dessert du jour"
+      ]
+    }
+  ]
+}

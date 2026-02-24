@@ -2,60 +2,565 @@
   "sections": [
     {
       "title": "Flavours of Andalusia",
-      "note": "Traditional tapas and sharing plates",
       "items": [
         {
-          "name": "Sacromonte Omelette",
-          "description": "Granada tradition with brains and sweetbreads.",
+          "name": "Tortilla del Sacromonte",
+          "description": "Traditional Granada recipe",
+          "explain": "Granada-style omelette with offal (brains and sweetbreads) and vegetables.",
           "price": "€10.00",
-          "ingredients": "eggs, brains, sweetbreads, ham, peas",
-          "allergens": ["egg"],
-          "featured": true
+          "featured": true,
+          "ingredients": "eggs, brains, criadillas, ham, peas"
         },
         {
-          "name": "Russian Salad",
-          "description": "Homemade mayonnaise, tuna and potato.",
-          "prices": { "media": "€5.50", "racion": "€8.00" },
-          "ingredients": "potato, carrot, peas, mayonnaise, prawns",
-          "allergens": ["egg", "crustacean"],
-          "featured": true
-        },
-        {
-          "name": "Fried Aubergines with Cane Honey",
-          "description": "Crispy with cane honey.",
+          "name": "Kidneys in sherry sauce",
+          "description": "Classic Andalusian stew",
+          "explain": "Kidneys sautéed in a sherry sauce.",
           "price": "€9.50",
-          "ingredients": "aubergine, flour, cane honey",
-          "allergens": ["gluten"],
-          "featured": true
+          "featured": true,
+          "ingredients": "kidneys, sherry wine, onion, garlic, olive oil"
+        },
+        {
+          "name": "Flamenquín",
+          "description": "Ham and breaded pork loin",
+          "price": "€8.50",
+          "featured": true,
+          "ingredients": "pork loin, ham, flour, egg, breadcrumbs"
         }
       ]
     },
     {
-      "title": "Meats & Main Courses",
+      "title": "Starters and portions",
       "items": [
         {
-          "name": "Iberian Pork Cheeks",
-          "description": "Red wine sauce, slow-cooked.",
-          "price": "€15.50",
-          "ingredients": "Iberian pork cheek, red wine, onion, carrot",
-          "featured": true
+          "name": "Croquettes",
+          "price": "8,50 €",
+          "ingredients": "béchamel, ham, flour, milk, breadcrumbs"
         },
         {
-          "name": "Kidneys in Sherry Sauce",
-          "description": "Sautéed kidneys in Jerez sherry sauce.",
-          "prices": { "media": "€9.00", "racion": "€12.50" },
-          "ingredients": "kidneys, sherry wine, onion, garlic, olive oil",
-          "featured": true
+          "name": "Iberian ham (50%)",
+          "price": "14,00 €",
+          "ingredients": "Iberian cebo ham"
         },
         {
-          "name": "Ham Croquettes",
-          "description": "8 pieces. Original house recipe.",
-          "price": "€10.00",
-          "ingredients": "ham, béchamel, breadcrumbs",
-          "allergens": ["gluten", "dairy"],
-          "featured": true
+          "name": "Cured cheese",
+          "price": "11,00 €",
+          "ingredients": "aged sheep or mixed cheese"
+        },
+        {
+          "name": "Mushrooms",
+          "prices": {
+            "media": "7,50 €",
+            "racion": "10,00 €"
+          },
+          "ingredients": "mushrooms, garlic, parsley, olive oil"
+        },
+        {
+          "name": "Mushrooms with prawns",
+          "price": "14,50 €",
+          "ingredients": "mushrooms, prawns, garlic, parsley, olive oil"
+        },
+        {
+          "name": "Fried eggplant",
+          "price": "11,00 €",
+          "ingredients": "eggplant, flour, salt, olive oil"
+        },
+        {
+          "name": "Octopus vinaigrette",
+          "price": "14,00 €",
+          "ingredients": "octopus, pepper, onion, vinegar, olive oil"
+        },
+        {
+          "name": "Andalusian gazpacho",
+          "price": "4,50 €",
+          "ingredients": "tomato, cucumber, pepper, garlic, bread, olive oil"
+        },
+        {
+          "name": "Seafood soup",
+          "price": "6,50 €",
+          "ingredients": "fish stock, seafood, tomato, garlic, rice"
+        },
+        {
+          "name": "Picadillo soup",
+          "price": "5,00 €",
+          "ingredients": "chicken broth, ham, egg, bread, mint"
+        },
+        {
+          "name": "Garlic soup",
+          "price": "6,00 €",
+          "ingredients": "bread, garlic, paprika, stock, egg"
+        },
+        {
+          "name": "Sevillian soup",
+          "price": "7,00 €",
+          "ingredients": "stock, chicken, ham, rice, vegetables"
+        },
+        {
+          "name": "Sherry consommé",
+          "price": "5,00 €",
+          "ingredients": "poultry broth, sherry wine, salt"
+        },
+        {
+          "name": "Sautéed vegetables",
+          "price": "7,00 €",
+          "ingredients": "seasonal vegetables, garlic, olive oil, salt"
+        },
+        {
+          "name": "Dish of the day",
+          "price": "7,00 €",
+          "ingredients": "ingredients vary by daily preparation"
         }
       ]
+    },
+    {
+      "title": "Fried fish and seafood",
+      "items": [
+        {
+          "name": "Prawns al pil pil",
+          "prices": {
+            "media": "10,50 €",
+            "racion": "14,00 €"
+          },
+          "ingredients": "prawns, garlic, chili, olive oil, salt"
+        },
+        {
+          "name": "Fried prawns",
+          "prices": {
+            "media": "10,50 €",
+            "racion": "14,00 €"
+          },
+          "ingredients": "prawns, flour, salt, olive oil"
+        },
+        {
+          "name": "Fried squid",
+          "prices": {
+            "media": "9,50 €",
+            "racion": "13,00 €"
+          },
+          "ingredients": "calamares, flour, salt, olive oil"
+        },
+        {
+          "name": "Fried marinated dogfish",
+          "prices": {
+            "media": "9,50 €",
+            "racion": "13,00 €"
+          },
+          "ingredients": "dogfish, garlic, oregano, paprika, vinegar, flour"
+        },
+        {
+          "name": "Clams",
+          "prices": {
+            "media": "9,50 €",
+            "racion": "13,00 €"
+          },
+          "ingredients": "clams, garlic, parsley, white wine, olive oil"
+        },
+        {
+          "name": "Fried baby squid",
+          "prices": {
+            "media": "10,50 €",
+            "racion": "14,00 €"
+          },
+          "ingredients": "baby squid, flour, salt, olive oil"
+        },
+        {
+          "name": "Fried anchovies",
+          "prices": {
+            "media": "9,50 €",
+            "racion": "13,00 €"
+          },
+          "ingredients": "anchovies, flour, salt, olive oil"
+        },
+        {
+          "name": "Fried fish platter",
+          "price": "17,50 €",
+          "ingredients": "mixed fish, flour, salt, olive oil"
+        },
+        {
+          "name": "Cod with tomato",
+          "price": "15,00 €",
+          "ingredients": "cod, tomato, onion, pepper, olive oil"
+        },
+        {
+          "name": "Swordfish steak",
+          "price": "15,00 €",
+          "ingredients": "swordfish, olive oil, garlic, lemon"
+        },
+        {
+          "name": "Grilled squid",
+          "price": "16,00 €",
+          "ingredients": "calamares, garlic, parsley, olive oil, lemon"
+        }
+      ]
+    },
+    {
+      "title": "Meats",
+      "items": [
+        {
+          "name": "Pinchitos",
+          "price": "4,80 €",
+          "price_unit": "4,80 €",
+          "ingredients": "marinated meat, garlic, cumin, paprika, olive oil"
+        },
+        {
+          "name": "Beef entrecôte",
+          "price": "19,00 €",
+          "ingredients": "beef, salt, pepper, olive oil"
+        },
+        {
+          "name": "Pork tenderloin",
+          "price": "14,50 €",
+          "ingredients": "pork tenderloin, garlic, salt, pepper, olive oil"
+        },
+        {
+          "name": "San Jacobo (ham and cheese cutlet)",
+          "price": "15,00 €",
+          "ingredients": "cooked ham, cheese, pork loin, egg, breadcrumbs"
+        },
+        {
+          "name": "Lamb chops",
+          "price": "14,00 €",
+          "ingredients": "cordero, salt, pepper, olive oil"
+        },
+        {
+          "name": "Flamenquín",
+          "price": "14,00 €",
+          "ingredients": "pork loin, ham, flour, egg, breadcrumbs"
+        },
+        {
+          "name": "Sautéed pork loin",
+          "price": "11,00 €",
+          "ingredients": "pork loin, garlic, pepper, onion, olive oil"
+        }
+      ]
+    },
+    {
+      "title": "Eggs and tortillas",
+      "items": [
+        {
+          "name": "Fried eggs with potatoes and Iberian ham",
+          "price": "13,00 €",
+          "ingredients": "egg, potato, Iberian ham, olive oil, salt"
+        },
+        {
+          "name": "Potato omelette slice",
+          "price": "2,80 €",
+          "price_unit": "2,80 €",
+          "ingredients": "egg, potato, onion, olive oil, salt"
+        },
+        {
+          "name": "Spanish potato omelette",
+          "price": "8,50 €",
+          "ingredients": "egg, potato, onion, olive oil, salt"
+        }
+      ]
+    },
+    {
+      "title": "Rice dishes",
+      "note": "Paellas are prepared to order and require a minimum of 2 portions.",
+      "items": [
+        {
+          "name": "Mixed paella",
+          "price": "14,00 €",
+          "ingredients": "rice, chicken, seafood, vegetables, stock, saffron"
+        },
+        {
+          "name": "Seafood paella",
+          "price": "15,00 €",
+          "ingredients": "rice, seafood, fish stock, tomato, saffron"
+        },
+        {
+          "name": "Vegetable paella",
+          "price": "14,00 €",
+          "ingredients": "rice, seasonal vegetables, stock, tomato, saffron"
+        }
+      ]
+    },
+    {
+      "title": "Desserts",
+      "items": [
+        {
+          "name": "House flan",
+          "price": "4,00 €",
+          "ingredients": "egg, milk, sugar, caramelo"
+        },
+        {
+          "name": "Custard",
+          "price": "4,00 €",
+          "ingredients": "milk, egg yolk, sugar, cinnamon"
+        },
+        {
+          "name": "Rice pudding",
+          "price": "4,00 €",
+          "ingredients": "rice, milk, sugar, cinnamon, lemon"
+        },
+        {
+          "name": "Brownie",
+          "price": "5,50 €",
+          "ingredients": "chocolate, butter, egg, flour, sugar"
+        },
+        {
+          "name": "Seasonal fruit",
+          "price": "1,80 €",
+          "ingredients": "fresh seasonal fruit"
+        },
+        {
+          "name": "Lemon sorbet",
+          "price": "4,00 €",
+          "ingredients": "lemon, water, sugar"
+        },
+        {
+          "name": "Cheesecake",
+          "price": "5,00 €",
+          "ingredients": "cream cheese, egg, sugar, biscuit"
+        },
+        {
+          "name": "Whisky ice-cream cake",
+          "price": "5,50 €",
+          "ingredients": "cream, whisky, sponge cake, sugar, topping"
+        },
+        {
+          "name": "Canada cake",
+          "price": "4,80 €",
+          "ingredients": "sponge cake, cream, chocolate, sugar"
+        }
+      ]
+    },
+    {
+      "title": "Wines · Granada Wines",
+      "items": [
+        {
+          "name": "Señorío de Nevada",
+          "price": "20,00 €",
+          "prices": {
+            "botella": "20,00 €"
+          }
+        },
+        {
+          "name": "Calvente Guindalera",
+          "price": "18,00 €",
+          "prices": {
+            "botella": "18,00 €"
+          }
+        },
+        {
+          "name": "Fontedei Prado Negro",
+          "price": "17,00 €",
+          "prices": {
+            "botella": "17,00 €"
+          }
+        },
+        {
+          "name": "Delirio",
+          "price": "17,00 €",
+          "prices": {
+            "botella": "17,00 €"
+          }
+        },
+        {
+          "name": "Muñana Rojo",
+          "price": "19,00 €",
+          "prices": {
+            "botella": "19,00 €"
+          }
+        },
+        {
+          "name": "Muñana 3 Cepas",
+          "price": "21,00 €",
+          "prices": {
+            "botella": "21,00 €"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Wines · Rioja",
+      "items": [
+        {
+          "name": "Marqués de Cáceres Reserva",
+          "price": "26,00 €",
+          "prices": {
+            "botella": "26,00 €"
+          }
+        },
+        {
+          "name": "Alcorta Crianza",
+          "price": "18,00 €",
+          "prices": {
+            "botella": "18,00 €"
+          }
+        },
+        {
+          "name": "Faustino Crianza",
+          "price": "18,00 €",
+          "prices": {
+            "botella": "18,00 €"
+          }
+        },
+        {
+          "name": "Antaño Crianza",
+          "price": "17,00 €",
+          "prices": {
+            "botella": "17,00 €"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Wines · Ribera del Duero",
+      "items": [
+        {
+          "name": "Protos Roble",
+          "price": "19,00 €",
+          "prices": {
+            "botella": "19,00 €"
+          }
+        },
+        {
+          "name": "Valdesantos Roble",
+          "price": "17,00 €",
+          "prices": {
+            "botella": "17,00 €"
+          }
+        },
+        {
+          "name": "Castillo de Aza Crianza",
+          "price": "19,00 €",
+          "prices": {
+            "botella": "19,00 €"
+          }
+        },
+        {
+          "name": "Ribera de los Molinos",
+          "price": "17,00 €",
+          "prices": {
+            "botella": "17,00 €"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Wines · Whites",
+      "items": [
+        {
+          "name": "Calvente",
+          "price": "21,00 €",
+          "prices": {
+            "botella": "21,00 €"
+          }
+        },
+        {
+          "name": "Xateo",
+          "price": "18,00 €",
+          "prices": {
+            "botella": "18,00 €"
+          }
+        },
+        {
+          "name": "Muñana Flamenco Semi",
+          "price": "18,00 €",
+          "prices": {
+            "botella": "18,00 €"
+          }
+        },
+        {
+          "name": "D.O. Rueda Verdejo",
+          "price": "17,00 €",
+          "prices": {
+            "botella": "17,00 €"
+          }
+        },
+        {
+          "name": "Yllera 5.5",
+          "price": "19,00 €",
+          "prices": {
+            "botella": "19,00 €"
+          }
+        },
+        {
+          "name": "Castillo de San Diego",
+          "price": "17,50 €",
+          "prices": {
+            "botella": "17,50 €"
+          }
+        },
+        {
+          "name": "Maestrante Semi",
+          "price": "17,50 €",
+          "prices": {
+            "botella": "17,50 €"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Wines · Others",
+      "items": []
+    },
+    {
+      "title": "Beers and drinks · Beers",
+      "items": [
+        {
+          "name": "Cruzcampo 1/3",
+          "price": "2,90 €"
+        },
+        {
+          "name": "Heineken 1/3",
+          "price": "3,20 €"
+        },
+        {
+          "name": "Alhambra Reserva 1925",
+          "price": "3,20 €"
+        },
+        {
+          "name": "Águila",
+          "price": "2,90 €"
+        },
+        {
+          "name": "Águila unfiltered",
+          "price": "3,20 €"
+        },
+        {
+          "name": "Voll-Damm",
+          "price": "3,20 €"
+        }
+      ]
+    },
+    {
+      "title": "Beers and drinks · Soft drinks and waters",
+      "items": [
+        {
+          "name": "Coca-Cola",
+          "price": "2,60 €"
+        },
+        {
+          "name": "Fanta",
+          "price": "2,60 €"
+        },
+        {
+          "name": "7Up",
+          "price": "2,60 €"
+        },
+        {
+          "name": "Aquarius",
+          "price": "2,80 €"
+        },
+        {
+          "name": "Nestea",
+          "price": "2,80 €"
+        },
+        {
+          "name": "Mineral water 1/2L",
+          "price": "1,90 €"
+        },
+        {
+          "name": "Juices",
+          "price": "2,70 €"
+        }
+      ]
+    },
+    {
+      "title": "Beers and drinks · Wine by the glass and aperitifs",
+      "items": []
     }
   ]
 }

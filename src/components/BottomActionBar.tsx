@@ -24,31 +24,12 @@ export function BottomActionBar({
   contact: ContactData;
 }) {
   return (
-    <div
-      role="navigation"
-      aria-label="Quick actions"
-      style={{
-        position: "fixed",
-        bottom: 0,
-        left: 0,
-        right: 0,
-        zIndex: 50,
-        display: "flex",
-        justifyContent: "space-around",
-        alignItems: "center",
-        minHeight: "var(--tap-target)",
-        padding: "0.5rem var(--gutter) calc(0.5rem + env(safe-area-inset-bottom, 0px))",
-        background: "var(--color-paper)",
-        borderTop: "1px solid var(--color-border)",
-        boxShadow: "0 -1px 3px rgba(0,0,0,0.05)",
-      }}
-      className="bottom-bar"
-    >
-      <a href={getLocalizedPath(lang, "menu")} className="ui-tap" style={actionStyle}>
+    <div role="navigation" aria-label="Quick actions" className="ui-appbar">
+      <a href={getLocalizedPath(lang, "menu")} aria-label={labels.carta}>
         <MenuIcon />
         <span>{labels.carta}</span>
       </a>
-      <a href={`tel:${contact.phoneHref}`} className="ui-tap" style={actionStyle}>
+      <a href={`tel:${contact.phoneHref}`} aria-label={labels.llamar}>
         <PhoneIcon />
         <span>{labels.llamar}</span>
       </a>
@@ -56,32 +37,14 @@ export function BottomActionBar({
         href={contact.mapUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="ui-tap"
-        style={actionStyle}
+        aria-label={labels.llegar}
       >
         <MapIcon />
         <span>{labels.llegar}</span>
       </a>
-
-      <style>{`
-        @media (min-width: 768px) {
-          .bottom-bar { display: none !important; }
-        }
-      `}</style>
     </div>
   );
 }
-
-const actionStyle: React.CSSProperties = {
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "center",
-  gap: "0.125rem",
-  fontSize: "var(--text-sm)",
-  fontWeight: 500,
-  color: "var(--color-burgundy)",
-  textDecoration: "none",
-};
 
 function MenuIcon() {
   return (

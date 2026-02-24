@@ -1,0 +1,214 @@
+{
+  "dishes": {
+    "tortilla_del_sacromonte": {
+      "description": "Tortilla cuajada con sesos, criadillas, jamón, pimiento y habas",
+      "info": "Plato emblemático del Sacromonte gitano, nacido de la cocina de aprovechamiento. Se preparaba con las vísceras que los mataderos descartaban. Hoy es símbolo gastronómico de Granada.",
+      "pairing": "Manzanilla o vino blanco de Granada"
+    },
+    "habas_con_jamon_iberico_y_huevo_frito": {
+      "description": "Habas frescas salteadas con jamón ibérico y huevo frito",
+      "info": "Plato de temporada típico de la vega de Granada. Las habas se recogen entre marzo y mayo. Se sirven tiernas, apenas salteadas, con el jamón justo para dar sabor.",
+      "pairing": "Tinto joven de Granada o cerveza rubia"
+    },
+    "carne_de_monte_ciervo": {
+      "description": "Ciervo en adobo tradicional, guisado lento",
+      "info": "Receta de caza mayor con raíces en la Sierra de Huétor y las montañas granadinas. La carne se marina en vinagre, ajo y especias antes de guisarse a fuego lento.",
+      "pairing": "Tinto con cuerpo · Ribera del Duero o Muñana Rojo"
+    },
+    "rinones_al_jerez": {
+      "description": "Riñones de ternera guisados en salsa de Jerez",
+      "info": "Clásico andaluz de casquería. La salsa de vino fino de Jerez es la clave: reduce con el jugo del riñón hasta formar una salsa concentrada y aromática.",
+      "pairing": "Fino o amontillado de Jerez"
+    },
+    "san_jacobo": {
+      "description": "Lomo de cerdo relleno de jamón y queso, empanado y frito",
+      "info": "Versión española del cordon bleu. El nombre alude al Camino de Santiago. En el León se prepara con lomo fresco, jamón ibérico y queso curado.",
+      "pairing": "Tinto joven o cerveza"
+    },
+    "callos": {
+      "description": "Callos guisados con garbanzos, chorizo y morcilla",
+      "info": "Guiso castizo de casquería, herencia de la cocina popular madrileña y andaluza. En el León se sirven con textura tierna y fondo de pimentón.",
+      "pairing": "Tinto de Rioja crianza"
+    },
+    "criadillas": {
+      "description": "Criadillas de ternera rebozadas o en salsa",
+      "info": "Casquería tradicional poco frecuente en las cartas modernas. Se preparan suaves por dentro y crujientes por fuera.",
+      "pairing": "Manzanilla o fino"
+    },
+    "sesos": {
+      "description": "Sesos de ternera rebozados",
+      "info": "Textura cremosa y sabor suave. Parte esencial de la cocina de aprovechamiento andaluza y base de la tortilla del Sacromonte.",
+      "pairing": "Vino blanco seco"
+    },
+    "cordobes_carne_en_salsa": {
+      "description": "Ternera guisada en salsa cordobesa",
+      "info": "Guiso con raíces en Córdoba, donde la carne se cocina lentamente con tomate, pimiento y especias de la huerta.",
+      "pairing": "Tinto con cuerpo · Ribera o Rioja"
+    }
+  },
+  "wines": {
+    "calvente": {
+      "denominacion": "V.T. Cuesta del Sol, Granada",
+      "uva": "Vigiriega (variedad autóctona granadina)",
+      "nota": "Blanco seco con notas florales y fondo mineral. Fresco, limpio y con personalidad mediterránea.",
+      "pairing_suggestion": "Fritura de pescado, mariscos, ensaladilla"
+    },
+    "calvente_guindalera": {
+      "denominacion": "V.T. Cuesta del Sol, Granada",
+      "uva": "Garnacha tinta",
+      "nota": "Tinto joven, afrutado, con notas de cereza y un paso ligero. Ideal para tapeo.",
+      "pairing_suggestion": "Carnes a la brasa, queso curado, embutidos"
+    },
+    "fontedei_prado_negro": {
+      "denominacion": "D.O.P. Vino de Calidad de Granada",
+      "uva": "Tempranillo, Cabernet Sauvignon",
+      "nota": "Tinto con estructura media, notas de fruta madura y un final especiado.",
+      "pairing_suggestion": "Carne de monte, callos, guisos de cuchara"
+    },
+    "xateo": {
+      "denominacion": "V.T. Cuesta del Sol, Granada",
+      "uva": "Moscatel, Vigiriega",
+      "nota": "Blanco joven y aromático. Ligero dulzor y frescura, perfecto para el aperitivo.",
+      "pairing_suggestion": "Gazpacho, verduras salteadas, tapas ligeras"
+    },
+    "senorio_de_nevada": {
+      "denominacion": "D.O.P. Vino de Calidad de Granada",
+      "uva": "Tempranillo, Cabernet",
+      "nota": "Tinto con crianza, cuerpo medio y notas de roble y fruta negra.",
+      "pairing_suggestion": "Carnes rojas, caza, quesos curados"
+    },
+    "munana_rojo": {
+      "denominacion": "D.O.P. Vino de Calidad de Granada",
+      "uva": "Tempranillo, Garnacha",
+      "nota": "Tinto robusto con taninos suaves y fondo de fruta madura.",
+      "pairing_suggestion": "Carne de monte, entrecot, cordero"
+    },
+    "munana_3_cepas": {
+      "denominacion": "D.O.P. Vino de Calidad de Granada",
+      "uva": "Tempranillo, Cabernet, Merlot",
+      "nota": "Coupage con cuerpo, equilibrado, con notas de fruta y especias.",
+      "pairing_suggestion": "Guisos, carnes rojas, quesos"
+    },
+    "delirio": {
+      "denominacion": "D.O.P. Vino de Calidad de Granada",
+      "uva": "Tempranillo, Syrah",
+      "nota": "Tinto joven de Granada, fresco y afrutado con fondo especiado.",
+      "pairing_suggestion": "Tapas variadas, embutidos, verduras salteadas"
+    },
+    "marques_de_caceres_reserva": {
+      "denominacion": "D.O.Ca. Rioja",
+      "uva": "Tempranillo, Garnacha, Graciano",
+      "nota": "Reserva con 24 meses en barrica. Complejo, elegante, con fruta madura y vainilla.",
+      "pairing_suggestion": "Cordero asado, carne de monte, quesos curados"
+    },
+    "alcorta_crianza": {
+      "denominacion": "D.O.Ca. Rioja",
+      "uva": "Tempranillo",
+      "nota": "Tinto crianza redondo y accesible. Notas de cereza y un toque de roble.",
+      "pairing_suggestion": "Croquetas, entrecot, guisos de cuchara"
+    },
+    "faustino_crianza": {
+      "denominacion": "D.O.Ca. Rioja",
+      "uva": "Tempranillo",
+      "nota": "Crianza clásico riojano. Fruta roja, especias suaves y final limpio.",
+      "pairing_suggestion": "Carnes a la brasa, callos, queso semicurado"
+    },
+    "antano_crianza": {
+      "denominacion": "D.O.Ca. Rioja",
+      "uva": "Tempranillo",
+      "nota": "Crianza ligero y franco. Fruta y madera bien integrada.",
+      "pairing_suggestion": "Tapas, embutidos, platos de cuchara"
+    },
+    "protos_roble": {
+      "denominacion": "D.O. Ribera del Duero",
+      "uva": "Tinto Fino (Tempranillo)",
+      "nota": "Roble con 6 meses en barrica. Fruta fresca, taninos suaves y recuerdo a vainilla.",
+      "pairing_suggestion": "Carnes rojas, carne de monte, quesos"
+    },
+    "valdesantos_roble": {
+      "denominacion": "D.O. Ribera del Duero",
+      "uva": "Tempranillo",
+      "nota": "Tinto roble joven y equilibrado. Fruta negra y paso amable.",
+      "pairing_suggestion": "Entrecot, cordero, embutidos ibéricos"
+    },
+    "castillo_de_aza_crianza": {
+      "denominacion": "D.O. Ribera del Duero",
+      "uva": "Tempranillo",
+      "nota": "Crianza con 12 meses en barrica. Estructura media, notas de fruta y cuero.",
+      "pairing_suggestion": "Carne de monte, callos, guisos contundentes"
+    },
+    "ribera_de_los_molinos": {
+      "denominacion": "D.O. Ribera del Duero",
+      "uva": "Tempranillo",
+      "nota": "Tinto joven de Ribera. Fresco, afrutado, con taninos ligeros.",
+      "pairing_suggestion": "Tapas, carnes a la plancha, queso curado"
+    },
+    "munana_flamenco_semi": {
+      "denominacion": "D.O.P. Vino de Calidad de Granada",
+      "uva": "Moscatel, Chardonnay",
+      "nota": "Blanco semidulce de Granada. Aromático, con fruta tropical y flor de azahar.",
+      "pairing_suggestion": "Aperitivo, ensaladas, postres ligeros"
+    },
+    "d_o_rueda_verdejo": {
+      "denominacion": "D.O. Rueda",
+      "uva": "Verdejo",
+      "nota": "Blanco seco, fresco y herbáceo. Hierba fresca y cítricos.",
+      "pairing_suggestion": "Mariscos, fritura de pescado, ensaladilla"
+    },
+    "yllera_5_5": {
+      "denominacion": "V.T. Castilla y León",
+      "uva": "Verdejo, Moscatel",
+      "nota": "Blanco de baja graduación (5,5°), ligero y afrutado. Dulzor sutil.",
+      "pairing_suggestion": "Aperitivo, tapas ligeras, postres"
+    },
+    "castillo_de_san_diego": {
+      "denominacion": "V.T. Cádiz",
+      "uva": "Palomino Fino",
+      "nota": "Blanco seco gaditano, ligero y fresco, con recuerdo salino.",
+      "pairing_suggestion": "Fritura de pescado, boquerones, mariscos"
+    },
+    "maestrante_semi": {
+      "denominacion": "V.T. Andalucía",
+      "uva": "Moscatel, Palomino",
+      "nota": "Blanco semidulce suave y aromático. Ligero y fácil de beber.",
+      "pairing_suggestion": "Aperitivo, ensaladas, postres caseros"
+    }
+  },
+  "generosos": [
+    {
+      "name": "Fino",
+      "denominacion": "D.O. Jerez",
+      "nota": "Seco, pálido, con notas de almendra y levadura. Crianza biológica bajo velo de flor.",
+      "pairing_suggestion": "Jamón ibérico, aceitunas, fritura de pescado",
+      "price": "3,50 €"
+    },
+    {
+      "name": "Manzanilla",
+      "denominacion": "D.O. Manzanilla-Sanlúcar de Barrameda",
+      "nota": "Fino de Sanlúcar: más salino y ligero, con brisa atlántica. Seco y fresco.",
+      "pairing_suggestion": "Mariscos, tortilla del Sacromonte, boquerones",
+      "price": "3,50 €"
+    },
+    {
+      "name": "Amontillado",
+      "denominacion": "D.O. Jerez",
+      "nota": "Comienza como fino y evoluciona con crianza oxidativa. Color ámbar, notas de nuez y avellana.",
+      "pairing_suggestion": "Riñones al Jerez, consomé, queso curado",
+      "price": "4,00 €"
+    },
+    {
+      "name": "Oloroso",
+      "denominacion": "D.O. Jerez",
+      "nota": "Crianza oxidativa completa. Seco, complejo, con notas de nuez, tabaco y cuero.",
+      "pairing_suggestion": "Carne de monte, callos, guisos de cuchara",
+      "price": "4,00 €"
+    },
+    {
+      "name": "Pedro Ximénez",
+      "denominacion": "D.O. Jerez / Montilla-Moriles",
+      "nota": "Dulce, denso, con notas de pasas, higos y miel. Uva secada al sol.",
+      "pairing_suggestion": "Postres, helado, queso azul",
+      "price": "4,50 €"
+    }
+  ]
+}

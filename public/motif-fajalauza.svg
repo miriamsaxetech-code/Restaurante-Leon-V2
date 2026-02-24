@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" fill="none">
+  <g stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="300" cy="300" r="18"/>
+    <circle cx="300" cy="300" r="42"/>
+    <circle cx="300" cy="300" r="92"/>
+    <circle cx="300" cy="300" r="148"/>
+    <circle cx="300" cy="300" r="214"/>
+
+    <g id="petal">
+      <path d="M300 258 C286 274 286 304 300 320 C314 304 314 274 300 258Z"/>
+      <path d="M300 236 C291 246 291 264 300 274 C309 264 309 246 300 236Z"/>
+      <path d="M300 330 Q292 340 300 350 Q308 340 300 330Z"/>
+    </g>
+
+    <g id="leaf">
+      <path d="M300 184 C284 196 282 220 300 234 C318 220 316 196 300 184Z"/>
+      <path d="M300 184 L300 234"/>
+      <path d="M290 205 Q300 211 310 205"/>
+    </g>
+
+    <g id="bud">
+      <path d="M300 126 Q288 138 300 152 Q312 138 300 126Z"/>
+      <path d="M300 152 L300 168"/>
+      <path d="M292 168 Q300 176 308 168"/>
+    </g>
+
+    <g id="spire">
+      <path d="M300 78 L300 112"/>
+      <path d="M288 90 Q300 72 312 90"/>
+      <path d="M292 104 Q300 96 308 104"/>
+    </g>
+
+    <g id="crossknot">
+      <path d="M300 208 L300 230"/>
+      <path d="M289 219 Q300 227 311 219"/>
+      <path d="M289 219 Q300 211 311 219"/>
+    </g>
+
+    <g id="scroll">
+      <path d="M300 108 C286 108 280 118 286 126 C292 134 306 132 312 124 C318 116 314 104 300 98"/>
+    </g>
+
+    <g id="arm">
+      <use href="#leaf"/>
+      <use href="#crossknot"/>
+      <use href="#bud"/>
+      <use href="#spire"/>
+      <use href="#scroll"/>
+      <path d="M300 234 L300 258"/>
+      <path d="M300 320 L300 356"/>
+      <path d="M292 356 Q300 364 308 356"/>
+      <path d="M300 356 L300 392"/>
+      <path d="M286 392 Q300 406 314 392"/>
+      <path d="M300 392 L300 446"/>
+      <path d="M278 446 Q300 466 322 446"/>
+      <path d="M300 446 L300 514"/>
+      <path d="M270 514 Q300 540 330 514"/>
+      <path d="M284 474 Q300 488 316 474"/>
+      <path d="M300 274 L300 330"/>
+      <path d="M278 286 Q300 304 322 286"/>
+      <path d="M282 318 Q300 334 318 318"/>
+      <path d="M270 370 Q300 392 330 370"/>
+      <path d="M264 424 Q300 450 336 424"/>
+      <path d="M258 484 Q300 512 342 484"/>
+    </g>
+
+    <g>
+      <use href="#petal"/>
+      <g transform="rotate(45 300 300)"><use href="#petal"/></g>
+      <g transform="rotate(90 300 300)"><use href="#petal"/></g>
+      <g transform="rotate(135 300 300)"><use href="#petal"/></g>
+      <g transform="rotate(180 300 300)"><use href="#petal"/></g>
+      <g transform="rotate(225 300 300)"><use href="#petal"/></g>
+      <g transform="rotate(270 300 300)"><use href="#petal"/></g>
+      <g transform="rotate(315 300 300)"><use href="#petal"/></g>
+    </g>
+
+    <g>
+      <use href="#arm"/>
+      <g transform="rotate(45 300 300)"><use href="#arm"/></g>
+      <g transform="rotate(90 300 300)"><use href="#arm"/></g>
+      <g transform="rotate(135 300 300)"><use href="#arm"/></g>
+      <g transform="rotate(180 300 300)"><use href="#arm"/></g>
+      <g transform="rotate(225 300 300)"><use href="#arm"/></g>
+      <g transform="rotate(270 300 300)"><use href="#arm"/></g>
+      <g transform="rotate(315 300 300)"><use href="#arm"/></g>
+    </g>
+
+    <g id="arc-mark">
+      <path d="M300 52 Q324 60 336 82"/>
+      <path d="M300 52 Q276 60 264 82"/>
+      <path d="M280 66 Q300 74 320 66"/>
+    </g>
+
+    <use href="#arc-mark"/>
+    <g transform="rotate(90 300 300)"><use href="#arc-mark"/></g>
+    <g transform="rotate(180 300 300)"><use href="#arc-mark"/></g>
+    <g transform="rotate(270 300 300)"><use href="#arc-mark"/></g>
+
+    <g id="diagonal-knot">
+      <path d="M300 154 Q314 168 300 182 Q286 168 300 154Z"/>
+      <path d="M292 168 L308 168"/>
+    </g>
+
+    <g transform="rotate(22.5 300 300)"><use href="#diagonal-knot"/></g>
+    <g transform="rotate(67.5 300 300)"><use href="#diagonal-knot"/></g>
+    <g transform="rotate(112.5 300 300)"><use href="#diagonal-knot"/></g>
+    <g transform="rotate(157.5 300 300)"><use href="#diagonal-knot"/></g>
+    <g transform="rotate(202.5 300 300)"><use href="#diagonal-knot"/></g>
+    <g transform="rotate(247.5 300 300)"><use href="#diagonal-knot"/></g>
+    <g transform="rotate(292.5 300 300)"><use href="#diagonal-knot"/></g>
+    <g transform="rotate(337.5 300 300)"><use href="#diagonal-knot"/></g>
+  </g>
+</svg>

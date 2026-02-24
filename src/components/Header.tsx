@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import { getLocalizedPath } from "@/i18n/routes";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { Container } from "@/components/ui/Container";
 
 type Nav = {
   home: string;
@@ -21,69 +22,43 @@ export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
   ];
 
   return (
-    <header
-      role="banner"
-      style={{
-        borderBottom: "1px solid var(--color-border)",
-        background: "var(--color-paper)",
-      }}
-    >
-      <nav className="ui-container" aria-label="Main navigation">
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            minHeight: "var(--tap-target)",
-            gap: "1rem",
-            overflowX: "auto",
-          }}
-        >
-          <Link
-            href={getLocalizedPath(lang, "home")}
-            style={{
-              fontFamily: "var(--font-display)",
-              fontSize: "var(--text-lg)",
-              fontWeight: 700,
-              color: "var(--color-ink)",
-              textDecoration: "none",
-              whiteSpace: "nowrap",
-            }}
-          >
-            Bar León
-          </Link>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-            <ul
-              style={{
-                display: "flex",
-                gap: "0.25rem",
-                listStyle: "none",
-                margin: 0,
-                padding: 0,
-              }}
-            >
-              {links.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="ui-tap"
-                    style={{
-                      padding: "0 0.75rem",
-                      fontSize: "var(--text-sm)",
-                      color: "var(--color-ink-muted)",
-                      textDecoration: "none",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <LanguageSwitcher currentLang={lang} />
+    <header role="banner" className="ui-topbar">
+      <Container wide>
+        <nav aria-label="Main navigation">
+          <div className="ui-topbar__row">
+            <Link href={getLocalizedPath(lang, "home")} className="ui-brand">
+              <span className="material-symbols-outlined text-primary text-[1.55rem]" style={{ fontVariationSettings: "'FILL' 1" }} aria-hidden="true">
+                pets
+              </span>
+              <span>
+                <span className="ui-brand__name">Bar León</span>
+                <span className="ui-brand__sub">Granada · 1959</span>
+              </span>
+            </Link>
+
+            <div className="flex items-center gap-2 md:gap-3">
+              <ul className="ui-mainnav" role="list">
+                {links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href}>{link.label}</Link>
+                  </li>
+                ))}
+              </ul>
+              <LanguageSwitcher currentLang={lang} />
+            </div>
           </div>
-        </div>
-      </nav>
+
+          <ul className="ui-mobile-nav m-0 list-none px-0" role="list">
+            {links.map((link) => (
+              <li key={`${link.href}-mobile`}>
+                <Link href={link.href} className="ui-pill ui-tap px-4">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </Container>
     </header>
   );
 }

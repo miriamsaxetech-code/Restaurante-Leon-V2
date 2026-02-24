@@ -4,11 +4,16 @@ import { GalleryPageContent } from "@/components/GalleryPageContent";
 import { getRestaurantContent } from "@/content";
 
 export function generateStaticParams() {
-  return [{ lang: "en" }];
+  return [{ lang: "es" }, { lang: "en" }, { lang: "fr" }];
 }
 
-export async function generateMetadata(): Promise<Metadata> {
-  const content = getRestaurantContent("en");
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  const content = getRestaurantContent(lang as "es" | "en" | "fr");
   return {
     title: content.seo.titleGallery,
     description: content.seo.descriptionGallery,
@@ -21,7 +26,6 @@ export default async function GalleryPage({
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
-  if (lang !== "en") notFound();
 
-  return <GalleryPageContent lang="en" />;
+  return <GalleryPageContent lang={lang as "es" | "en" | "fr"} />;
 }

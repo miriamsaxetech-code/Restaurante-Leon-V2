@@ -1,24 +1,29 @@
 {
   "label": "Menú del día",
   "priceEUR": 12.50,
-  "availabilityNote": "Laborables de 13:00 a 16:00",
-  "includes": ["Pan", "Postre o café"],
-  "aside": "Bebida no incluida",
+  "availabilityNote": "De lunes a viernes, 13:00–16:00",
+  "includes": ["Pan", "Postre"],
+  "aside": "IVA incluido. Bebida aparte.",
   "sections": [
     {
       "title": "Primeros",
       "items": [
-        "Lentejas estofadas",
-        "Cocido granadino",
-        "Ensalada mixta"
+        "Gazpacho",
+        "Sopa de picadillo",
+        "Ensalada",
+        "Salmorejo (en temporada de verano)"
       ]
     },
     {
-      "title": "Segundos",
+      "title": "Plato del día",
       "items": [
-        "Pollo al horno con guarnición",
-        "Merluza en salsa verde",
-        "Lomo a la plancha con patatas"
+        "Lunes: Cocido",
+        "Martes: Macarrones",
+        "Miércoles: Cerrado",
+        "Jueves: Cazuela de fideos",
+        "Viernes: Lentejas (alternando con potaje de habichuelas)",
+        "En verano: Arroz a la cubana",
+        "Viernes Santo: Potaje de vigilia"
       ]
     }
   ]
