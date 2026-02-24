@@ -60,6 +60,9 @@ export const labels: Record<Locale, Record<string, string>> = {
     vinosPairing: "Maridaje",
     vinosPrecio: "Botella",
     vinosNoResults: "No hay vinos con estos filtros.",
+    menuIngredients: "Ingredientes",
+    filterSections: "Filtrar secciones",
+    skipToContent: "Saltar al contenido",
   },
   en: {
     home: "Home",
@@ -119,6 +122,9 @@ export const labels: Record<Locale, Record<string, string>> = {
     vinosPairing: "Pairing",
     vinosPrecio: "Bottle",
     vinosNoResults: "No wines match these filters.",
+    menuIngredients: "Ingredients",
+    filterSections: "Filter sections",
+    skipToContent: "Skip to content",
   },
   fr: {
     home: "Accueil",
@@ -180,5 +186,8 @@ export const labels: Record<Locale, Record<string, string>> = {
     vinosPairing: "Accord",
     vinosPrecio: "Bouteille",
     vinosNoResults: "Aucun vin ne correspond à ces filtres.",
+    menuIngredients: "Ingrédients",
+    filterSections: "Filtrer les sections",
+    skipToContent: "Aller au contenu",
   },
 };

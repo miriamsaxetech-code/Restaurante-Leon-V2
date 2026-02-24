@@ -24,7 +24,7 @@ export function BottomActionBar({
   contact: ContactData;
 }) {
   return (
-    <div role="navigation" aria-label="Quick actions" className="ui-appbar">
+    <div role="navigation" aria-label={lang === "fr" ? "Actions rapides" : lang === "en" ? "Quick actions" : "Acciones rápidas"} className="ui-appbar">
       <a href={getLocalizedPath(lang, "menu")} aria-label={labels.carta}>
         <MenuIcon />
         <span>{labels.carta}</span>

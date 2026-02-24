@@ -9,6 +9,10 @@ import { Section } from "@/components/ui/Section";
 type WinesDict = {
   vinos: {
     title: string;
+    heroTitle?: string;
+    filtersLabel?: string;
+    searchAriaLabel?: string;
+    searchPlaceholder?: string;
   };
   [key: string]: unknown;
 };
@@ -53,6 +57,7 @@ export function WinesPageClient({
     { key: "blanco", label: uiLabels.vinosFilterBlanco ?? localWineText(lang).blanco },
     { key: "generoso", label: uiLabels.vinosFilterGeneroso ?? localWineText(lang).generoso },
   ];
+  const vinosDict = dict.vinos;
 
   return (
     <div className="pb-16">
@@ -60,12 +65,12 @@ export function WinesPageClient({
       <Section wide flushTop className="pt-4 md:pt-6">
         <div className="ui-hero-image bg-cover bg-center mb-6 lg:mb-8" style={{ backgroundImage: 'url("/photos/set_20260219_203604.jpg")' }}>
           <div className="ui-hero-meta max-w-2xl px-4 md:px-8 pb-4 md:pb-8">
-            <p className="ui-eyebrow text-[var(--color-gold)]">{uiLabels.vinos ?? dict.vinos.title}</p>
+            <p className="ui-eyebrow text-[var(--color-gold)]">{uiLabels.vinos ?? vinosDict.title}</p>
             <h1 className="ui-title ui-title--xl text-white mt-2 leading-none uppercase drop-shadow-md">
-              La Bodega
+              {vinosDict.heroTitle ?? localWineText(lang).heroTitle}
             </h1>
             <p className="m-0 mt-3 text-sm md:text-base text-white/90 font-sans max-w-md">
-              {uiLabels.vinosSubtitle ?? "No compliques lo sencillo. Un fino bien frío para los riñones y un crianza con cuerpo para cuando llegue la carne."}
+              {uiLabels.vinosSubtitle ?? localWineText(lang).subtitle}
             </p>
           </div>
         </div>
@@ -77,24 +82,24 @@ export function WinesPageClient({
           {/* Filters Column */}
           <div className="space-y-4 lg:space-y-5">
             <Card tone="surface" className="sm:p-5">
-              <p className="ui-eyebrow mb-3 hidden lg:block">{localWineText(lang).filters}</p>
+              <p className="ui-eyebrow mb-3 hidden lg:block">{vinosDict.filtersLabel ?? localWineText(lang).filters}</p>
               <input
                 type="search"
                 className="ui-search mb-4"
-                placeholder={uiLabels.vinosFilterRegion ?? localWineText(lang).searchPlaceholder}
-                aria-label={localWineText(lang).searchLabel}
+                placeholder={vinosDict.searchPlaceholder ?? localWineText(lang).searchPlaceholder}
+                aria-label={vinosDict.searchAriaLabel ?? localWineText(lang).searchLabel}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
               />
               <label htmlFor="wines-type-filter" className="ui-copy text-xs uppercase tracking-[0.12em]">
-                {localWineText(lang).filters}
+                {vinosDict.filtersLabel ?? localWineText(lang).filters}
               </label>
               <select
                 id="wines-type-filter"
                 className="ui-search mt-2"
                 value={filter}
                 onChange={(e) => setFilter(e.target.value as WineTypeFilter)}
-                aria-label={localWineText(lang).filters}
+                aria-label={vinosDict.filtersLabel ?? localWineText(lang).filters}
               >
                 {filterButtons.map((button) => (
                   <option key={button.key} value={button.key}>
@@ -193,6 +198,8 @@ function typeLabel(type: string, uiLabels: Record<string, string>, lang: Locale)
 function localWineText(lang: Locale) {
   if (lang === "en") {
     return {
+      heroTitle: "The Cellar",
+      subtitle: "Keep it simple. A chilled sherry for offal dishes and a fuller crianza when the meat arrives.",
       all: "All",
       tinto: "Red",
       blanco: "White",
@@ -210,6 +217,8 @@ function localWineText(lang: Locale) {
 
   if (lang === "fr") {
     return {
+      heroTitle: "La Cave",
+      subtitle: "Pas besoin de compliquer. Un xérès bien frais pour les abats et un crianza plus charpenté pour les viandes.",
       all: "Tous",
       tinto: "Rouge",
       blanco: "Blanc",
@@ -226,6 +235,8 @@ function localWineText(lang: Locale) {
   }
 
   return {
+    heroTitle: "La Bodega",
+    subtitle: "No compliques lo sencillo. Un fino bien frío para los riñones y un crianza con cuerpo para cuando llegue la carne.",
     all: "Todos",
     tinto: "Tinto",
     blanco: "Blanco",

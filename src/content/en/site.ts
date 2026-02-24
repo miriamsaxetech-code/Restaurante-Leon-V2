@@ -8,12 +8,12 @@ export const enContent: RestaurantContent = {
   },
   hero: {
     kicker: "Since 1959 · Calle Pan · Plaza Nueva",
-    headline: "Granada tradition since 1959",
-    subline: "Homestyle Andalusian cooking in the heart of the Albaicín. Three generations keeping the same flavour alive, right next to Plaza Nueva.",
+    headline: "A real Granada bar",
+    subline: "Sharing plates. Home cooking.\nThe tapa is on the house.",
   },
   barGranada: {
-    title: "A bar in Granada",
-    body: "In Granada you eat at the bar. The tapa comes with the drink — you don't order it separately. Bar León is not a conventional restaurant: it's a neighbourhood bar with its own kitchen. The menu exists, but the daily set lunch and the tapa of the moment drive the service. Market produce, daily rotation, no cocktail list. If you're after tablecloths and a long wine list, this isn't the place.",
+    title: "This is a place for eating",
+    body: "In Granada you don't order the tapa or swap it.\nIt's on the house.\n\nIf you want to choose, order a couple of sharing plates.\nIf you want tablecloths and cocktails, try further up the hill.\n\nA bar, its own kitchen, and three generations behind it.",
   },
   herencia: {
     title: "Family heritage",

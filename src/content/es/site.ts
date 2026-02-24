@@ -8,12 +8,12 @@ export const esContent: RestaurantContent = {
   },
   hero: {
     kicker: "Desde 1959 · Calle Pan · Plaza Nueva",
-    headline: "Tradición granadina desde 1959",
-    subline: "Cocina andaluza casera en el corazón del Albaicín. Tres generaciones manteniendo el sabor de siempre junto a Plaza Nueva.",
+    headline: "Barra granadina de verdad",
+    subline: "Raciones para compartir. Cocina casera.\nLa tapa es cortesía de la casa.",
   },
   barGranada: {
-    title: "Un bar en Granada",
-    body: "En Granada se come de barra. La tapa va con la bebida, no se pide aparte. Bar León no es un restaurante al uso: es un bar de barrio con cocina propia. La carta existe, pero el menú del día y la tapa del momento son lo que mueve el servicio. Producto de mercado, rotación diaria, sin carta de cócteles. Si buscas manteles y carta de vinos larga, este no es el sitio.",
+    title: "Aquí se viene a comer",
+    body: "En Granada la tapa no se pide ni se cambia.\nEs cortesía de la casa.\n\nSi quieres elegir, pídete un par de raciones.\nSi quieres mantel largo y cócteles, más arriba.\n\nBarra, cocina propia y tres generaciones detrás.",
   },
   herencia: {
     title: "Herencia familiar",

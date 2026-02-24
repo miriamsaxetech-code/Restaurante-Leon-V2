@@ -3,6 +3,7 @@ import { locales, isValidLocale } from "@/i18n/config";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getRestaurantContent } from "@/content";
+import { getSiteLabels } from "@/content/loaders";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BottomActionBar } from "@/components/BottomActionBar";
@@ -24,6 +25,7 @@ export default async function LangLayout({
 
   const dict = await getDictionary(lang as Locale);
   const content = getRestaurantContent(lang as Locale);
+  const siteLabels = getSiteLabels(lang as Locale);
 
   return (
     <html lang={lang} dir={dict.meta.dir}>
@@ -32,7 +34,7 @@ export default async function LangLayout({
       </head>
       <body className="bg-background-light text-secondary font-sans antialiased selection:bg-primary selection:text-white flex flex-col min-h-screen">
         <a href="#main" className="ui-skip-link">
-          Skip to content
+          {siteLabels.skipToContent ?? "Skip to content"}
         </a>
         <Header lang={lang as Locale} nav={dict.nav} />
 

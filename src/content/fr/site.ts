@@ -8,12 +8,12 @@ export const frContent: RestaurantContent = {
   },
   hero: {
     kicker: "Depuis 1959 · Calle Pan · Plaza Nueva",
-    headline: "Tradition grenadine depuis 1959",
-    subline: "Cuisine andalouse familiale au cœur de l'Albaicín. Trois générations qui préservent la même saveur, juste à côté de Plaza Nueva.",
+    headline: "Un vrai bar grenadin",
+    subline: "Plats à partager. Cuisine maison.\nLa tapa est offerte par la maison.",
   },
   barGranada: {
-    title: "Un bar à Grenade",
-    body: "À Grenade, on mange au comptoir. La tapa accompagne la boisson — on ne la commande pas à part. Bar León n'est pas un restaurant classique : c'est un bar de quartier avec sa propre cuisine. La carte existe, mais le menu du jour et la tapa du moment sont ce qui fait tourner le service. Produits du marché, rotation quotidienne, pas de carte de cocktails. Si vous cherchez des nappes et une longue carte des vins, ce n'est pas le bon endroit.",
+    title: "Ici, on vient pour manger",
+    body: "À Grenade, la tapa ne se commande pas et ne se change pas.\nC'est la courtoisie de la maison.\n\nSi vous voulez choisir, commandez quelques plats à partager.\nSi vous voulez des nappes et des cocktails, c'est plus haut.\n\nUn comptoir, une cuisine propre et trois générations derrière.",
   },
   herencia: {
     title: "Héritage familial",

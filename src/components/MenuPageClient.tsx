@@ -17,6 +17,10 @@ type Dict = {
     contextoTitle: string;
     contextoToggle: string;
     noResults: string;
+    filterAll?: string;
+    filterSectionsAria?: string;
+    ingredientsLabel?: string;
+    pricesAria?: string;
   };
   [key: string]: unknown;
 };
@@ -137,9 +141,9 @@ export function MenuPageClient({
                   }
                   handleChip(next);
                 }}
-                aria-label="Filter sections"
+                aria-label={menuDict.filterSectionsAria ?? uiLabels.filterSections ?? "Filter sections"}
               >
-                <option value="">{uiLabels.vinosFilterAll ?? getMenuLocaleText(lang).all}</option>
+                <option value="">{menuDict.filterAll ?? uiLabels.vinosFilterAll ?? getMenuLocaleText(lang).all}</option>
                 {sectionChips.map((chip) => (
                   <option key={chip.key} value={chip.key}>
                     {chip.label}
@@ -185,7 +189,7 @@ export function MenuPageClient({
                 <ul className="m-0 list-none space-y-3 p-0">
                   {section.items.map((item) => (
                     <li key={`${section.key}-${item.name}`}>
-                      <MenuItemRow item={item} uiLabels={uiLabels} />
+                      <MenuItemRow item={item} lang={lang} menuDict={menuDict} uiLabels={uiLabels} />
                     </li>
                   ))}
                 </ul>
@@ -209,9 +213,13 @@ function DailyBlock({ title, items }: { title: string; items: string[] }) {
 
 function MenuItemRow({
   item,
+  lang,
+  menuDict,
   uiLabels,
 }: Readonly<{
   item: V1MenuItem;
+  lang: Locale;
+  menuDict: Dict["menu"];
   uiLabels: Record<string, string>;
 }>) {
   const prices = getPriceLines(item, uiLabels);
@@ -225,28 +233,28 @@ function MenuItemRow({
 
         {item.description ? (
           <p className="ui-copy text-sm leading-snug italic opacity-90 mt-1">
-            "{item.description}"
+            "{formatMenuText(item.description, "description", uiLabels)}"
           </p>
         ) : null}
 
         {item.ingredients ? (
           <p className="ui-copy text-sm mt-2">
-            <strong className="font-semibold text-[var(--color-ink-muted)] opacity-80">Ingredientes:</strong> {item.ingredients}
+            <strong className="font-semibold text-[var(--color-ink-muted)] opacity-80">{menuDict.ingredientsLabel ?? uiLabels.menuIngredients ?? menuA11yText(lang).ingredientsLabel}:</strong> {formatMenuText(item.ingredients, "ingredients", uiLabels)}
           </p>
         ) : null}
 
         {item.allergens?.length ? (
           <div className="mt-3 flex flex-wrap gap-1.5 items-center">
             {item.allergens.map((code) => (
-              <span key={`${item.name}-${code}`} className="ui-tag" data-tone="accent" title={ALLERGEN_LABELS[code] ?? code}>
-                {ALLERGEN_SHORT[code] ?? code}
+              <span key={`${item.name}-${code}`} className="ui-tag" data-tone="accent" title={getAllergenLabels(lang).long[code] ?? code}>
+                {getAllergenLabels(lang).short[code] ?? code}
               </span>
             ))}
           </div>
         ) : null}
       </div>
 
-      <div className="ui-price-stack shrink-0 pt-1 lg:pt-0" aria-label="Prices">
+      <div className="ui-price-stack shrink-0 pt-1 lg:pt-0" aria-label={menuDict.pricesAria ?? menuA11yText(lang).pricesAria}>
         {prices.map((line) => (
           <span key={line.label} className="ui-price-line text-[var(--color-burgundy)]">
             {line.label ? <span className="text-[var(--color-ink-subtle)] mr-1">{line.label}</span> : null}
@@ -258,26 +266,76 @@ function MenuItemRow({
   );
 }
 
-const ALLERGEN_SHORT: Record<string, string> = {
-  gluten: "Gluten",
-  egg: "Huevo",
-  crustacean: "Crustáceo",
-  fish: "Pescado",
-  milk: "Lácteo",
-  nut: "Frutos secos",
-  sulphite: "Sulfitos",
-  mollusc: "Molusco",
-};
-
-const ALLERGEN_LABELS: Record<string, string> = {
-  gluten: "Gluten",
-  egg: "Egg",
-  crustacean: "Crustacean",
-  fish: "Fish",
-  milk: "Milk",
-  nut: "Tree nuts",
-  sulphite: "Sulphites",
-  mollusc: "Mollusc",
+const ALLERGEN_TEXT: Record<
+  Locale,
+  { short: Record<string, string>; long: Record<string, string> }
+> = {
+  es: {
+    short: {
+      gluten: "Gluten",
+      egg: "Huevo",
+      crustacean: "Crustáceo",
+      fish: "Pescado",
+      milk: "Lácteo",
+      nut: "Frutos secos",
+      sulphite: "Sulfitos",
+      mollusc: "Molusco",
+    },
+    long: {
+      gluten: "Gluten",
+      egg: "Huevo",
+      crustacean: "Crustáceo",
+      fish: "Pescado",
+      milk: "Lácteo",
+      nut: "Frutos secos",
+      sulphite: "Sulfitos",
+      mollusc: "Molusco",
+    },
+  },
+  en: {
+    short: {
+      gluten: "Gluten",
+      egg: "Egg",
+      crustacean: "Crustacean",
+      fish: "Fish",
+      milk: "Dairy",
+      nut: "Nuts",
+      sulphite: "Sulphites",
+      mollusc: "Mollusc",
+    },
+    long: {
+      gluten: "Gluten",
+      egg: "Egg",
+      crustacean: "Crustacean",
+      fish: "Fish",
+      milk: "Milk",
+      nut: "Tree nuts",
+      sulphite: "Sulphites",
+      mollusc: "Mollusc",
+    },
+  },
+  fr: {
+    short: {
+      gluten: "Gluten",
+      egg: "Oeuf",
+      crustacean: "Crustacé",
+      fish: "Poisson",
+      milk: "Lait",
+      nut: "Fruits secs",
+      sulphite: "Sulfites",
+      mollusc: "Mollusque",
+    },
+    long: {
+      gluten: "Gluten",
+      egg: "Oeuf",
+      crustacean: "Crustacé",
+      fish: "Poisson",
+      milk: "Lait",
+      nut: "Fruits à coque",
+      sulphite: "Sulfites",
+      mollusc: "Mollusque",
+    },
+  },
 };
 
 function getMenuLocaleText(lang: Locale) {
@@ -310,6 +368,16 @@ function getMenuLocaleText(lang: Locale) {
   };
 }
 
+function menuA11yText(lang: Locale) {
+  if (lang === "en") return { filterSections: "Filter sections", ingredientsLabel: "Ingredients", pricesAria: "Prices" };
+  if (lang === "fr") return { filterSections: "Filtrer les sections", ingredientsLabel: "Ingrédients", pricesAria: "Prix" };
+  return { filterSections: "Filtrar secciones", ingredientsLabel: "Ingredientes", pricesAria: "Precios" };
+}
+
+function getAllergenLabels(lang: Locale) {
+  return ALLERGEN_TEXT[lang];
+}
+
 function getPriceLines(item: V1MenuItem, uiLabels: Record<string, string>) {
   if (item.prices) {
     return [
@@ -335,4 +403,13 @@ function slugify(input: string) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
+}
+
+function formatMenuText(text: string, kind: "description" | "ingredients", uiLabels: Record<string, string>) {
+  if (!isSpanishLabels(uiLabels)) return text;
+  return text.replace(/\baceite de oliva\b/gi, "AOVE");
+}
+
+function isSpanishLabels(uiLabels: Record<string, string>) {
+  return (uiLabels.menuMedia ?? "").toLowerCase() === "media";
 }
