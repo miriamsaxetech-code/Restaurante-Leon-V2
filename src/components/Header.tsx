@@ -13,12 +13,12 @@ type Nav = {
 };
 
 export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
+  const t = headerNavText(lang);
   const links = [
-    { href: getLocalizedPath(lang, "home"), label: nav.home },
     { href: getLocalizedPath(lang, "menu"), label: nav.menu },
-    { href: getLocalizedPath(lang, "gallery"), label: nav.gallery },
-    { href: getLocalizedPath(lang, "contact"), label: nav.contact },
-    { href: getLocalizedPath(lang, "legal"), label: nav.legal },
+    { href: `${getLocalizedPath(lang, "menu")}#menu-daily`, label: t.dailyMenu },
+    { href: getLocalizedPath(lang, "vinos"), label: t.wines },
+    { href: getLocalizedPath(lang, "contact"), label: t.location },
   ];
 
   return (
@@ -59,4 +59,14 @@ export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
       </Container>
     </header>
   );
+}
+
+function headerNavText(lang: Locale) {
+  if (lang === "en") {
+    return { dailyMenu: "Daily menu", wines: "Wines", location: "Location" };
+  }
+  if (lang === "fr") {
+    return { dailyMenu: "Menu du jour", wines: "Vins", location: "Adresse" };
+  }
+  return { dailyMenu: "Menú del día", wines: "Vinos", location: "Ubicación" };
 }

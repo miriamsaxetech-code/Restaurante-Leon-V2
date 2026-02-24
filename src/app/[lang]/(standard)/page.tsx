@@ -77,23 +77,11 @@ export default async function HomePage({
               >
                 {ui.heroCtaCarta}
               </Link>
-              <Link
-                href={getLocalizedPath(lang as Locale, "reservas")}
-                className="ui-btn-outline justify-center text-center no-underline"
-              >
-                {ui.heroCtaReservar}
-              </Link>
-              <a
-                href={`tel:${content.contact.phoneHref}`}
-                className="ui-pill ui-tap justify-center no-underline"
-              >
-                {ui.heroCtaLlamar}
-              </a>
               <a
                 href={content.contact.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ui-pill ui-tap justify-center no-underline"
+                className="ui-btn-outline justify-center text-center no-underline"
               >
                 {ui.heroCtaDirecciones}
               </a>
@@ -123,88 +111,101 @@ export default async function HomePage({
       </Section>
 
       <Section wide tight>
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <Card tone="surface" className="p-5 sm:p-6">
-            <div className="ui-section-heading">
-              <p className="ui-eyebrow">{home.especialidadesTitle}</p>
-              <h2 className="ui-title ui-title--lg">{content.barGranada.title}</h2>
-              <div className="rule" />
-            </div>
-            <p className="ui-copy mb-5">{content.herencia.body}</p>
-            <div className="ui-grid-auto">
-              {content.menu.especialidades.map((item) => (
-                <Card key={item.name} tone="warm" className="p-4 border border-[var(--color-border)]">
-                  <p className="ui-title ui-title--md">{item.name}</p>
-                  <p className="ui-copy text-sm mt-2">{item.description}</p>
-                  {item.since ? <p className="ui-eyebrow mt-3">{home.especialidadesSince} {item.since}</p> : null}
-                </Card>
+            <p className="ui-eyebrow">{home.especialidadesTitle}</p>
+            <h2 className="ui-title ui-title--lg mt-1">{homeSkeletonText(lang as Locale).sharedPlatesTitle}</h2>
+            <p className="ui-copy mt-3">{content.herencia.body}</p>
+            <ul className="m-0 mt-4 list-none space-y-2 p-0">
+              {content.menu.especialidades.slice(0, 4).map((item) => (
+                <li key={item.name} className="flex items-start justify-between gap-3 border-b border-[var(--color-border)] pb-2 last:border-b-0">
+                  <span className="font-semibold text-[var(--color-ink)]">{item.name}</span>
+                  {item.since ? <span className="ui-eyebrow whitespace-nowrap">{home.especialidadesSince} {item.since}</span> : null}
+                </li>
               ))}
-            </div>
-          </Card>
-
-          <Card tone="warm" className="p-5 sm:p-6 border border-[var(--color-border)]">
-            <p className="ui-eyebrow">Hoy en la cocina</p>
-            <h3 className="ui-title ui-title--lg mt-1">{dayMenu.label}</h3>
-            <p className="text-[var(--color-burgundy)] font-black text-5xl tracking-tight mt-3">
-              {dayMenu.priceEUR.toFixed(2).replace(".", ",")} €
-            </p>
-            <div className="mt-5 space-y-3">
-              <div className="border-b border-[var(--color-border)] pb-3">
-                <p className="ui-copy text-xs uppercase tracking-[0.12em]">{ui.menuContextoTitle}</p>
-                <p className="font-semibold text-[var(--color-ink)]">{dayMenu.availabilityNote}</p>
-                {dayMenu.includes?.length ? (
-                  <p className="ui-copy text-xs mt-1">{dayMenu.includes.join(" · ")}</p>
-                ) : null}
-              </div>
-              {dayMenu.sections.map((section) => (
-                <div key={section.title}>
-                  <p className="ui-copy text-xs uppercase tracking-[0.12em]">{section.title}</p>
-                  <p className="font-semibold text-[var(--color-ink)]">{section.items.join(" · ")}</p>
-                </div>
-              ))}
-            </div>
-            <Link href={getLocalizedPath(lang as Locale, "menu")} className="ui-btn mt-5 no-underline">
+            </ul>
+            <Link href={getLocalizedPath(lang as Locale, "menu")} className="ui-btn mt-4 no-underline">
               {home.ctaCarta}
             </Link>
           </Card>
-        </div>
-      </Section>
 
-      <Section className="bg-[var(--color-paper-warm)] border-y border-[var(--color-border)]" tight>
-        <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
-          <div>
+          <Card tone="surface" className="p-5 sm:p-6">
             <p className="ui-eyebrow">{ui.vinos}</p>
-            <h3 className="ui-title ui-title--lg mt-1">Para el gaznate</h3>
-            <p className="ui-copy mt-3">
-              {content.cofrade.body}
-            </p>
-          </div>
-          <Link href={getLocalizedPath(lang as Locale, "vinos")} className="ui-btn-outline no-underline justify-center">
-            {ui.vinosTitle}
-          </Link>
+            <h2 className="ui-title ui-title--lg mt-1">{homeSkeletonText(lang as Locale).winesTitle}</h2>
+            <p className="ui-copy mt-3">{homeSkeletonText(lang as Locale).winesBody}</p>
+            <Link href={getLocalizedPath(lang as Locale, "vinos")} className="ui-btn-outline mt-4 no-underline justify-center">
+              {ui.vinosTitle}
+            </Link>
+          </Card>
         </div>
       </Section>
 
       <Section tight>
-        <Card className="p-6 sm:p-8 bg-[var(--color-burgundy)] text-white border border-[color:rgba(255,255,255,0.12)]">
-          <div className="grid gap-4 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center">
-            <div className="size-12 rounded-full border border-white/30 grid place-items-center">
-              <span className="material-symbols-outlined text-[var(--color-gold)]" aria-hidden="true">church</span>
-            </div>
+        <Card tone="warm" className="p-5 sm:p-6 border border-[var(--color-border)]">
+          <div className="grid gap-5 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_auto] md:items-start">
             <div>
-              <p className="ui-eyebrow text-[var(--color-gold)]">{ui.cofradiaTitle}</p>
-              <h2 className="ui-title ui-title--lg text-white mt-1">{content.cofrade.title}</h2>
-              <p className="m-0 mt-2 text-sm text-white/80 font-sans">{ui.cofradiaText}</p>
+              <p className="ui-eyebrow">{homeSkeletonText(lang as Locale).usefulInfoKicker}</p>
+              <h2 className="ui-title ui-title--lg mt-1">{homeSkeletonText(lang as Locale).usefulInfoTitle}</h2>
+              <p className="ui-copy mt-3">{content.contact.address}</p>
             </div>
-            <Link
-              href={getLocalizedPath(lang as Locale, "hemeroteca")}
-              className="ui-pill ui-tap no-underline bg-white/10 border-white/25 text-white px-4 justify-center"
-            >
-              Hemeroteca
-            </Link>
+            <div className="space-y-2">
+              <p className="ui-copy text-xs uppercase tracking-[0.12em]">{homeSkeletonText(lang as Locale).hoursLabel}</p>
+              <ul className="m-0 list-none space-y-1 p-0">
+                {content.contact.hours.map((slot) => (
+                  <li key={slot.days} className="flex items-start justify-between gap-3 text-sm">
+                    <span className="font-semibold text-[var(--color-ink)]">{slot.days}</span>
+                    <span className="text-right text-[var(--color-ink-muted)]">{slot.hours}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="grid gap-2 md:min-w-[10.5rem]">
+              <a href={`tel:${content.contact.phoneHref}`} className="ui-btn no-underline justify-center">
+                {ui.heroCtaLlamar}
+              </a>
+              <a
+                href={content.contact.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ui-btn-outline no-underline justify-center"
+              >
+                {ui.heroCtaDirecciones}
+              </a>
+            </div>
           </div>
         </Card>
       </Section>
     </div>
   );
+}
+
+function homeSkeletonText(lang: Locale) {
+  if (lang === "en") {
+    return {
+      sharedPlatesTitle: "Plates to share",
+      winesTitle: "Recommended wines",
+      winesBody: "A short, clear wine list with local bottles, classic Rioja and sherry styles designed to pair with raciones and offal dishes.",
+      usefulInfoKicker: "Useful info",
+      usefulInfoTitle: "Hours, address and call",
+      hoursLabel: "Hours",
+    };
+  }
+  if (lang === "fr") {
+    return {
+      sharedPlatesTitle: "Plats à partager",
+      winesTitle: "Vins recommandés",
+      winesBody: "Une carte courte et claire avec vins de Grenade, classiques de Rioja et généreux pour accompagner rations et plats de tradition.",
+      usefulInfoKicker: "Infos utiles",
+      usefulInfoTitle: "Horaires, adresse et appel",
+      hoursLabel: "Horaires",
+    };
+  }
+  return {
+    sharedPlatesTitle: "Raciones para compartir",
+    winesTitle: "Vinos recomendados",
+    winesBody: "Una carta corta y clara, con vinos de Granada, clásicos de Rioja y generosos para acompañar raciones y cocina tradicional.",
+    usefulInfoKicker: "Info útil",
+    usefulInfoTitle: "Horarios, dirección y llamada",
+    hoursLabel: "Horario",
+  };
 }

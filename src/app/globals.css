@@ -21,8 +21,8 @@
 /* ===== Brand Tokens (CSS custom properties) ===== */
 :root {
   /* Palette */
-  --color-paper: #FAF8F5;
-  --color-paper-warm: #F3EDE6;
+  --color-paper: #FFFFFF;
+  --color-paper-warm: #F9FAFB;
   --color-ink: #1A1A1A;
   --color-ink-muted: #6B6B6B;
   --color-ink-subtle: #9C9C9C;
@@ -33,8 +33,8 @@
   --color-gold-muted: #D4BC7A;
   --color-green: #2D6B4A;
   --color-green-light: #3D8B62;
-  --color-border: #E2DDD6;
-  --color-border-strong: #C8C0B4;
+  --color-border: #E5E7EB;
+  --color-border-strong: #D1D5DB;
 
   /* Typography */
   --font-body: "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -411,7 +411,7 @@ body {
   margin-bottom: 1.25rem;
 }
 
-.ui-section-heading > .rule {
+.ui-section-heading>.rule {
   height: 1px;
   background: linear-gradient(90deg, var(--color-border-strong), transparent);
 }

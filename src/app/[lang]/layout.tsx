@@ -49,7 +49,7 @@ export default async function LangLayout({
             mapUrl: content.contact.mapUrl,
           }}
         />
-        <Footer contact={content.contact} />
+        <Footer contact={content.contact} lang={lang as Locale} />
       </body>
     </html>
   );

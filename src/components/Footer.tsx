@@ -1,8 +1,12 @@
+import Link from "next/link";
+import type { Locale } from "@/i18n/config";
 import type { ContactPlaceholder } from "@/content/schema";
 import { Container } from "@/components/ui/Container";
 import { Card } from "@/components/ui/Card";
+import { getLocalizedPath } from "@/i18n/routes";
 
-export function Footer({ contact }: { contact: ContactPlaceholder }) {
+export function Footer({ contact, lang }: { contact: ContactPlaceholder; lang: Locale }) {
+  const footerLinks = getFooterLinks(lang);
   return (
     <footer className="ui-footer-shell mt-auto w-full py-8 md:py-10">
       <Container>
@@ -38,10 +42,61 @@ export function Footer({ contact }: { contact: ContactPlaceholder }) {
             <p className="ui-copy text-sm">{contact.phoneDisplay}</p>
             <p className="ui-copy text-xs opacity-70">© 2026 Bar León</p>
           </div>
+
+          <nav aria-label={footerLinks.label} className="w-full">
+            <ul className="m-0 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 p-0 list-none">
+              {footerLinks.items.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-sm font-medium text-[var(--color-ink-muted)] hover:text-[var(--color-burgundy)] no-underline"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </Card>
       </Container>
     </footer>
   );
+}
+
+function getFooterLinks(lang: Locale) {
+  if (lang === "en") {
+    return {
+      label: "Secondary navigation",
+      items: [
+        { href: "/en/historia", label: "History" },
+        { href: getLocalizedPath(lang, "gallery"), label: "Gallery" },
+        { href: getLocalizedPath(lang, "hemeroteca"), label: "Archive" },
+        { href: getLocalizedPath(lang, "legal"), label: "Legal" },
+      ],
+    };
+  }
+
+  if (lang === "fr") {
+    return {
+      label: "Navigation secondaire",
+      items: [
+        { href: "/fr/historia", label: "Histoire" },
+        { href: getLocalizedPath(lang, "gallery"), label: "Galerie" },
+        { href: getLocalizedPath(lang, "hemeroteca"), label: "Archives" },
+        { href: getLocalizedPath(lang, "legal"), label: "Mentions légales" },
+      ],
+    };
+  }
+
+  return {
+    label: "Navegación secundaria",
+    items: [
+      { href: "/es/historia", label: "Historia" },
+      { href: getLocalizedPath(lang, "gallery"), label: "Galería" },
+      { href: getLocalizedPath(lang, "hemeroteca"), label: "Hemeroteca" },
+      { href: getLocalizedPath(lang, "legal"), label: "Legal" },
+    ],
+  };
 }
 
 function PhoneIcon() {

@@ -36,20 +36,14 @@ export function MenuPageClient({
   dayMenu: DayMenuJSON;
   uiLabels: Record<string, string>;
 }) {
-  const [activeChip, setActiveChip] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const menuDict = dict.menu;
   const deferredQuery = useDeferredValue(query);
 
   const normalizedQuery = deferredQuery.toLowerCase().trim();
-  const sectionChips = menuSections.map((section) => ({
-    key: slugify(section.title),
-    label: section.title,
-  }));
 
   const filteredSections = menuSections
     .map((section) => ({ ...section, key: slugify(section.title) }))
-    .filter((section) => (activeChip ? section.key === activeChip : true))
     .map((section) => {
       if (!normalizedQuery) return section;
 
@@ -72,16 +66,6 @@ export function MenuPageClient({
     })
     .filter((section) => section.items.length > 0);
 
-  function handleChip(key: string) {
-    const next = activeChip === key ? null : key;
-    setActiveChip(next);
-    setQuery("");
-    if (next) {
-      const el = document.getElementById(`section-${next}`);
-      el?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }
-
   const avgRating =
     content.reviews.reduce((sum, r) => sum + r.rating, 0) /
     content.reviews.length;
@@ -89,7 +73,7 @@ export function MenuPageClient({
   return (
     <div className="pb-16">
       <Section wide flushTop className="pt-4 md:pt-6">
-        <div className="ui-hero-image bg-cover bg-center mb-6 lg:mb-8" style={{ backgroundImage: 'url("/photos/set_20260219_205428.jpg")' }}>
+        <div className="ui-hero-image bg-cover bg-center mb-6 lg:mb-8" style={{ backgroundImage: 'url("/photos/fajalauza.jpg")' }}>
           <div className="ui-hero-meta max-w-2xl px-4 md:px-8 pb-4 md:pb-8">
             <p className="ui-eyebrow text-white/80">{menuDict.title}</p>
             <h1 className="ui-title ui-title--xl text-white mt-1 uppercase">
@@ -110,7 +94,7 @@ export function MenuPageClient({
       <Section flushTop tight className="pt-0" containerClassName="pt-2 md:pt-4">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)]">
           <div className="space-y-4 lg:space-y-5">
-            <Card tone="surface" className="ui-sticky-panel sm:p-5">
+            <Card tone="surface" className="sm:p-5">
               <input
                 type="search"
                 className="ui-search mb-4"
@@ -122,29 +106,30 @@ export function MenuPageClient({
                 }}
                 aria-label={menuDict.search}
               />
-              <div role="toolbar" aria-label="Filter sections" className="flex gap-2 overflow-x-auto lg:flex-wrap no-scrollbar pb-1">
-                <button
-                  type="button"
-                  className="ui-pill ui-tap px-4 py-2"
-                  data-active={activeChip === null ? "true" : "false"}
-                  aria-pressed={activeChip === null}
-                  onClick={() => setActiveChip(null)}
-                >
-                  {uiLabels.vinosFilterAll ?? getMenuLocaleText(lang).all}
-                </button>
+              <label htmlFor="menu-section-filter" className="ui-copy text-xs uppercase tracking-[0.12em]">
+                {menuDict.title}
+              </label>
+              <select
+                id="menu-section-filter"
+                className="ui-search mt-2"
+                value={activeChip ?? ""}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  if (!next) {
+                    setActiveChip(null);
+                    return;
+                  }
+                  handleChip(next);
+                }}
+                aria-label="Filter sections"
+              >
+                <option value="">{uiLabels.vinosFilterAll ?? getMenuLocaleText(lang).all}</option>
                 {sectionChips.map((chip) => (
-                  <button
-                    key={chip.key}
-                    type="button"
-                    className="ui-pill ui-tap px-4 py-2"
-                    data-active={activeChip === chip.key ? "true" : "false"}
-                    aria-pressed={activeChip === chip.key}
-                    onClick={() => handleChip(chip.key)}
-                  >
+                  <option key={chip.key} value={chip.key}>
                     {chip.label}
-                  </button>
+                  </option>
                 ))}
-              </div>
+              </select>
             </Card>
 
             <Card tone="surface" className="p-5 border border-[var(--color-border)]">

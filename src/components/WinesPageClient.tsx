@@ -28,7 +28,6 @@ export function WinesPageClient({
   uiLabels: Record<string, string>;
   content: RestaurantContent;
 }>) {
-  const [filter, setFilter] = useState<WineTypeFilter>("all");
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query).trim().toLowerCase();
 
@@ -36,7 +35,6 @@ export function WinesPageClient({
     .map((category) => ({
       ...category,
       items: category.items.filter((item) => {
-        if (filter !== "all" && item.type !== filter) return false;
         if (!deferredQuery) return true;
 
         return [item.name, item.region ?? "", item.grape ?? "", item.note ?? "", item.pairing ?? ""]
@@ -46,13 +44,6 @@ export function WinesPageClient({
       }),
     }))
     .filter((category) => category.items.length > 0);
-
-  const filterButtons: Array<{ key: WineTypeFilter; label: string }> = [
-    { key: "all", label: uiLabels.vinosFilterAll ?? localWineText(lang).all },
-    { key: "tinto", label: uiLabels.vinosFilterTinto ?? localWineText(lang).tinto },
-    { key: "blanco", label: uiLabels.vinosFilterBlanco ?? localWineText(lang).blanco },
-    { key: "generoso", label: uiLabels.vinosFilterGeneroso ?? localWineText(lang).generoso },
-  ];
 
   return (
     <div className="pb-16">
@@ -74,9 +65,9 @@ export function WinesPageClient({
       <Section flushTop tight className="pt-0" containerClassName="pt-2 md:pt-4">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)]">
 
-          {/* Filters Column (Sticky) */}
+          {/* Filters Column */}
           <div className="space-y-4 lg:space-y-5">
-            <Card tone="surface" className="ui-sticky-panel sm:p-5">
+            <Card tone="surface" className="sm:p-5">
               <p className="ui-eyebrow mb-3 hidden lg:block">{localWineText(lang).filters}</p>
               <input
                 type="search"
@@ -86,20 +77,22 @@ export function WinesPageClient({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
               />
-              <div role="toolbar" aria-label={localWineText(lang).filters} className="flex gap-2 overflow-x-auto lg:flex-wrap no-scrollbar pb-1">
+              <label htmlFor="wines-type-filter" className="ui-copy text-xs uppercase tracking-[0.12em]">
+                {localWineText(lang).filters}
+              </label>
+              <select
+                id="wines-type-filter"
+                className="ui-search mt-2"
+                value={filter}
+                onChange={(e) => setFilter(e.target.value as WineTypeFilter)}
+                aria-label={localWineText(lang).filters}
+              >
                 {filterButtons.map((button) => (
-                  <button
-                    key={button.key}
-                    type="button"
-                    className="ui-pill ui-tap px-4 py-2"
-                    data-active={filter === button.key ? "true" : "false"}
-                    aria-pressed={filter === button.key}
-                    onClick={() => setFilter(button.key)}
-                  >
+                  <option key={button.key} value={button.key}>
                     {button.label}
-                  </button>
+                  </option>
                 ))}
-              </div>
+              </select>
             </Card>
           </div>
 
