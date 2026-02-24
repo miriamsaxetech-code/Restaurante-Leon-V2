@@ -4,7 +4,7 @@ import { useDeferredValue, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { DayMenuJSON, RestaurantContent, V1MenuSection, V1MenuItem } from "@/content/schema";
 import { Card } from "@/components/ui/Card";
-import { Container } from "@/components/ui/Container";
+import { Section } from "@/components/ui/Section";
 
 type Dict = {
   menu: {
@@ -88,7 +88,7 @@ export function MenuPageClient({
 
   return (
     <div className="pb-16">
-      <section className="ui-shell pt-4 md:pt-6">
+      <Section wide flushTop className="pt-4 md:pt-6">
         <div className="ui-hero-image bg-cover bg-center mb-6 lg:mb-8" style={{ backgroundImage: 'url("/photos/set_20260219_205428.jpg")' }}>
           <div className="ui-hero-meta max-w-2xl px-4 md:px-8 pb-4 md:pb-8">
             <p className="ui-eyebrow text-white/80">{menuDict.title}</p>
@@ -105,12 +105,12 @@ export function MenuPageClient({
             </div>
           </div>
         </div>
-      </section>
+      </Section>
 
-      <Container className="pt-2 md:pt-4">
+      <Section flushTop tight className="pt-0" containerClassName="pt-2 md:pt-4">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)]">
           <div className="space-y-4 lg:space-y-5">
-            <div className="ui-sticky-panel sm:p-5">
+            <Card tone="surface" className="ui-sticky-panel sm:p-5">
               <input
                 type="search"
                 className="ui-search mb-4"
@@ -145,9 +145,9 @@ export function MenuPageClient({
                   </button>
                 ))}
               </div>
-            </div>
+            </Card>
 
-            <div className="ui-card ui-card--surface p-5 border border-[var(--color-border)]">
+            <Card tone="surface" className="p-5 border border-[var(--color-border)]">
               <p className="ui-eyebrow">{menuDict.dailyMenuTitle}</p>
               <h2 id="menu-daily" className="ui-title ui-title--md mt-1">
                 {dayMenu.label}
@@ -164,7 +164,7 @@ export function MenuPageClient({
                   <DailyBlock key={section.title} title={section.title} items={section.items} />
                 ))}
               </div>
-            </div>
+            </Card>
           </div>
 
           <div className="space-y-8">
@@ -192,7 +192,7 @@ export function MenuPageClient({
             ))}
           </div>
         </div>
-      </Container>
+      </Section>
     </div>
   );
 }

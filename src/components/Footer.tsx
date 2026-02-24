@@ -1,36 +1,71 @@
 import type { ContactPlaceholder } from "@/content/schema";
+import { Container } from "@/components/ui/Container";
+import { Card } from "@/components/ui/Card";
 
 export function Footer({ contact }: { contact: ContactPlaceholder }) {
-    return (
-        <footer className="bg-white dark:bg-[#150a0b] pt-12 pb-8 px-6 border-t border-gray-100 dark:border-white/5 mt-auto w-full">
-            <div className="max-w-md mx-auto flex flex-col items-center text-center gap-8">
-                <div className="flex items-center gap-2 opacity-80">
-                    <span className="material-symbols-outlined text-primary" style={{ fontVariationSettings: "'FILL' 1" }}>pets</span>
-                    <span className="font-bold text-secondary dark:text-white tracking-tight">BAR LEÓN 1959</span>
-                </div>
+  return (
+    <footer className="ui-footer-shell mt-auto w-full py-8 md:py-10">
+      <Container>
+        <Card tone="surface" className="ui-footer-card">
+          <div className="flex items-center gap-2 opacity-90">
+            <img src="/brand/Logo-Gemini.svg" alt="" aria-hidden="true" className="ui-brand__logo" />
+            <span className="ui-brand__name">Bar León</span>
+            <span className="ui-brand__sub mt-0">Granada · 1959</span>
+          </div>
 
-                <p className="text-secondary font-bold text-sm dark:text-gray-300 italic">
-                    "Ni falta que me importa. Qué situación."
-                </p>
+          <div className="flex items-center gap-3">
+            <a className="ui-icon-link" href={`tel:${contact.phoneHref}`} aria-label="Call Bar León">
+              <PhoneIcon />
+            </a>
+            <a className="ui-icon-link" href={`mailto:${contact.email}`} aria-label="Email Bar León">
+              <MailIcon />
+            </a>
+            <a
+              className="ui-icon-link"
+              href={contact.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open map"
+            >
+              <MapIcon />
+            </a>
+          </div>
 
-                <div className="flex gap-6">
-                    <a className="text-secondary hover:text-primary dark:text-gray-400 transition-colors" href="#">
-                        <span className="material-symbols-outlined">photo_camera</span>
-                    </a>
-                    <a className="text-secondary hover:text-primary dark:text-gray-400 transition-colors" href="#">
-                        <span className="material-symbols-outlined">public</span>
-                    </a>
-                    <a className="text-secondary hover:text-primary dark:text-gray-400 transition-colors" href={contact.mapUrl} target="_blank" rel="noopener noreferrer">
-                        <span className="material-symbols-outlined">map</span>
-                    </a>
-                </div>
+          <div className="space-y-1 text-center">
+            <p className="ui-copy text-sm">
+              {contact.addressLines[0]}, {contact.postalCode} {contact.city}
+            </p>
+            <p className="ui-copy text-sm">{contact.phoneDisplay}</p>
+            <p className="ui-copy text-xs opacity-70">© 2026 Bar León</p>
+          </div>
+        </Card>
+      </Container>
+    </footer>
+  );
+}
 
-                <div className="text-xs text-gray-500 dark:text-gray-600 font-sans space-y-1">
-                    <p>{contact.addressLines[0]}, {contact.postalCode} {contact.city}</p>
-                    <p>Tlf: {contact.phoneDisplay}</p>
-                    <p className="mt-4 opacity-50">© 2026 Restaurante Bar León.</p>
-                </div>
-            </div>
-        </footer>
-    );
+function PhoneIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" />
+    </svg>
+  );
+}
+
+function MailIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <path d="M4 4h16v16H4z" />
+      <path d="m4 7 8 6 8-6" />
+    </svg>
+  );
+}
+
+function MapIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <path d="M12 22s-7-4.35-7-12a7 7 0 1 1 14 0c0 7.65-7 12-7 12Z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </svg>
+  );
 }

@@ -4,7 +4,7 @@ import { useDeferredValue, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { RestaurantContent, WineCategory } from "@/content/schema";
 import { Card } from "@/components/ui/Card";
-import { Container } from "@/components/ui/Container";
+import { Section } from "@/components/ui/Section";
 
 type WinesDict = {
   vinos: {
@@ -57,8 +57,8 @@ export function WinesPageClient({
   return (
     <div className="pb-16">
       {/* Hero Section */}
-      <section className="ui-shell pt-4 md:pt-6">
-        <div className="ui-hero-image bg-cover bg-center mb-6 lg:mb-8" style={{ backgroundImage: 'url("/photos/set_20260219_205603.jpg")' }}>
+      <Section wide flushTop className="pt-4 md:pt-6">
+        <div className="ui-hero-image bg-cover bg-center mb-6 lg:mb-8" style={{ backgroundImage: 'url("/photos/set_20260219_203604.jpg")' }}>
           <div className="ui-hero-meta max-w-2xl px-4 md:px-8 pb-4 md:pb-8">
             <p className="ui-eyebrow text-[var(--color-gold)]">{uiLabels.vinos ?? dict.vinos.title}</p>
             <h1 className="ui-title ui-title--xl text-white mt-2 leading-none uppercase drop-shadow-md">
@@ -69,14 +69,14 @@ export function WinesPageClient({
             </p>
           </div>
         </div>
-      </section>
+      </Section>
 
-      <Container className="pt-2 md:pt-4">
+      <Section flushTop tight className="pt-0" containerClassName="pt-2 md:pt-4">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)]">
 
           {/* Filters Column (Sticky) */}
           <div className="space-y-4 lg:space-y-5">
-            <div className="ui-sticky-panel sm:p-5">
+            <Card tone="surface" className="ui-sticky-panel sm:p-5">
               <p className="ui-eyebrow mb-3 hidden lg:block">{localWineText(lang).filters}</p>
               <input
                 type="search"
@@ -100,7 +100,7 @@ export function WinesPageClient({
                   </button>
                 ))}
               </div>
-            </div>
+            </Card>
           </div>
 
           {/* Wines List Column */}
@@ -121,7 +121,7 @@ export function WinesPageClient({
                 <ul className="m-0 list-none space-y-4 p-0">
                   {category.items.map((wine) => (
                     <li key={`${category.title}-${wine.name}`}>
-                      <article className="ui-menu-row group">
+                      <Card tone="surface" className="ui-menu-row group">
                         <div className="flex-1">
                           <h3 className="m-0 text-xl font-display font-bold text-[var(--color-ink)] group-hover:text-[var(--color-burgundy)] transition-colors">
                             {wine.name}
@@ -168,7 +168,7 @@ export function WinesPageClient({
                             <strong className="text-xl">{wine.price ?? "—"}</strong>
                           </span>
                         </div>
-                      </article>
+                      </Card>
                     </li>
                   ))}
                 </ul>
@@ -176,7 +176,7 @@ export function WinesPageClient({
             ))}
           </div>
         </div>
-      </Container>
+      </Section>
     </div>
   );
 }
@@ -247,4 +247,3 @@ function slugify(input: string) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 }
-

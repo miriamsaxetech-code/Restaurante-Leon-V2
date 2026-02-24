@@ -63,7 +63,7 @@ export default async function HomePage({
             </div>
           </div>
 
-          <div className="ui-card ui-card--panel ui-page-lead">
+          <Card tone="panel" className="ui-page-lead">
             <p className="ui-eyebrow">{content.hero.kicker}</p>
             <h2 className="ui-title ui-title--lg">{content.hero.headline}</h2>
             <p className="ui-copy">{content.barGranada.body}</p>
@@ -100,15 +100,15 @@ export default async function HomePage({
             </div>
 
             <div className="grid grid-cols-2 gap-3 pt-1">
-              <div className="ui-card ui-card--surface p-4">
+              <Card tone="surface" className="p-4">
                 <p className="ui-eyebrow">{home.dailyMenuTitle}</p>
                 <p className="ui-title ui-title--md mt-1">{dayMenu.label}</p>
                 <p className="ui-copy text-sm mt-2">{dayMenu.availabilityNote}</p>
                 {dayMenu.includes?.length ? (
                   <p className="ui-copy text-xs mt-2">{dayMenu.includes.join(" · ")}</p>
                 ) : null}
-              </div>
-              <div className="ui-card ui-card--surface p-4">
+              </Card>
+              <Card tone="surface" className="p-4">
                 <p className="ui-eyebrow">{home.reviewsTitle}</p>
                 <p className="ui-title ui-title--md mt-1">
                   {avgRating.toFixed(1)} <span className="text-base font-sans font-semibold text-[var(--color-ink-muted)]">{home.reviewsRating}</span>
@@ -116,15 +116,15 @@ export default async function HomePage({
                 <p className="ui-copy text-sm mt-2">
                   {content.google.reviewCount ?? reviewCount} {home.reviewsCount}
                 </p>
-              </div>
+              </Card>
             </div>
-          </div>
+          </Card>
         </div>
       </Section>
 
       <Section wide tight>
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
-          <div className="ui-card ui-card--surface p-5 sm:p-6">
+          <Card tone="surface" className="p-5 sm:p-6">
             <div className="ui-section-heading">
               <p className="ui-eyebrow">{home.especialidadesTitle}</p>
               <h2 className="ui-title ui-title--lg">{content.barGranada.title}</h2>
@@ -133,16 +133,16 @@ export default async function HomePage({
             <p className="ui-copy mb-5">{content.herencia.body}</p>
             <div className="ui-grid-auto">
               {content.menu.especialidades.map((item) => (
-                <div key={item.name} className="ui-card p-4 border border-[var(--color-border)]">
+                <Card key={item.name} tone="warm" className="p-4 border border-[var(--color-border)]">
                   <p className="ui-title ui-title--md">{item.name}</p>
                   <p className="ui-copy text-sm mt-2">{item.description}</p>
                   {item.since ? <p className="ui-eyebrow mt-3">{home.especialidadesSince} {item.since}</p> : null}
-                </div>
+                </Card>
               ))}
             </div>
-          </div>
+          </Card>
 
-          <div className="ui-card p-5 sm:p-6 border border-[var(--color-border)]">
+          <Card tone="warm" className="p-5 sm:p-6 border border-[var(--color-border)]">
             <p className="ui-eyebrow">Hoy en la cocina</p>
             <h3 className="ui-title ui-title--lg mt-1">{dayMenu.label}</h3>
             <p className="text-[var(--color-burgundy)] font-black text-5xl tracking-tight mt-3">
@@ -166,7 +166,7 @@ export default async function HomePage({
             <Link href={getLocalizedPath(lang as Locale, "menu")} className="ui-btn mt-5 no-underline">
               {home.ctaCarta}
             </Link>
-          </div>
+          </Card>
         </div>
       </Section>
 
@@ -186,7 +186,7 @@ export default async function HomePage({
       </Section>
 
       <Section tight>
-        <div className="ui-card p-6 sm:p-8 bg-[var(--color-burgundy)] text-white border border-[color:rgba(255,255,255,0.12)]">
+        <Card className="p-6 sm:p-8 bg-[var(--color-burgundy)] text-white border border-[color:rgba(255,255,255,0.12)]">
           <div className="grid gap-4 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center">
             <div className="size-12 rounded-full border border-white/30 grid place-items-center">
               <span className="material-symbols-outlined text-[var(--color-gold)]" aria-hidden="true">church</span>
@@ -203,7 +203,7 @@ export default async function HomePage({
               Hemeroteca
             </Link>
           </div>
-        </div>
+        </Card>
       </Section>
     </div>
   );

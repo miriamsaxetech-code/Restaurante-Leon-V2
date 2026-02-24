@@ -27,9 +27,7 @@ export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
         <nav aria-label="Main navigation">
           <div className="ui-topbar__row">
             <Link href={getLocalizedPath(lang, "home")} className="ui-brand">
-              <span className="material-symbols-outlined text-primary text-[1.55rem]" style={{ fontVariationSettings: "'FILL' 1" }} aria-hidden="true">
-                pets
-              </span>
+              <img src="/brand/Logo-Gemini.svg" alt="" aria-hidden="true" className="ui-brand__logo" />
               <span>
                 <span className="ui-brand__name">Bar León</span>
                 <span className="ui-brand__sub">Granada · 1959</span>
