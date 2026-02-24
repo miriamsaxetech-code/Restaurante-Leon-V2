@@ -1,0 +1,68 @@
+{
+  "categories": [
+    {
+      "title": "Red Wines",
+      "items": [
+        {
+          "name": "Señorío de Nevada Tinto",
+          "type": "tinto",
+          "region": "Granada",
+          "grape": "Tempranillo, Cabernet Sauvignon",
+          "note": "Fruity, soft tannins. Short barrel ageing.",
+          "pairing": "Pork cheeks, red meats",
+          "price": "€18.00"
+        },
+        {
+          "name": "Marqués de Cáceres Crianza",
+          "type": "tinto",
+          "region": "Rioja",
+          "grape": "Tempranillo",
+          "note": "Balanced, notes of vanilla and red berries.",
+          "pairing": "Croquettes, meat sharing plates",
+          "price": "€16.00"
+        },
+        {
+          "name": "Protos Roble",
+          "type": "tinto",
+          "region": "Ribera del Duero",
+          "grape": "Tinto Fino (Tempranillo)",
+          "note": "Intense, fruity with a touch of oak.",
+          "pairing": "Kidneys in sherry, tripe",
+          "price": "€17.50"
+        }
+      ]
+    },
+    {
+      "title": "White & Fortified Wines",
+      "items": [
+        {
+          "name": "Verdejo Rueda",
+          "type": "blanco",
+          "region": "Rueda",
+          "grape": "Verdejo",
+          "note": "Fresh, herbaceous, pleasant bitter finish.",
+          "pairing": "Russian salad, fish dishes",
+          "price": "€14.00"
+        },
+        {
+          "name": "Fino Tío Pepe",
+          "type": "generoso",
+          "region": "Jerez",
+          "grape": "Palomino Fino",
+          "note": "Dry, almond notes, flor yeast character.",
+          "pairing": "Sacromonte omelette, cold tapas",
+          "price": "€3.50"
+        },
+        {
+          "name": "Manzanilla La Gitana",
+          "type": "generoso",
+          "region": "Sanlúcar de Barrameda",
+          "grape": "Palomino Fino",
+          "note": "Light, saline, chamomile aroma.",
+          "pairing": "Anchovies, seafood",
+          "price": "€3.50"
+        }
+      ]
+    }
+  ]
+}

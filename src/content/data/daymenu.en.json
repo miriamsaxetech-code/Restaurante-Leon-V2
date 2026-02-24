@@ -1,0 +1,25 @@
+{
+  "label": "Daily menu",
+  "priceEUR": 12.50,
+  "availabilityNote": "Weekdays 13:00–16:00",
+  "includes": ["Bread", "Dessert or coffee"],
+  "aside": "Drinks not included",
+  "sections": [
+    {
+      "title": "First courses",
+      "items": [
+        "Stewed lentils",
+        "Granada-style stew",
+        "Mixed salad"
+      ]
+    },
+    {
+      "title": "Main courses",
+      "items": [
+        "Roast chicken with side dish",
+        "Hake in green sauce",
+        "Grilled pork loin with potatoes"
+      ]
+    }
+  ]
+}

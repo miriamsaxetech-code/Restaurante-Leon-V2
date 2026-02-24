@@ -1,0 +1,61 @@
+{
+  "sections": [
+    {
+      "title": "Flavours of Andalusia",
+      "note": "Traditional tapas and sharing plates",
+      "items": [
+        {
+          "name": "Sacromonte Omelette",
+          "description": "Granada tradition with brains and sweetbreads.",
+          "price": "€10.00",
+          "ingredients": "eggs, brains, sweetbreads, ham, peas",
+          "allergens": ["egg"],
+          "featured": true
+        },
+        {
+          "name": "Russian Salad",
+          "description": "Homemade mayonnaise, tuna and potato.",
+          "prices": { "media": "€5.50", "racion": "€8.00" },
+          "ingredients": "potato, carrot, peas, mayonnaise, prawns",
+          "allergens": ["egg", "crustacean"],
+          "featured": true
+        },
+        {
+          "name": "Fried Aubergines with Cane Honey",
+          "description": "Crispy with cane honey.",
+          "price": "€9.50",
+          "ingredients": "aubergine, flour, cane honey",
+          "allergens": ["gluten"],
+          "featured": true
+        }
+      ]
+    },
+    {
+      "title": "Meats & Main Courses",
+      "items": [
+        {
+          "name": "Iberian Pork Cheeks",
+          "description": "Red wine sauce, slow-cooked.",
+          "price": "€15.50",
+          "ingredients": "Iberian pork cheek, red wine, onion, carrot",
+          "featured": true
+        },
+        {
+          "name": "Kidneys in Sherry Sauce",
+          "description": "Sautéed kidneys in Jerez sherry sauce.",
+          "prices": { "media": "€9.00", "racion": "€12.50" },
+          "ingredients": "kidneys, sherry wine, onion, garlic, olive oil",
+          "featured": true
+        },
+        {
+          "name": "Ham Croquettes",
+          "description": "8 pieces. Original house recipe.",
+          "price": "€10.00",
+          "ingredients": "ham, béchamel, breadcrumbs",
+          "allergens": ["gluten", "dairy"],
+          "featured": true
+        }
+      ]
+    }
+  ]
+}

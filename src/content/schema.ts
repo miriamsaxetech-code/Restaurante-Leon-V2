@@ -99,6 +99,109 @@ export type SEOMeta = {
   reviewCount: number;
 };
 
+/* ── V1 schema types (migrated from Restaurante-Leon) ─────────────── */
+
+export type SocialLink = {
+  label: string;
+  url: string;
+};
+
+export type MenuItemPrices = {
+  media?: string;
+  racion?: string;
+  botella?: string;
+};
+
+export type V1MenuItem = {
+  name: string;
+  description?: string;
+  ingredients?: string;
+  allergens?: string[];
+  price?: string;
+  prices?: MenuItemPrices;
+  featured?: boolean;
+};
+
+export type V1MenuSection = {
+  title: string;
+  note?: string;
+  items: V1MenuItem[];
+};
+
+export type GoogleBusiness = {
+  mapsUrl: string;
+  reviewsUrl: string;
+  writeReviewUrl: string;
+  rating: number | null;
+  reviewCount: number | null;
+};
+
+export type PressMention = {
+  title: string;
+  outlet: string;
+  year?: string;
+  url: string;
+  needs_url?: boolean;
+};
+
+export type MenuDelDiaGroup = {
+  label: string;
+  items: string[];
+};
+
+export type MenuDelDiaContent = {
+  note: string;
+  groups: MenuDelDiaGroup[];
+};
+
+export type V1SiteContent = {
+  brand_name: string;
+  city: string;
+  hero_headline: string;
+  hero_subheadline: string;
+  short_story: string;
+  menu_sections: V1MenuSection[];
+  address: string;
+  phone: string;
+  hours: string;
+  social_links: SocialLink[];
+  google?: GoogleBusiness;
+  press_mentions?: PressMention[];
+  seo: { title: string; description: string };
+  cofrade_text?: string;
+  menu_del_dia?: MenuDelDiaContent;
+};
+
+/* ── Wine types ───────────────────────────────────────────────────── */
+
+export type WineItem = {
+  name: string;
+  type: "tinto" | "blanco" | "rosado" | "generoso";
+  region?: string;
+  grape?: string;
+  note?: string;
+  pairing?: string;
+  price?: string;
+};
+
+export type WineCategory = {
+  title: string;
+  items: WineItem[];
+};
+
+/* ── Day-menu JSON type ───────────────────────────────────────────── */
+
+export type DayMenuJSON = {
+  label: string;
+  priceEUR: number;
+  availabilityNote: string;
+  includes: string[];
+  aside: string;
+  sections: Array<{ title: string; items: string[] }>;
+};
+
+/* ── V2 schema (original) ─────────────────────────────────────────── */
+
 export type RestaurantContent = {
   site: {
     brandName: string;

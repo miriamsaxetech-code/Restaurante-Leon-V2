@@ -1,0 +1,25 @@
+{
+  "label": "Menú del día",
+  "priceEUR": 12.50,
+  "availabilityNote": "Laborables de 13:00 a 16:00",
+  "includes": ["Pan", "Postre o café"],
+  "aside": "Bebida no incluida",
+  "sections": [
+    {
+      "title": "Primeros",
+      "items": [
+        "Lentejas estofadas",
+        "Cocido granadino",
+        "Ensalada mixta"
+      ]
+    },
+    {
+      "title": "Segundos",
+      "items": [
+        "Pollo al horno con guarnición",
+        "Merluza en salsa verde",
+        "Lomo a la plancha con patatas"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "sections": [
+    {
+      "title": "Sabores de Andalucía",
+      "note": "Tapas y raciones de siempre",
+      "items": [
+        {
+          "name": "Tortilla del Sacromonte",
+          "description": "Tradición granadina con sesos y criadillas.",
+          "price": "10,00 €",
+          "ingredients": "huevos, sesos, criadillas, jamón, guisantes",
+          "allergens": ["egg"],
+          "featured": true
+        },
+        {
+          "name": "Ensaladilla rusa",
+          "description": "Mayonesa casera, atún y patata.",
+          "prices": { "media": "5,50 €", "racion": "8,00 €" },
+          "ingredients": "patata, zanahoria, guisantes, mayonesa, gambas",
+          "allergens": ["egg", "crustacean"],
+          "featured": true
+        },
+        {
+          "name": "Berenjenas fritas con miel de caña",
+          "description": "Crujientes con miel de caña.",
+          "price": "9,50 €",
+          "ingredients": "berenjena, harina, miel de caña",
+          "allergens": ["gluten"],
+          "featured": true
+        }
+      ]
+    },
+    {
+      "title": "Carnes y platos principales",
+      "items": [
+        {
+          "name": "Carrillada ibérica",
+          "description": "Salsa de vino tinto, cocción lenta.",
+          "price": "15,50 €",
+          "ingredients": "carrillada de cerdo ibérico, vino tinto, cebolla, zanahoria",
+          "featured": true
+        },
+        {
+          "name": "Riñones al Jerez",
+          "description": "Riñones salteados en salsa de Jerez.",
+          "prices": { "media": "9,00 €", "racion": "12,50 €" },
+          "ingredients": "riñones, vino de Jerez, cebolla, ajo, aceite de oliva",
+          "featured": true
+        },
+        {
+          "name": "Croquetas de jamón",
+          "description": "8 unidades. Receta original de la casa.",
+          "price": "10,00 €",
+          "ingredients": "jamón, bechamel, pan rallado",
+          "allergens": ["gluten", "dairy"],
+          "featured": true
+        }
+      ]
+    }
+  ]
+}

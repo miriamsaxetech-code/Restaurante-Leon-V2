@@ -1,0 +1,68 @@
+{
+  "categories": [
+    {
+      "title": "Tintos",
+      "items": [
+        {
+          "name": "Señorío de Nevada Tinto",
+          "type": "tinto",
+          "region": "Granada",
+          "grape": "Tempranillo, Cabernet Sauvignon",
+          "note": "Afrutado, taninos suaves. Crianza corta en barrica.",
+          "pairing": "Carrillada, carnes rojas",
+          "price": "18,00 €"
+        },
+        {
+          "name": "Marqués de Cáceres Crianza",
+          "type": "tinto",
+          "region": "Rioja",
+          "grape": "Tempranillo",
+          "note": "Equilibrado, notas de vainilla y frutos rojos.",
+          "pairing": "Croquetas, raciones de carne",
+          "price": "16,00 €"
+        },
+        {
+          "name": "Protos Roble",
+          "type": "tinto",
+          "region": "Ribera del Duero",
+          "grape": "Tinto Fino (Tempranillo)",
+          "note": "Intenso, frutal con toque de roble.",
+          "pairing": "Riñones al Jerez, callos",
+          "price": "17,50 €"
+        }
+      ]
+    },
+    {
+      "title": "Blancos y generosos",
+      "items": [
+        {
+          "name": "Verdejo Rueda",
+          "type": "blanco",
+          "region": "Rueda",
+          "grape": "Verdejo",
+          "note": "Fresco, herbáceo, final amargo agradable.",
+          "pairing": "Ensaladilla rusa, pescados",
+          "price": "14,00 €"
+        },
+        {
+          "name": "Fino Tío Pepe",
+          "type": "generoso",
+          "region": "Jerez",
+          "grape": "Palomino Fino",
+          "note": "Seco, almendrado, levadura de flor.",
+          "pairing": "Tortilla del Sacromonte, tapas frías",
+          "price": "3,50 €"
+        },
+        {
+          "name": "Manzanilla La Gitana",
+          "type": "generoso",
+          "region": "Sanlúcar de Barrameda",
+          "grape": "Palomino Fino",
+          "note": "Ligero, salino, aroma a camomila.",
+          "pairing": "Boquerones, marisco",
+          "price": "3,50 €"
+        }
+      ]
+    }
+  ]
+}
