@@ -12,37 +12,46 @@ type Nav = {
   legal: string;
 };
 
-export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
-  const t = headerNavText(lang);
+type HomeDict = Record<string, string>;
+
+export function Header({ lang, nav, homeDict }: { lang: Locale; nav: Nav; homeDict?: HomeDict }) {
+  const t = getNavLabels(lang, homeDict);
+
   const links = [
-    { href: `${getLocalizedPath(lang, "menu")}#menu-daily`, label: t.dailyMenu },
-    { href: getLocalizedPath(lang, "menu"), label: nav.menu },
-    { href: getLocalizedPath(lang, "vinos"), label: t.wines },
-    { href: `${getLocalizedPath(lang, "menu")}#bebidas`, label: t.beers },
+    { href: `#menu-del-dia`, label: t.dailyMenu },
+    { href: getLocalizedPath(lang, "menu"), label: t.carta },
+    { href: getLocalizedPath(lang, "vinos"), label: t.vinos },
+    { href: `/${lang}/historia`, label: t.history },
+    { href: `#info`, label: t.info },
   ];
 
   return (
-    <header role="banner" className="bg-white/95 backdrop-blur-md border-b border-[var(--color-border)] sticky top-0 z-50">
+    <header role="banner" className="bg-white/95 border-b border-[var(--color-border)] sticky top-0 z-50">
       <Container wide>
-        <nav aria-label="Main navigation" className="relative flex flex-col items-center pt-6 pb-2 md:pt-4 md:pb-4 gap-4 md:gap-4">
+        <nav aria-label="Main navigation" className="relative flex flex-col items-center pt-3 pb-1 md:pt-3 md:pb-3 gap-2 md:gap-3">
 
           {/* Top Right: Lang Switcher */}
-          <div className="absolute right-2 top-3 md:right-0 md:top-4 scale-75 md:scale-100 origin-top-right z-10">
+          <div className="absolute right-2 top-1.5 md:right-0 md:top-3 scale-75 md:scale-100 origin-top-right z-10">
             <LanguageSwitcher currentLang={lang} />
           </div>
 
           {/* Centered Logo */}
-          <Link href={getLocalizedPath(lang, "home")} className="flex flex-col items-center text-center gap-1 group no-underline w-full max-w-[200px] md:max-w-none mt-1 md:mt-0">
-            <img src="/brand/lion-logo.png" alt="Logo León" className="max-h-[60px] md:max-h-16 w-auto object-contain mb-1 md:mb-2 opacity-90 drop-shadow-sm" />
-            <span className="font-display font-bold text-[2rem] md:text-4xl tracking-widest text-[var(--color-ink)] leading-none group-hover:text-[var(--color-burgundy)] transition-colors uppercase">BAR LEÓN</span>
-            <span className="text-[0.65rem] md:text-[0.6rem] tracking-[0.2em] text-[var(--color-ink-subtle)] uppercase mt-2 md:mt-1">Granada · 1959</span>
+          <Link href={getLocalizedPath(lang, "home")} className="flex flex-col items-center text-center gap-0 group no-underline w-full max-w-[200px] md:max-w-none">
+            <div className="relative h-9 md:h-14 w-auto flex items-center justify-center">
+              <img src="/brand/lion-logo.jpg" alt="Logo León" className="max-h-full w-auto object-contain opacity-95" />
+            </div>
+            <span className="font-display font-bold text-3xl md:text-4xl tracking-tight text-[var(--color-ink)] leading-snug group-hover:text-[var(--color-burgundy)] transition-colors">Bar León</span>
+            <span className="text-[0.6rem] md:text-[0.65rem] tracking-[0.12em] text-[var(--color-ink-subtle)] uppercase mt-0.5 md:mt-1">Granada · 1959</span>
           </Link>
 
-          {/* Unified Navigation Links */}
-          <ul className="flex flex-col md:flex-row items-stretch md:items-center gap-4 md:gap-8 w-full md:w-auto mt-4 md:mt-2 p-0 m-0 pb-4 md:pb-0 list-none">
-            {links.map((link) => (
-              <li key={link.href} className="w-full md:w-auto">
-                <Link href={link.href} className="flex justify-center items-center w-full md:w-auto py-4 md:py-0 rounded-xl md:rounded-none border border-[var(--color-border)] md:border-transparent bg-[var(--color-paper-warm)] md:bg-transparent text-[0.85rem] md:text-[0.8rem] font-bold tracking-[0.15em] text-[var(--color-ink)] hover:text-[var(--color-burgundy)] md:hover:border-transparent transition-colors uppercase no-underline shadow-sm md:shadow-none">
+          {/* 5-item textual navigation */}
+          <ul className="flex flex-nowrap overflow-x-auto justify-start md:justify-center items-center gap-0 w-full md:w-auto mt-1 p-0 m-0 pb-2 md:pb-0 list-none no-scrollbar">
+            {links.map((link, index) => (
+              <li key={link.label} className="shrink-0">
+                <Link
+                  href={link.href}
+                  className={`px-3 md:px-3.5 text-[0.82rem] md:text-[0.88rem] font-medium tracking-[0.01em] text-[var(--color-ink)] hover:text-[var(--color-burgundy)] transition-colors no-underline ${index > 0 ? "border-l border-[var(--color-border)]" : ""}`}
+                >
                   {link.label}
                 </Link>
               </li>
@@ -54,12 +63,21 @@ export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
   );
 }
 
-function headerNavText(lang: Locale) {
-  if (lang === "en") {
-    return { dailyMenu: "Daily menu", wines: "Wine list", beers: "Beers", location: "Location" };
+function getNavLabels(lang: Locale, homeDict?: HomeDict) {
+  if (homeDict) {
+    return {
+      dailyMenu: homeDict.navDailyMenu ?? fallback(lang).dailyMenu,
+      carta: homeDict.navCarta ?? fallback(lang).carta,
+      vinos: homeDict.navVinos ?? fallback(lang).vinos,
+      history: homeDict.navHistory ?? fallback(lang).history,
+      info: homeDict.navInfo ?? fallback(lang).info,
+    };
   }
-  if (lang === "fr") {
-    return { dailyMenu: "Menu du jour", wines: "Carte des vins", beers: "Bières", location: "Adresse" };
-  }
-  return { dailyMenu: "Menú del día", wines: "Carta de vinos", beers: "Cervezas", location: "Ubicación" };
+  return fallback(lang);
+}
+
+function fallback(lang: Locale) {
+  if (lang === "en") return { dailyMenu: "Daily Menu", carta: "Menu", vinos: "Wines", history: "Our History", info: "Info" };
+  if (lang === "fr") return { dailyMenu: "Menu du jour", carta: "Carte", vinos: "Vins", history: "Notre Histoire", info: "Info" };
+  return { dailyMenu: "Menú del día", carta: "Carta", vinos: "Vinos", history: "Nuestra Historia", info: "Info" };
 }

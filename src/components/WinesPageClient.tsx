@@ -66,7 +66,7 @@ export function WinesPageClient({
         <div className="ui-hero-image bg-cover bg-center mb-6 lg:mb-8" style={{ backgroundImage: 'url("/photos/set_20260219_203604.jpg")' }}>
           <div className="ui-hero-meta max-w-2xl px-4 md:px-8 pb-4 md:pb-8">
             <p className="ui-eyebrow text-[var(--color-gold)]">{uiLabels.vinos ?? vinosDict.title}</p>
-            <h1 className="ui-title ui-title--xl text-white mt-2 leading-none uppercase drop-shadow-md">
+            <h1 className="ui-title ui-title--xl text-white mt-2 leading-none drop-shadow-md">
               {vinosDict.heroTitle ?? localWineText(lang).heroTitle}
             </h1>
             <p className="m-0 mt-3 text-sm md:text-base text-white/90 font-sans max-w-md">

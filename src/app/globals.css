@@ -30,8 +30,8 @@
   --color-burgundy-dark: #4A1019;
   --color-gold: #B8953F;
   --color-gold-muted: #D4BC7A;
-  --color-green: #2D6B4A;
-  --color-green-light: #3D8B62;
+  --color-success: #5A7A6A;
+  --color-success-light: #6E8E7E;
   --color-border: #E5E7EB;
   --color-border-strong: #D1D5DB;
 
@@ -137,7 +137,7 @@ body {
   line-height: var(--lh-heading);
   color: var(--color-ink);
   margin: 0;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
 .ui-title--xl {
@@ -180,10 +180,9 @@ body {
   /* Kicker — small uppercase label above headings */
   .ui-kicker {
     font-family: var(--font-body);
-    font-size: var(--text-sm);
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.02em;
     color: var(--color-burgundy);
     margin: 0 0 0.5rem;
   }
@@ -295,8 +294,8 @@ body {
   .ui-card--surface {
     background: #fff;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-soft);
+    border-radius: var(--radius-sm);
+    box-shadow: none;
   }
 
   .ui-eyebrow {
@@ -313,9 +312,9 @@ body {
     margin: 0;
     font-family: var(--font-display);
     color: var(--color-ink);
-    line-height: 1.05;
-    letter-spacing: -0.025em;
-    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    font-weight: 700;
   }
 
   .ui-title--xl {
@@ -435,18 +434,19 @@ body {
   }
 
   .ui-menu-row {
-    display: grid;
-    gap: 0.75rem;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    background: rgba(255, 255, 255, 0.82);
-    padding: 0.95rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px dotted var(--color-border-strong);
+    background: transparent;
   }
 
   @media (min-width: 640px) {
     .ui-menu-row {
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 1rem;
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 2rem;
       align-items: start;
     }
   }

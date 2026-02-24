@@ -1,7 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import type { Metadata } from "next";
 import { getRestaurantContent } from "@/content";
-import Image from "next/image";
 import Link from "next/link";
 import { getLocalizedPath } from "@/i18n/routes";
 import { getDayMenu } from "@/content/loaders";
@@ -25,13 +24,6 @@ export async function generateMetadata({
   };
 }
 
-/** Truncate text at word boundary, append ellipsis */
-function truncate(text: string, max: number): string {
-  if (text.length <= max) return text;
-  const cut = text.lastIndexOf(" ", max);
-  return text.slice(0, cut > 0 ? cut : max) + "…";
-}
-
 export default async function HomePage({
   params,
 }: {
@@ -47,192 +39,193 @@ export default async function HomePage({
     <div className="flex flex-col w-full bg-[var(--color-paper)]">
 
       {/* ── A) HERO ──────────────────────────────────────────── */}
-      <section className="relative w-full min-h-[72vh] flex items-center justify-center pt-24 pb-12 px-6">
+      <section className="relative w-full min-h-[70vh] flex items-center justify-center pt-20 pb-12 px-6 overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <Image
+          <img
             src="/photos/optimized/bar-leon-granada-hero.webp"
             alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[center_15%]"
+            className="w-full h-full object-cover object-[center_35%]"
+            loading="eager"
           />
-          <div className="absolute inset-0 bg-black/45" />
+          {/* Simple burgundy overlay for legibility */}
+          <div className="absolute inset-0 bg-[rgba(74,16,25,0.52)]" />
+          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[var(--color-paper)] to-transparent" />
         </div>
+
         <div className="relative z-10 mx-auto max-w-4xl text-center">
           <div className="flex flex-col items-center mb-8">
-            <span className="text-2xl md:text-3xl font-display italic text-white/90 drop-shadow-lg mb-2">Restaurante Bar</span>
-            <h1 className="ui-title text-white text-7xl md:text-[9rem] leading-[0.8] tracking-tight drop-shadow-2xl uppercase">
-              LEÓN
+            <span className="text-lg md:text-xl font-display italic text-white/90 mb-2">Restaurante Bar</span>
+            <h1 className="ui-title text-white text-[4rem] md:text-[7rem] leading-none tracking-tight">
+              {content.hero.headline}
             </h1>
+            <span className="text-white/60 text-[0.6rem] md:text-[0.7rem] tracking-[0.18em] uppercase mt-4">{content.hero.kicker}</span>
           </div>
-          <p className="mx-auto max-w-2xl text-white/90 text-base md:text-xl leading-relaxed font-medium">
+          <p className="mx-auto max-w-xl text-white/90 text-base md:text-lg leading-relaxed font-medium whitespace-pre-line">
             {content.hero.subline}
           </p>
+
+          <div className="mt-10 flex justify-center">
+            <Link href={getLocalizedPath(lang as Locale, "menu")} className="ui-btn py-3 px-6 text-sm">
+              {t.ctaViewMenu}
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* ── IDENTITY BLOCK ──────────────────────────────────── */}
-      <section className="ui-section">
+      {/* ── B) IDENTITY ──────────────────────────────────────── */}
+      <section className="ui-section bg-white border-b border-[var(--color-border)]">
         <Container>
-          <div className="max-w-2xl mx-auto text-center">
-            <h2 className="ui-title ui-title--lg mb-6">{content.barGranada.title}</h2>
-            <p className="text-sm text-[var(--color-ink-muted)] leading-relaxed whitespace-pre-line">
-              {content.barGranada.body}
+          <div className="max-w-3xl mx-auto text-center space-y-6">
+            <span className="ui-kicker">{t.kickerIdentity}</span>
+            <h2 className="ui-title ui-title--lg">{content.herencia.title}</h2>
+            <p className="text-lg text-[var(--color-ink-muted)] leading-relaxed">
+              {content.herencia.body}
             </p>
+            <div className="pt-4">
+              <Link href={`/${lang}/historia`} className="ui-link-more font-bold text-[var(--color-burgundy)]">
+                {t.readHistory} →
+              </Link>
+            </div>
+          </div>
+          <div className="mt-12 max-w-4xl mx-auto aspect-[16/9] rounded-sm overflow-hidden border border-[var(--color-border)]">
+            <img
+              src="/photos/optimized/raciones-tipicas-granada.webp"
+              alt="Bar León"
+              className="w-full h-full object-cover"
+              loading="lazy"
+            />
           </div>
         </Container>
       </section>
 
-      {/* ── B) MENÚ DEL DÍA ─────────────────────────────────── */}
-      <section className="ui-section bg-[var(--color-paper-warm)]">
+      {/* ── C) MENÚ DEL DÍA ─────────────────────────────────── */}
+      <section id="menu-del-dia" className="ui-section bg-[var(--color-paper-warm)]">
         <Container>
-          <div className="max-w-2xl mx-auto border-y border-[var(--color-border)] py-8 md:py-10">
-            <h2 className="ui-title ui-title--lg text-center">{dayMenu.label}</h2>
-            <p className="text-center text-sm text-[var(--color-ink-muted)] mt-2">{dayMenu.availabilityNote}</p>
-            {dayMenu.includes?.length ? (
-              <p className="text-center text-xs uppercase tracking-[0.12em] text-[var(--color-ink-subtle)] mt-3">
-                {dayMenu.includes.join(" · ")}
-              </p>
-            ) : null}
+          <div className="max-w-2xl mx-auto bg-white p-8 md:p-12 border border-[var(--color-border)]">
+            <div className="text-center mb-10">
+              <span className="ui-kicker">{t.kickerToday}</span>
+              <h2 className="ui-title ui-title--lg mb-2">{dayMenu.label}</h2>
+              <div className="w-16 h-px bg-[var(--color-border-strong)] mx-auto mt-4 mb-4" />
+              <p className="text-xs text-[var(--color-ink-subtle)] uppercase tracking-wider">{dayMenu.availabilityNote}</p>
+            </div>
 
-            <p className="text-center font-display text-[3rem] md:text-[3.75rem] leading-none text-[var(--color-ink)] mt-6">
-              {dayMenu.priceEUR.toFixed(2).replace(".", ",")} €
-            </p>
-
-            <div className="mt-8 space-y-6">
+            <div className="space-y-10">
               {dayMenu.sections.map((section) => (
                 <div key={section.title} className="text-center">
-                  <p className="text-xs uppercase tracking-[0.14em] text-[var(--color-burgundy)]">{section.title}</p>
-                  <p className="mt-2 text-[var(--color-ink-muted)] leading-relaxed">{section.items.join(" · ")}</p>
+                  <h4 className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-[var(--color-burgundy)] mb-4">{section.title}</h4>
+                  <ul className="list-none p-0 m-0 space-y-2">
+                    {section.items.map(item => (
+                      <li key={item} className="text-lg text-[var(--color-ink)]">{item}</li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </div>
 
-            <div className="mt-8 text-center">
-              <Link href={getLocalizedPath(lang as Locale, "menu")} className="text-sm font-medium text-[var(--color-burgundy)] hover:underline">
-                {t.ctaViewFullMenu} →
-              </Link>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* ── C) CONVERSION ROW ────────────────────────────────── */}
-      <section className="ui-section">
-        <Container>
-          <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
-            {/* Raciones card */}
-            <Link
-              href={getLocalizedPath(lang as Locale, "menu")}
-              className="group block rounded-md border border-[var(--color-border)] overflow-hidden no-underline"
-            >
-              <div className="relative h-48">
-                <Image
-                  src="/photos/optimized/raciones-tipicas-granada.webp"
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="p-5">
-                <h3 className="font-bold text-base text-[var(--color-ink)] mb-1">{t.sharedPlatesTitle}</h3>
-                <p className="text-sm text-[var(--color-ink-muted)] leading-relaxed">{t.sharedPlatesBody}</p>
-              </div>
-            </Link>
-
-            {/* Vinos card */}
-            <Link
-              href={getLocalizedPath(lang as Locale, "vinos")}
-              className="group block rounded-md border border-[var(--color-border)] overflow-hidden no-underline"
-            >
-              <div className="relative h-48">
-                <Image
-                  src="/photos/optimized/vinos-bodega-granada.webp"
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="p-5">
-                <h3 className="font-bold text-base text-[var(--color-ink)] mb-1">{t.recommendedWinesTitle}</h3>
-                <p className="text-sm text-[var(--color-ink-muted)] leading-relaxed">{t.recommendedWinesBody}</p>
-              </div>
-            </Link>
-          </div>
-        </Container>
-      </section>
-
-      {/* ── Herencia + Cofrade teasers ───────────────────────── */}
-      <section className="ui-section bg-[var(--color-paper-warm)]">
-        <Container>
-          <div className="max-w-2xl mx-auto space-y-8">
-            <div>
-              <h3 className="font-bold text-base text-[var(--color-ink)] mb-2">{content.herencia.title}</h3>
-              <p className="text-sm text-[var(--color-ink-muted)] leading-relaxed">
-                {truncate(content.herencia.body, 260)}
+            <div className="mt-12 pt-10 border-t border-[var(--color-border)] text-center">
+              <p className="text-[0.65rem] uppercase tracking-widest text-[var(--color-ink-subtle)] mb-3">{t.labelPrice}</p>
+              <p className="font-display text-5xl font-bold text-[var(--color-ink)] mb-4">
+                {dayMenu.priceEUR.toFixed(2).replace(".", ",")} €
               </p>
-              <Link href={`/${lang}/historia`} className="inline-block text-sm font-medium text-[var(--color-burgundy)] mt-2 hover:underline">
-                {t.readHistory} →
-              </Link>
-            </div>
-            <div>
-              <h3 className="font-bold text-base text-[var(--color-ink)] mb-2">{content.cofrade.title}</h3>
-              <p className="text-sm text-[var(--color-ink-muted)] leading-relaxed">
-                {truncate(content.cofrade.body, 200)}
-              </p>
-              <Link href={getLocalizedPath(lang as Locale, "hemeroteca")} className="inline-block text-sm font-medium text-[var(--color-burgundy)] mt-2 hover:underline">
-                {t.readCofrade} →
+              <p className="text-sm text-[var(--color-ink-muted)] mb-8">{t.includesNote}</p>
+              <Link href={getLocalizedPath(lang as Locale, "menu")} className="ui-btn-outline px-8 py-3 text-sm">
+                {t.ctaViewFullMenu}
               </Link>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* ── D) INFO ÚTIL ─────────────────────────────────────── */}
-      <section className="ui-section">
+      {/* ── D) VINOS CON CARÁCTER ─────────────────────────────── */}
+      <section className="ui-section bg-white">
         <Container>
-          <div className="max-w-2xl mx-auto">
-            <h2 className="ui-title ui-title--lg text-center mb-8">{t.infoTitle}</h2>
-
-            <div className="grid md:grid-cols-2 gap-8">
-              {/* Hours */}
-              <div>
-                <table className="w-full text-sm">
-                  <tbody>
-                    {content.contact.hours.map((row) => (
-                      <tr key={row.days} className="border-b border-[var(--color-border)] last:border-0">
-                        <td className="py-2 font-medium text-[var(--color-ink)]">{row.days}</td>
-                        <td className="py-2 text-right text-[var(--color-ink-muted)]">{row.hours}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+          <div className="max-w-3xl mx-auto">
+            <div className="flex flex-col md:flex-row gap-12 items-center">
+              <div className="flex-1 space-y-6">
+                <span className="ui-kicker">{t.kickerWines}</span>
+                <h2 className="ui-title ui-title--lg">{content.vinosHome.title}</h2>
+                <p className="text-lg text-[var(--color-ink-muted)] leading-relaxed">
+                  {content.vinosHome.body}
+                </p>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 pt-4">
+                  {content.vinosHome.featured?.map((vino: string) => (
+                    <li key={vino} className="flex items-center gap-3 text-[var(--color-ink)] text-sm font-medium">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-burgundy)]" />
+                      {vino}
+                    </li>
+                  ))}
+                </ul>
+                <Link href={getLocalizedPath(lang as Locale, "vinos")} className="ui-link-more font-bold text-[var(--color-burgundy)] inline-block mt-4">
+                  {t.ctaWineList} →
+                </Link>
               </div>
-
-              {/* Address + actions */}
-              <div className="space-y-4">
-                <div>
-                  <p className="text-sm font-medium text-[var(--color-ink)]">{content.contact.addressLines.join(", ")}</p>
-                  <p className="text-sm text-[var(--color-ink-muted)]">{content.contact.postalCode} {content.contact.city}</p>
+              <div className="flex-1 w-full max-w-sm">
+                <div className="aspect-[3/4] rounded-sm overflow-hidden border border-[var(--color-border)]">
+                  <img
+                    src="/photos/optimized/vinos-bodega-granada.webp"
+                    alt={content.vinosHome.title}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
                 </div>
-                <div className="flex gap-3">
-                  <a
-                    href={`tel:${content.contact.phoneHref}`}
-                    className="ui-btn-outline justify-center flex-1 py-2.5 text-sm"
-                  >
-                    {content.contact.phoneDisplay}
-                  </a>
-                  <a
-                    href={content.contact.mapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ui-btn justify-center flex-1 py-2.5 text-sm"
-                  >
-                    {t.ctaLlegar}
-                  </a>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* ── E) RINCÓN COFRADE ────────────────────────────────── */}
+      <section className="relative py-24 bg-[#1A1112] text-white">
+        <Container>
+          <div className="relative z-10 max-w-2xl mx-auto text-center space-y-6">
+            <span className="text-[var(--color-gold)] uppercase tracking-[0.2em] text-xs font-bold block">{t.kickerCofrade}</span>
+            <h2 className="ui-title text-white text-3xl md:text-5xl">{content.cofrade.title}</h2>
+            <p className="text-lg md:text-xl font-display italic text-white/80 leading-relaxed">
+              &ldquo;{content.cofrade.body}&rdquo;
+            </p>
+            <div className="pt-6">
+              <Link href={getLocalizedPath(lang as Locale, "hemeroteca")} className="ui-btn-outline border-white text-white hover:bg-white hover:text-black py-3 px-8 text-sm">
+                {t.ctaArchive}
+              </Link>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* ── F) INFO ─────────────────────────────────────────── */}
+      <section id="info" className="ui-section bg-white">
+        <Container>
+          <div className="max-w-4xl mx-auto">
+            <h2 className="ui-title ui-title--lg mb-12 text-center">{t.infoTitle}</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
+              <div className="space-y-6">
+                <h4 className="text-xs font-bold uppercase tracking-widest text-[var(--color-ink-subtle)] border-b border-[var(--color-border)] pb-2">{t.labelHours}</h4>
+                <div className="space-y-3">
+                  {content.contact.hours.map((row) => (
+                    <div key={row.days} className="flex justify-between items-baseline">
+                      <span className="font-bold text-[var(--color-ink)] uppercase text-[0.65rem] tracking-wider">{row.days}</span>
+                      <span className="text-[var(--color-ink-muted)] text-sm">{row.hours}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-8">
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-widest text-[var(--color-ink-subtle)] border-b border-[var(--color-border)] pb-2 mb-6">{t.labelLocation}</h4>
+                  <p className="text-xl font-display text-[var(--color-ink)] leading-tight mb-1">
+                    {content.contact.addressLines.join(", ")}
+                  </p>
+                  <p className="text-sm text-[var(--color-ink-muted)] mb-8">{content.contact.postalCode} {content.contact.city}</p>
+
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    <a href={`tel:${content.contact.phoneHref}`} className="ui-btn flex-1 py-3 justify-center text-sm">
+                      {content.contact.phoneDisplay}
+                    </a>
+                    <a href={content.contact.mapUrl} target="_blank" rel="noopener noreferrer" className="ui-btn-outline flex-1 py-3 justify-center text-sm">
+                      {t.ctaLlegar}
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>

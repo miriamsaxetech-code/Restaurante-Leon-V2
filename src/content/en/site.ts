@@ -16,8 +16,13 @@ export const enContent: RestaurantContent = {
     body: "In Granada you don't order the tapa or swap it.\nIt's on the house.\n\nIf you want to choose, order a couple of sharing plates.\nIf you want tablecloths and cocktails, try further up the hill.\n\nA bar, its own kitchen, and three generations behind it.",
   },
   herencia: {
-    title: "Family heritage",
-    body: "On Calle Pan, just steps from Plaza Nueva, there's a bar where something is always happening. Sometimes it's a freshly prepared tapa. Sometimes it's a conversation that lasts longer than planned. And quite often, it's half of Granada leaning on the bar, putting the world to rights.\n\nThat place is León.\n\nFounded in 1959 by Antonio León, the restaurant has remained in the same spot for three generations, without changing the way things are done. Here, the cooking is traditional: hearty stews, Andalusian classics, tortilla del Sacromonte, homemade flamenquines and rice dishes that taste like Sunday at home.\n\nLeón is also deeply rooted in local life. Known as a meeting place for the city's Holy Week brotherhoods, it's where conversations continue long after the plates are cleared — and where one phrase is often heard: here, there are no customers, only friends.\n\nIf you're visiting Granada, take a seat.\nIf you live here, you already know where we are.",
+    title: "Family Heritage",
+    body: "Founded in 1959 on Calle Pan, in the heart of the Albaicín and a few steps from Plaza Nueva, Restaurante Bar León is part of the living history of Granada. Generation after generation, this family bar has maintained a solid and recognizable Andalusian cuisine, with classic tapas, rice dishes and regional specialties served in a traditional atmosphere of tiles and wood. A regular meeting point for neighbors, visitors and brotherhood members, León combines memory, proximity and authenticity.",
+  },
+  vinosHome: {
+    title: "Wines with Character",
+    body: "Our cellar is a tribute to local wines and great national denominations. From the fresh whites of the Contraviesa to robust reds with a Granada soul.",
+    featured: ["Soulful Reds", "Contraviesa Whites", "Local & Fortified"]
   },
   cofrade: {
     title: "Holy Week tradition",

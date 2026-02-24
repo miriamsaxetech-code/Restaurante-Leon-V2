@@ -105,7 +105,7 @@ export function MenuPageClient({
           />
           <div className="ui-hero-meta max-w-2xl px-4 md:px-8 pb-4 md:pb-8">
             <p className="ui-eyebrow text-white/80">{menuDict.title}</p>
-            <h1 className="ui-title ui-title--xl text-white mt-1 uppercase">
+            <h1 className="ui-title ui-title--xl text-white mt-1">
               {menuDict.title}
             </h1>
             <p className="m-0 mt-3 text-sm md:text-base text-white/90 font-sans max-w-md">

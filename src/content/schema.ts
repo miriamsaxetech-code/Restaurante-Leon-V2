@@ -200,6 +200,12 @@ export type DayMenuJSON = {
   sections: Array<{ title: string; items: string[] }>;
 };
 
+export type VinosHomeCopy = {
+  title: string;
+  body: string;
+  featured: string[];
+};
+
 /* ── V2 schema (original) ─────────────────────────────────────────── */
 
 export type RestaurantContent = {
@@ -211,6 +217,7 @@ export type RestaurantContent = {
   hero: HeroCopy;
   barGranada: BarGranadaCopy;
   herencia: HerenciaCopy;
+  vinosHome: VinosHomeCopy;
   cofrade: CofradeCopy;
   seo: SEOMeta;
   menu: {

@@ -17,7 +17,12 @@ export const esContent: RestaurantContent = {
   },
   herencia: {
     title: "Herencia familiar",
-    body: "Fundado en 1959 en la calle Pan, en pleno Albaicín y a pocos pasos de Plaza Nueva, Restaurante Bar León forma parte de la historia viva de Granada. Generación tras generación, este bar familiar ha mantenido una cocina andaluza sólida y reconocible, con tapas clásicas, arroces y platos regionales servidos en un ambiente tradicional de azulejos y madera. Punto de encuentro habitual para vecinos, visitantes y cofrades, León combina memoria, cercanía y autenticidad.",
+    body: "Fundado in 1959 en la calle Pan, en pleno Albaicín y a pocos pasos de Plaza Nueva, Restaurante Bar León forma parte de la historia viva de Granada. Generación tras generación, este bar familiar ha mantenido una cocina andaluza sólida y reconocible, con tapas clásicas, arroces y platos regionales servidos en un ambiente tradicional de azulejos y madera. Punto de encuentro habitual para vecinos, visitantes y cofrades, León combina memoria, cercanía y autenticidad.",
+  },
+  vinosHome: {
+    title: "Vinos con Carácter",
+    body: "Nuestra bodega es un homenaje a los vinos de la tierra y a las grandes denominaciones nacionales. De los blancos frescos de la Contraviesa a los tintos robustos con alma granadina.",
+    featured: ["Tintos con alma", "Blancos de la Contraviesa", "Generosos y locales"]
   },
   cofrade: {
     title: "Tradición cofrade",

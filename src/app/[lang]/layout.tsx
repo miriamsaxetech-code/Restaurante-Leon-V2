@@ -87,7 +87,7 @@ export default async function LangLayout({
         <a href="#main" className="ui-skip-link">
           {siteLabels.skipToContent ?? "Skip to content"}
         </a>
-        <Header lang={lang as Locale} nav={dict.nav} />
+        <Header lang={lang as Locale} nav={dict.nav} homeDict={dict.home as Record<string, string>} />
 
         <main id="main" className="flex-1 w-full flex flex-col">
           {children}

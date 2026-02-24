@@ -17,7 +17,12 @@ export const frContent: RestaurantContent = {
   },
   herencia: {
     title: "Héritage familial",
-    body: "Dans la rue Pan, à deux pas de Plaza Nueva, il y a un bar où il se passe toujours quelque chose. Parfois, c'est une tapa tout juste servie. Parfois, c'est une conversation qui dure plus longtemps que prévu. Et souvent, c'est un morceau de Grenade appuyé au comptoir, en train de refaire le monde.\n\nCet endroit, c'est le León.\n\nFondé en 1959 par Antonio León, le restaurant est resté au même endroit depuis trois générations, sans changer sa manière de faire. Ici, on cuisine traditionnel : plats mijotés, recettes andalouses, tortilla del Sacromonte, flamenquines maison et riz qui rappellent les dimanches en famille.\n\nLe León est aussi profondément lié à la vie locale. Connu comme un lieu de rencontre du monde des confréries de la Semaine Sainte, c'est un endroit où les discussions continuent bien après le repas — et où l'on entend souvent cette phrase : ici, il n'y a pas de clients, seulement des amis.\n\nSi vous êtes de passage à Grenade, installez-vous.\nSi vous vivez ici, vous savez déjà où nous trouver.",
+    body: "Fondé en 1959 dans la rue Pan, en plein Albaicín et à quelques pas de la Plaza Nueva, le Restaurante Bar León fait partie de l'histoire vivante de Grenade. Génération après génération, ce bar familial a maintenu une cuisine andalouse solide et reconnaissable, avec des tapas classiques, des plats de riz et des spécialités régionales servis dans une ambiance traditionnelle d'azulejos et de bois. Point de rencontre régulier pour les voisins, les visiteurs et les membres des confréries, León allie mémoire, proximité et authenticité.",
+  },
+  vinosHome: {
+    title: "Vins de Caractère",
+    body: "Notre cave est un hommage aux vins locaux et aux grandes dénominations nationales. Des blancs frais de la Contraviesa aux rouges robustes à l'âme grenadine.",
+    featured: ["Rouges avec âme", "Blancs de la Contraviesa", "Vins locaux et fortifiés"]
   },
   cofrade: {
     title: "Tradition de la Semaine Sainte",

@@ -2,101 +2,143 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { ContactPlaceholder } from "@/content/schema";
 import { Container } from "@/components/ui/Container";
-import { Card } from "@/components/ui/Card";
 import { getLocalizedPath } from "@/i18n/routes";
 
 export function Footer({ contact, lang }: { contact: ContactPlaceholder; lang: Locale }) {
-  const footerLinks = getFooterLinks(lang);
+  const t = footerTranslations(lang);
+
   return (
-    <footer className="ui-footer-shell mt-auto w-full py-8 md:py-10">
-      <Container>
-        <Card tone="surface" className="ui-footer-card">
-          <div className="flex items-center gap-2 opacity-90">
-            <img src="/brand/Logo-Gemini.svg" alt="" aria-hidden="true" className="ui-brand__logo" />
-            <span className="ui-brand__name">Bar León</span>
-            <span className="ui-brand__sub mt-0">Granada · 1959</span>
-          </div>
+    <footer className="w-full bg-[#1A1112] text-white pt-12 pb-8 border-t border-white/5">
+      <Container wide>
+        <div className="flex flex-col md:flex-row flex-wrap justify-between gap-8 md:gap-8 mb-8 md:mb-12">
 
-          <div className="flex items-center gap-3">
-            <a className="ui-icon-link" href={`tel:${contact.phoneHref}`} aria-label="Call Bar León">
-              <PhoneIcon />
-            </a>
-            <a className="ui-icon-link" href={`mailto:${contact.email}`} aria-label="Email Bar León">
-              <MailIcon />
-            </a>
-            <a
-              className="ui-icon-link"
-              href={contact.mapUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open map"
-            >
-              <MapIcon />
-            </a>
-          </div>
-
-          <div className="space-y-1 text-center">
-            <p className="ui-copy text-sm">
-              {contact.addressLines[0]}, {contact.postalCode} {contact.city}
+          {/* Column 1: Brand */}
+          <div className="space-y-4 max-w-sm">
+            <Link href={getLocalizedPath(lang, "home")} className="inline-flex flex-col items-start gap-0 no-underline group">
+              <div className="flex items-center gap-3">
+                <img src="/brand/lion-logo.jpg" alt="" className="h-10 w-auto opacity-70 grayscale contrast-125" />
+                <span className="font-display font-bold text-xl tracking-tight text-white group-hover:text-[var(--color-gold)] transition-colors">Bar León</span>
+              </div>
+              <span className="text-[9px] tracking-[0.14em] text-white/30 uppercase mt-2">Granada · Desde 1959</span>
+            </Link>
+            <p className="hidden md:block text-sm text-white/40 leading-relaxed">
+              {t.tagline}
             </p>
-            <p className="ui-copy text-sm">{contact.phoneDisplay}</p>
-            <p className="ui-copy text-xs opacity-70">© 2026 Bar León</p>
           </div>
 
-          <nav aria-label={footerLinks.label} className="w-full">
-            <ul className="m-0 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 p-0 list-none">
-              {footerLinks.items.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-sm font-medium text-[var(--color-ink-muted)] hover:text-[var(--color-burgundy)] no-underline"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
+          {/* Column 3: Contact */}
+          <div className="min-w-[180px]">
+            <h4 className="text-[0.65rem] font-bold uppercase tracking-widest text-[var(--color-gold)] mb-4">{t.contactTitle}</h4>
+            <div className="space-y-2">
+              <p className="text-sm text-white/60 leading-relaxed">
+                {contact.addressLines.join(", ")}<br />
+                {contact.postalCode} {contact.city}
+              </p>
+              <a href={`tel:${contact.phoneHref}`} className="block text-sm text-white/60 hover:text-white no-underline transition-colors">
+                {contact.phoneDisplay}
+              </a>
+            </div>
+          </div>
+
+          {/* Opening Times */}
+          <div className="min-w-[150px] hidden md:block">
+            <h4 className="text-[0.65rem] font-bold uppercase tracking-widest text-[var(--color-gold)] mb-4">{t.hoursTitle}</h4>
+            <div className="space-y-1.5">
+              {contact.hours.slice(0, 3).map((h) => (
+                <div key={h.days} className="flex justify-between text-xs">
+                  <span className="text-white/30">{h.days}</span>
+                  <span className="text-white/60">{h.hours}</span>
+                </div>
               ))}
-            </ul>
-          </nav>
-        </Card>
+            </div>
+          </div>
+        </div>
+
+        <details className="md:hidden border-y border-white/10 py-3 mb-6">
+          <summary className="cursor-pointer list-none text-[0.75rem] font-semibold tracking-[0.08em] uppercase text-white/70">
+            {t.hoursTitle}
+          </summary>
+          <div className="mt-3 space-y-1.5">
+            {contact.hours.map((h) => (
+              <div key={h.days} className="flex justify-between text-xs">
+                <span className="text-white/40">{h.days}</span>
+                <span className="text-white/70 text-right">{h.hours}</span>
+              </div>
+            ))}
+          </div>
+        </details>
+
+        {/* Bottom Bar */}
+        <div className="pt-6 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 md:gap-6">
+          <p className="text-[9px] text-white/20 uppercase tracking-widest">
+            © 2026 Bar León Granada. {t.allRightsReserved}
+          </p>
+          <div className="flex items-center gap-6">
+            <Link href={getLocalizedPath(lang, "legal")} className="text-[9px] text-white/20 hover:text-white no-underline uppercase tracking-widest transition-colors">
+              {t.legal}
+            </Link>
+            <span className="text-white/5">|</span>
+            <div className="flex gap-4">
+              {["es", "en", "fr"].map((l) => (
+                <Link
+                  key={l}
+                  href={`/${l}`}
+                  className={`text-[9px] uppercase tracking-widest no-underline transition-colors ${lang === l ? "text-[var(--color-gold)] font-bold border-b border-[var(--color-gold)]/30" : "text-white/20 hover:text-white"}`}
+                >
+                  {l}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
       </Container>
     </footer>
   );
 }
 
-function getFooterLinks(lang: Locale) {
-  if (lang === "en") {
-    return {
-      label: "Secondary navigation",
-      items: [
-        { href: "/en/historia", label: "History" },
-        { href: getLocalizedPath(lang, "gallery"), label: "Gallery" },
-        { href: getLocalizedPath(lang, "hemeroteca"), label: "Archive" },
-        { href: getLocalizedPath(lang, "legal"), label: "Legal" },
-      ],
-    };
-  }
-
-  if (lang === "fr") {
-    return {
-      label: "Navigation secondaire",
-      items: [
-        { href: "/fr/historia", label: "Histoire" },
-        { href: getLocalizedPath(lang, "gallery"), label: "Galerie" },
-        { href: getLocalizedPath(lang, "hemeroteca"), label: "Archives" },
-        { href: getLocalizedPath(lang, "legal"), label: "Mentions légales" },
-      ],
-    };
-  }
-
-  return {
-    label: "Navegación secundaria",
-    items: [
-      { href: "/es/historia", label: "Historia" },
-      { href: getLocalizedPath(lang, "gallery"), label: "Galería" },
-      { href: getLocalizedPath(lang, "hemeroteca"), label: "Hemeroteca" },
-      { href: getLocalizedPath(lang, "legal"), label: "Legal" },
-    ],
+function footerTranslations(lang: Locale) {
+  const data = {
+    es: {
+      tagline: "Tradición, cocina andaluza y corazón granadino desde 1959. Tu casa en la calle Pan.",
+      navTitle: "Explorar",
+      contactTitle: "Contacto",
+      hoursTitle: "Horario",
+      menu: "La Carta",
+      wines: "Vinos",
+      gallery: "Galería",
+      archive: "Hemeroteca",
+      legal: "Aviso Legal",
+      allRightsReserved: "Todos los derechos reservados.",
+      viewAllHours: "Ver horario completo",
+    },
+    en: {
+      tagline: "Tradition, Andalusian cuisine, and Granada heart since 1959. Your home on Calle Pan.",
+      navTitle: "Explore",
+      contactTitle: "Contact",
+      hoursTitle: "Hours",
+      menu: "Menu",
+      wines: "Wines",
+      gallery: "Gallery",
+      archive: "Archive",
+      legal: "Legal Notice",
+      allRightsReserved: "All rights reserved.",
+      viewAllHours: "See full opening times",
+    },
+    fr: {
+      tagline: "Tradition, cuisine andalouse et cœur grenadin depuis 1959. Votre maison rue Pan.",
+      navTitle: "Explorer",
+      contactTitle: "Contact",
+      hoursTitle: "Horaires",
+      menu: "La Carte",
+      wines: "Vins",
+      gallery: "Galerie",
+      archive: "Archives",
+      legal: "Mentions légales",
+      allRightsReserved: "Tous droits réservés.",
+      viewAllHours: "Voir tous les horaires",
+    },
   };
+  return data[lang] || data.es;
 }
 
 function PhoneIcon() {
