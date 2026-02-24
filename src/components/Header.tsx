@@ -24,36 +24,25 @@ export function Header({ lang, nav }: { lang: Locale; nav: Nav }) {
   return (
     <header role="banner" className="bg-white/95 backdrop-blur-md border-b border-[var(--color-border)] sticky top-0 z-50">
       <Container wide>
-        <nav aria-label="Main navigation" className="relative flex flex-col items-center pt-4 pb-2 md:pb-4 gap-3 md:gap-4">
+        <nav aria-label="Main navigation" className="relative flex flex-col items-center pt-6 pb-2 md:pt-4 md:pb-4 gap-4 md:gap-4">
 
           {/* Top Right: Lang Switcher */}
-          <div className="absolute right-0 top-3 md:top-4">
+          <div className="absolute right-2 top-3 md:right-0 md:top-4 scale-75 md:scale-100 origin-top-right z-10">
             <LanguageSwitcher currentLang={lang} />
           </div>
 
           {/* Centered Logo */}
-          <Link href={getLocalizedPath(lang, "home")} className="flex flex-col items-center gap-0.5 group no-underline">
-            <span className="font-display italic text-sm md:text-base text-[var(--color-ink-muted)]">Restaurante Bar</span>
-            <span className="font-display font-bold text-3xl md:text-4xl tracking-widest text-[var(--color-ink)] leading-none group-hover:text-[var(--color-burgundy)] transition-colors">LEÓN</span>
-            <span className="text-[0.6rem] tracking-[0.2em] text-[var(--color-ink-subtle)] uppercase mt-1">Granada · 1959</span>
+          <Link href={getLocalizedPath(lang, "home")} className="flex flex-col items-center text-center gap-1 group no-underline w-full max-w-[200px] md:max-w-none mt-1 md:mt-0">
+            <img src="/brand/lion-logo.png" alt="Logo León" className="max-h-[60px] md:max-h-16 w-auto object-contain mb-1 md:mb-2 opacity-90 drop-shadow-sm" />
+            <span className="font-display font-bold text-[2rem] md:text-4xl tracking-widest text-[var(--color-ink)] leading-none group-hover:text-[var(--color-burgundy)] transition-colors uppercase">BAR LEÓN</span>
+            <span className="text-[0.65rem] md:text-[0.6rem] tracking-[0.2em] text-[var(--color-ink-subtle)] uppercase mt-2 md:mt-1">Granada · 1959</span>
           </Link>
 
-          {/* Links Below Logo (Desktop) */}
-          <ul className="hidden md:flex items-center gap-8 m-0 p-0 list-none mt-2">
+          {/* Unified Navigation Links */}
+          <ul className="flex flex-col md:flex-row items-stretch md:items-center gap-4 md:gap-8 w-full md:w-auto mt-4 md:mt-2 p-0 m-0 pb-4 md:pb-0 list-none">
             {links.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className="text-[0.8rem] font-bold tracking-widest text-[var(--color-ink)] hover:text-[var(--color-burgundy)] transition-colors uppercase no-underline">
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          {/* Links Below Logo (Mobile Scrollable) */}
-          <ul className="flex md:hidden items-center gap-2 w-full overflow-x-auto m-0 p-0 pb-1 list-none snap-x [&::-webkit-scrollbar]:hidden">
-            {links.map((link) => (
-              <li key={`${link.href}-mobile`} className="snap-start shrink-0">
-                <Link href={link.href} className="flex items-center justify-center px-4 py-2 rounded-full border border-[var(--color-border)] text-[0.65rem] uppercase tracking-widest font-bold whitespace-nowrap text-[var(--color-ink)] bg-white no-underline shadow-sm hover:border-[var(--color-burgundy)]">
+              <li key={link.href} className="w-full md:w-auto">
+                <Link href={link.href} className="flex justify-center items-center w-full md:w-auto py-4 md:py-0 rounded-xl md:rounded-none border border-[var(--color-border)] md:border-transparent bg-[var(--color-paper-warm)] md:bg-transparent text-[0.85rem] md:text-[0.8rem] font-bold tracking-[0.15em] text-[var(--color-ink)] hover:text-[var(--color-burgundy)] md:hover:border-transparent transition-colors uppercase no-underline shadow-sm md:shadow-none">
                   {link.label}
                 </Link>
               </li>
