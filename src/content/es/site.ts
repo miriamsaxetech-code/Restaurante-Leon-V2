@@ -27,7 +27,7 @@ export const esContent: RestaurantContent = {
     titleHome: "Bar León — Desde 1959 en Granada · Calle Pan, Plaza Nueva",
     descriptionHome: "Bar León: tapas, raciones y menú del día en el centro de Granada. Desde 1959 en Calle Pan, junto a Plaza Nueva.",
     titleMenu: "Carta — Bar León · Granada",
-    descriptionMenu: "Carta de Bar León: tapas, raciones, carnes, pescados, postres y vinos. Menú del día 14,50 €. Granada.",
+    descriptionMenu: "Carta de Bar León: tapas, raciones, carnes, pescados, postres y vinos. Menú del día. Granada.",
     titleGallery: "Galería — Bar León · Granada",
     descriptionGallery: "Fotos del local, la barra, el comedor y los platos de Bar León en Granada.",
     titleContact: "Contacto — Bar León · Granada",

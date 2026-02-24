@@ -27,7 +27,7 @@ export const frContent: RestaurantContent = {
     titleHome: "Bar León — Depuis 1959 à Grenade · Calle Pan, Plaza Nueva",
     descriptionHome: "Bar León : tapas, plats à partager et menu du jour au centre de Grenade. Depuis 1959 dans la Calle Pan, Plaza Nueva.",
     titleMenu: "Carte — Bar León · Grenade",
-    descriptionMenu: "Carte du Bar León : tapas, plats à partager, viandes, poissons, desserts et vins. Menu du jour 14,50 €. Grenade.",
+    descriptionMenu: "Carte du Bar León : tapas, plats à partager, viandes, poissons, desserts et vins. Menu du jour. Grenade.",
     titleGallery: "Galerie — Bar León · Grenade",
     descriptionGallery: "Photos du local, du comptoir, de la salle et des plats du Bar León à Grenade.",
     titleContact: "Contact — Bar León · Grenade",

@@ -2,7 +2,7 @@
 
 import { useDeferredValue, useState } from "react";
 import type { Locale } from "@/i18n/config";
-import type { RestaurantContent, V1MenuSection, V1MenuItem } from "@/content/schema";
+import type { DayMenuJSON, RestaurantContent, V1MenuSection, V1MenuItem } from "@/content/schema";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 
@@ -26,12 +26,14 @@ export function MenuPageClient({
   content,
   lang,
   menuSections,
+  dayMenu,
   uiLabels,
 }: {
   dict: Dict;
   content: RestaurantContent;
   lang: Locale;
   menuSections: V1MenuSection[];
+  dayMenu: DayMenuJSON;
   uiLabels: Record<string, string>;
 }) {
   const [activeChip, setActiveChip] = useState<string | null>(null);
@@ -85,107 +87,119 @@ export function MenuPageClient({
     content.reviews.length;
 
   return (
-    <Container className="py-6 md:py-8">
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,2.05fr)]">
-        <div className="space-y-4 lg:space-y-5">
-          <Card tone="panel" className="p-5">
-            <p className="ui-eyebrow">{menuDict.title}</p>
-            <h1 className="ui-title ui-title--lg mt-1">{menuDict.title}</h1>
-            <p className="ui-copy mt-3">{content.barGranada.body}</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <span className="ui-tag" data-tone="accent">
-                {avgRating.toFixed(1)} / 5
+    <div className="pb-16">
+      <section className="ui-shell pt-4 md:pt-6">
+        <div className="ui-hero-image bg-cover bg-center mb-6 lg:mb-8" style={{ backgroundImage: 'url("/photos/set_20260219_205428.jpg")' }}>
+          <div className="ui-hero-meta max-w-2xl px-4 md:px-8 pb-4 md:pb-8">
+            <p className="ui-eyebrow text-white/80">{menuDict.title}</p>
+            <h1 className="ui-title ui-title--xl text-white mt-1 uppercase">
+              {menuDict.title}
+            </h1>
+            <p className="m-0 mt-3 text-sm md:text-base text-white/90 font-sans max-w-md">
+              {content.barGranada.body}
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2 text-xs text-white/90">
+              <span className="ui-tag border-white/20 bg-white/10 text-white">
+                {avgRating.toFixed(1)} / 5 · {content.reviews.length} {getMenuLocaleText(lang).reviews}
               </span>
-              <span className="ui-tag">{content.reviews.length} {getMenuLocaleText(lang).reviews}</span>
             </div>
-          </Card>
+          </div>
+        </div>
+      </section>
 
-          <div className="ui-sticky-panel">
-            <input
-              type="search"
-              className="ui-search"
-              placeholder={menuDict.search}
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setActiveChip(null);
-              }}
-              aria-label={menuDict.search}
-            />
-            <div role="toolbar" aria-label="Filter sections" className="mt-3 flex gap-2 overflow-x-auto no-scrollbar pb-1">
-              <button
-                type="button"
-                className="ui-pill ui-tap px-4"
-                data-active={activeChip === null ? "true" : "false"}
-                aria-pressed={activeChip === null}
-                onClick={() => setActiveChip(null)}
-              >
-                {uiLabels.vinosFilterAll ?? getMenuLocaleText(lang).all}
-              </button>
-              {sectionChips.map((chip) => (
+      <Container className="pt-2 md:pt-4">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)]">
+          <div className="space-y-4 lg:space-y-5">
+            <div className="ui-sticky-panel sm:p-5">
+              <input
+                type="search"
+                className="ui-search mb-4"
+                placeholder={menuDict.search}
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setActiveChip(null);
+                }}
+                aria-label={menuDict.search}
+              />
+              <div role="toolbar" aria-label="Filter sections" className="flex gap-2 overflow-x-auto lg:flex-wrap no-scrollbar pb-1">
                 <button
-                  key={chip.key}
                   type="button"
-                  className="ui-pill ui-tap px-4"
-                  data-active={activeChip === chip.key ? "true" : "false"}
-                  aria-pressed={activeChip === chip.key}
-                  onClick={() => handleChip(chip.key)}
+                  className="ui-pill ui-tap px-4 py-2"
+                  data-active={activeChip === null ? "true" : "false"}
+                  aria-pressed={activeChip === null}
+                  onClick={() => setActiveChip(null)}
                 >
-                  {chip.label}
+                  {uiLabels.vinosFilterAll ?? getMenuLocaleText(lang).all}
                 </button>
-              ))}
+                {sectionChips.map((chip) => (
+                  <button
+                    key={chip.key}
+                    type="button"
+                    className="ui-pill ui-tap px-4 py-2"
+                    data-active={activeChip === chip.key ? "true" : "false"}
+                    aria-pressed={activeChip === chip.key}
+                    onClick={() => handleChip(chip.key)}
+                  >
+                    {chip.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="ui-card ui-card--surface p-5 border border-[var(--color-border)]">
+              <p className="ui-eyebrow">{menuDict.dailyMenuTitle}</p>
+              <h2 id="menu-daily" className="ui-title ui-title--md mt-1">
+                {dayMenu.label}
+              </h2>
+              <p className="text-[var(--color-burgundy)] font-black text-4xl tracking-tight mt-2">
+                {dayMenu.priceEUR.toFixed(2).replace(".", ",")} €
+              </p>
+              <p className="ui-copy text-sm mt-2">{dayMenu.availabilityNote}</p>
+              {dayMenu.includes?.length ? (
+                <p className="ui-copy text-xs mt-2">{dayMenu.includes.join(" · ")}</p>
+              ) : null}
+              <div className="mt-4 space-y-3">
+                {dayMenu.sections.map((section) => (
+                  <DailyBlock key={section.title} title={section.title} items={section.items} />
+                ))}
+              </div>
             </div>
           </div>
 
-          <Card tone="warm" className="p-5 border border-[var(--color-border)]">
-            <p className="ui-eyebrow">{menuDict.dailyMenuTitle}</p>
-            <h2 id="menu-daily" className="ui-title ui-title--md mt-1">
-              {content.menu.dailyMenu.label}
-            </h2>
-            <p className="text-[var(--color-burgundy)] font-black text-4xl tracking-tight mt-2">
-              {content.menu.dailyMenu.priceEUR.toFixed(2).replace(".", ",")} €
-            </p>
-            <p className="ui-copy text-sm mt-2">{content.menu.dailyMenu.availabilityNote}</p>
-            <div className="mt-4 space-y-3">
-              <DailyBlock title={getMenuLocaleText(lang).firstCourses} items={content.menu.dailyMenu.firstCourses} />
-              <DailyBlock title={getMenuLocaleText(lang).mainCourses} items={content.menu.dailyMenu.mainCourses} />
-              <DailyBlock title={getMenuLocaleText(lang).dessertCoffee} items={content.menu.dailyMenu.dessertOrCoffee} />
-            </div>
-          </Card>
-        </div>
+          <div className="space-y-8">
+            {filteredSections.length === 0 ? (
+              <p className="ui-copy py-12 text-center">{menuDict.noResults}</p>
+            ) : null}
 
-        <div className="space-y-8">
-          {filteredSections.length === 0 ? (
-            <p className="ui-copy py-12 text-center">{menuDict.noResults}</p>
-          ) : null}
-
-          {filteredSections.map((section) => (
-            <section key={section.key} id={`section-${section.key}`} aria-labelledby={`heading-${section.key}`}>
-              <div className="ui-section-heading">
-                <p className="ui-eyebrow">{menuDict.title}</p>
-                <h2 id={`heading-${section.key}`} className="ui-title ui-title--lg">
-                  {section.title}
-                </h2>
-                <div className="rule" />
-              </div>
-              <ul className="m-0 list-none space-y-3 p-0">
-                {section.items.map((item) => (
-                  <li key={`${section.key}-${item.name}`}>
-                    <MenuItemRow item={item} uiLabels={uiLabels} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
+            {filteredSections.map((section) => (
+              <section key={section.key} id={`section-${section.key}`} aria-labelledby={`heading-${section.key}`}>
+                <div className="ui-section-heading">
+                  <p className="ui-eyebrow">{menuDict.title}</p>
+                  <h2 id={`heading-${section.key}`} className="ui-title ui-title--lg text-[var(--color-burgundy)]">
+                    {section.title}
+                  </h2>
+                  <div className="rule" />
+                </div>
+                <ul className="m-0 list-none space-y-3 p-0">
+                  {section.items.map((item) => (
+                    <li key={`${section.key}-${item.name}`}>
+                      <MenuItemRow item={item} uiLabels={uiLabels} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
         </div>
-      </div>
-    </Container>
+      </Container>
+    </div>
   );
 }
 
-function DailyBlock({ title, items }: Readonly<{ title: string; items: string[] }>) {
+function DailyBlock({ title, items }: { title: string; items: string[] }) {
   return (
-    <div className="border-t border-[var(--color-border)] pt-3 first:border-t-0 first:pt-0">
+    <div>
       <p className="ui-copy text-xs uppercase tracking-[0.12em]">{title}</p>
       <p className="m-0 mt-1 font-semibold text-[var(--color-ink)]">{items.join(" · ")}</p>
     </div>
@@ -202,13 +216,26 @@ function MenuItemRow({
   const prices = getPriceLines(item, uiLabels);
 
   return (
-    <article className="ui-menu-row">
-      <div>
-        <h3 className="m-0 text-[1rem] leading-tight font-semibold text-[var(--color-ink)]">{item.name}</h3>
-        {item.description ? <p className="ui-copy text-sm mt-1">{item.description}</p> : null}
-        {item.ingredients ? <p className="ui-copy text-xs mt-2">{item.ingredients}</p> : null}
+    <article className="ui-menu-row group">
+      <div className="flex-1">
+        <h3 className="m-0 text-xl font-display font-bold text-[var(--color-ink)] group-hover:text-[var(--color-burgundy)] transition-colors">
+          {item.name}
+        </h3>
+
+        {item.description ? (
+          <p className="ui-copy text-sm leading-snug italic opacity-90 mt-1">
+            "{item.description}"
+          </p>
+        ) : null}
+
+        {item.ingredients ? (
+          <p className="ui-copy text-sm mt-2">
+            <strong className="font-semibold text-[var(--color-ink-muted)] opacity-80">Ingredientes:</strong> {item.ingredients}
+          </p>
+        ) : null}
+
         {item.allergens?.length ? (
-          <div className="mt-3 flex flex-wrap gap-1.5">
+          <div className="mt-3 flex flex-wrap gap-1.5 items-center">
             {item.allergens.map((code) => (
               <span key={`${item.name}-${code}`} className="ui-tag" data-tone="accent" title={ALLERGEN_LABELS[code] ?? code}>
                 {ALLERGEN_SHORT[code] ?? code}
@@ -218,11 +245,11 @@ function MenuItemRow({
         ) : null}
       </div>
 
-      <div className="ui-price-stack" aria-label="Prices">
+      <div className="ui-price-stack shrink-0 pt-1 lg:pt-0" aria-label="Prices">
         {prices.map((line) => (
-          <span key={line.label} className="ui-price-line">
-            {line.label ? <span className="text-[var(--color-ink-subtle)]">{line.label}</span> : null}
-            <strong>{line.value}</strong>
+          <span key={line.label} className="ui-price-line text-[var(--color-burgundy)]">
+            {line.label ? <span className="text-[var(--color-ink-subtle)] mr-1">{line.label}</span> : null}
+            <strong className="text-xl">{line.value}</strong>
           </span>
         ))}
       </div>

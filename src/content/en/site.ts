@@ -27,7 +27,7 @@ export const enContent: RestaurantContent = {
     titleHome: "Bar León — Since 1959 in Granada · Calle Pan, Plaza Nueva",
     descriptionHome: "Bar León: tapas, sharing plates and daily menu in central Granada. Since 1959 on Calle Pan, next to Plaza Nueva.",
     titleMenu: "Menu — Bar León · Granada",
-    descriptionMenu: "Bar León menu: tapas, sharing plates, meat, fish, desserts and wines. Daily menu €14.50. Granada.",
+    descriptionMenu: "Bar León menu: tapas, sharing plates, meat, fish, desserts and wines. Daily menu. Granada.",
     titleGallery: "Gallery — Bar León · Granada",
     descriptionGallery: "Photos of the venue, bar, dining room and dishes at Bar León in Granada.",
     titleContact: "Contact — Bar León · Granada",

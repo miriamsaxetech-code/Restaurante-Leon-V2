@@ -55,109 +55,129 @@ export function WinesPageClient({
   ];
 
   return (
-    <Container className="py-6 md:py-8">
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,2.05fr)]">
-        <div className="space-y-4 lg:space-y-5">
-          <Card tone="panel" className="p-5">
-            <p className="ui-eyebrow">{uiLabels.vinos ?? dict.vinos.title}</p>
-            <h1 className="ui-title ui-title--lg mt-1">{uiLabels.vinosTitle ?? dict.vinos.title}</h1>
-            <p className="ui-copy mt-3">{uiLabels.vinosSubtitle ?? ""}</p>
-            <p className="ui-copy text-sm mt-3">{content.barGranada.body}</p>
-          </Card>
-
-          <div className="ui-sticky-panel">
-            <input
-              type="search"
-              className="ui-search"
-              placeholder={uiLabels.vinosFilterRegion ?? localWineText(lang).searchPlaceholder}
-              aria-label={localWineText(lang).searchLabel}
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-            <div role="toolbar" aria-label={localWineText(lang).filters} className="mt-3 flex gap-2 overflow-x-auto no-scrollbar pb-1">
-              {filterButtons.map((button) => (
-                <button
-                  key={button.key}
-                  type="button"
-                  className="ui-pill ui-tap px-4"
-                  data-active={filter === button.key ? "true" : "false"}
-                  aria-pressed={filter === button.key}
-                  onClick={() => setFilter(button.key)}
-                >
-                  {button.label}
-                </button>
-              ))}
-            </div>
+    <div className="pb-16">
+      {/* Hero Section */}
+      <section className="ui-shell pt-4 md:pt-6">
+        <div className="ui-hero-image bg-cover bg-center mb-6 lg:mb-8" style={{ backgroundImage: 'url("/photos/set_20260219_205603.jpg")' }}>
+          <div className="ui-hero-meta max-w-2xl px-4 md:px-8 pb-4 md:pb-8">
+            <p className="ui-eyebrow text-[var(--color-gold)]">{uiLabels.vinos ?? dict.vinos.title}</p>
+            <h1 className="ui-title ui-title--xl text-white mt-2 leading-none uppercase drop-shadow-md">
+              La Bodega
+            </h1>
+            <p className="m-0 mt-3 text-sm md:text-base text-white/90 font-sans max-w-md">
+              {uiLabels.vinosSubtitle ?? "No compliques lo sencillo. Un fino bien frío para los riñones y un crianza con cuerpo para cuando llegue la carne."}
+            </p>
           </div>
         </div>
+      </section>
 
-        <div className="space-y-8">
-          {visibleCategories.length === 0 ? (
-            <Card className="p-5">
-              <p className="ui-copy text-center">{uiLabels.vinosNoResults ?? localWineText(lang).noResults}</p>
-            </Card>
-          ) : null}
+      <Container className="pt-2 md:pt-4">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)]">
 
-          {visibleCategories.map((category) => (
-            <section key={category.title} aria-labelledby={`wine-category-${slugify(category.title)}`}>
-              <div className="ui-section-heading">
-                <p className="ui-eyebrow">{uiLabels.vinos ?? dict.vinos.title}</p>
-                <h2 id={`wine-category-${slugify(category.title)}`} className="ui-title ui-title--lg">
-                  {category.title}
-                </h2>
-                <div className="rule" />
+          {/* Filters Column (Sticky) */}
+          <div className="space-y-4 lg:space-y-5">
+            <div className="ui-sticky-panel sm:p-5">
+              <p className="ui-eyebrow mb-3 hidden lg:block">{localWineText(lang).filters}</p>
+              <input
+                type="search"
+                className="ui-search mb-4"
+                placeholder={uiLabels.vinosFilterRegion ?? localWineText(lang).searchPlaceholder}
+                aria-label={localWineText(lang).searchLabel}
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+              <div role="toolbar" aria-label={localWineText(lang).filters} className="flex gap-2 overflow-x-auto lg:flex-wrap no-scrollbar pb-1">
+                {filterButtons.map((button) => (
+                  <button
+                    key={button.key}
+                    type="button"
+                    className="ui-pill ui-tap px-4 py-2"
+                    data-active={filter === button.key ? "true" : "false"}
+                    aria-pressed={filter === button.key}
+                    onClick={() => setFilter(button.key)}
+                  >
+                    {button.label}
+                  </button>
+                ))}
               </div>
+            </div>
+          </div>
 
-              <ul className="m-0 list-none space-y-3 p-0">
-                {category.items.map((wine) => (
-                  <li key={`${category.title}-${wine.name}`}>
-                    <Card className="p-4 sm:p-5">
-                      <div className="flex items-start justify-between gap-4">
-                        <div>
-                          <h3 className="m-0 text-lg font-semibold text-[var(--color-ink)]">{wine.name}</h3>
-                          <div className="mt-2 flex flex-wrap gap-1.5">
-                            <span className="ui-tag" data-tone="accent">{typeLabel(wine.type, uiLabels, lang)}</span>
-                            {wine.region ? <span className="ui-tag">{wine.region}</span> : null}
+          {/* Wines List Column */}
+          <div className="space-y-12 min-h-[50vh]">
+            {visibleCategories.length === 0 ? (
+              <p className="ui-copy text-center py-12">{uiLabels.vinosNoResults ?? localWineText(lang).noResults}</p>
+            ) : null}
+
+            {visibleCategories.map((category) => (
+              <section key={category.title} aria-labelledby={`wine-category-${slugify(category.title)}`}>
+                <div className="ui-section-heading mb-6">
+                  <h2 id={`wine-category-${slugify(category.title)}`} className="ui-title ui-title--lg text-[var(--color-burgundy)]">
+                    {category.title}
+                  </h2>
+                  <div className="rule" />
+                </div>
+
+                <ul className="m-0 list-none space-y-4 p-0">
+                  {category.items.map((wine) => (
+                    <li key={`${category.title}-${wine.name}`}>
+                      <article className="ui-menu-row group">
+                        <div className="flex-1">
+                          <h3 className="m-0 text-xl font-display font-bold text-[var(--color-ink)] group-hover:text-[var(--color-burgundy)] transition-colors">
+                            {wine.name}
+                          </h3>
+
+                          <div className="mt-1 flex flex-wrap gap-x-2 gap-y-1 items-center">
+                            <span className="text-xs uppercase tracking-[0.15em] font-bold text-[var(--color-burgundy)]">
+                              {typeLabel(wine.type, uiLabels, lang)}
+                            </span>
+                            {wine.region && (
+                              <>
+                                <span className="text-[var(--color-border-strong)]">·</span>
+                                <span className="text-xs uppercase tracking-widest font-semibold text-[var(--color-ink-subtle)]">
+                                  {wine.region}
+                                </span>
+                              </>
+                            )}
                           </div>
+
+                          {(wine.grape || wine.pairing || wine.note) && (
+                            <div className="mt-3 space-y-2">
+                              {wine.grape && (
+                                <p className="ui-copy text-sm leading-snug">
+                                  <strong className="font-semibold text-[var(--color-ink-muted)] opacity-80">{uiLabels.vinosUva ?? localWineText(lang).grape}:</strong> {wine.grape}
+                                </p>
+                              )}
+                              {wine.note && (
+                                <p className="ui-copy text-sm leading-snug italic opacity-90">
+                                  "{wine.note}"
+                                </p>
+                              )}
+                              {wine.pairing && (
+                                <p className="ui-copy text-xs mt-2 px-2 py-1 bg-[var(--color-paper-warm)] inline-block rounded-md">
+                                  <strong className="font-semibold text-[var(--color-ink-muted)] opacity-80">{uiLabels.vinosPairing ?? localWineText(lang).pairing}:</strong> {wine.pairing}
+                                </p>
+                              )}
+                            </div>
+                          )}
                         </div>
-                        <div className="ui-price-stack">
-                          <span className="ui-price-line">
-                            <span className="text-[var(--color-ink-subtle)]">{uiLabels.vinosPrecio ?? localWineText(lang).price}</span>
-                            <strong>{wine.price ?? "—"}</strong>
+
+                        <div className="ui-price-stack pt-1 lg:pt-0 shrink-0">
+                          <span className="ui-price-line text-[var(--color-burgundy)]">
+                            <span className="text-[var(--color-ink-subtle)] mr-1">{uiLabels.vinosPrecio ?? localWineText(lang).price}</span>
+                            <strong className="text-xl">{wine.price ?? "—"}</strong>
                           </span>
                         </div>
-                      </div>
-
-                      <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                        {wine.grape ? (
-                          <div>
-                            <p className="ui-eyebrow">{uiLabels.vinosUva ?? localWineText(lang).grape}</p>
-                            <p className="ui-copy text-sm mt-1">{wine.grape}</p>
-                          </div>
-                        ) : null}
-                        {wine.pairing ? (
-                          <div>
-                            <p className="ui-eyebrow">{uiLabels.vinosPairing ?? localWineText(lang).pairing}</p>
-                            <p className="ui-copy text-sm mt-1">{wine.pairing}</p>
-                          </div>
-                        ) : null}
-                      </div>
-
-                      {wine.note ? (
-                        <div className="mt-4 border-t border-[var(--color-border)] pt-3">
-                          <p className="ui-eyebrow">{uiLabels.vinosNota ?? localWineText(lang).note}</p>
-                          <p className="ui-copy text-sm mt-1">{wine.note}</p>
-                        </div>
-                      ) : null}
-                    </Card>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
+                      </article>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
         </div>
-      </div>
-    </Container>
+      </Container>
+    </div>
   );
 }
 
