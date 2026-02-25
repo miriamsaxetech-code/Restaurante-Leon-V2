@@ -6,83 +6,40 @@ import Image from "next/image";
 import { getLocalizedPath } from "@/i18n/routes";
 import { getDayMenu } from "@/content/loaders";
 import { getDictionary } from "@/i18n/dictionaries";
-import { Container } from "@/components/ui/Container";
 import { getImageAlt, getImageAsset, imageCollections } from "@/content/images";
 
 function formatPriceEUR(value: number) {
   return `${value.toFixed(2).replace(".", ",")} €`;
 }
 
-function normalizeHeroIncludesLine(line?: string) {
-  if (!line) return "";
-  return line.replace(". ", " · ").replace(/\.$/, "");
-}
-
 function getHomeToneCopy(locale: Locale) {
   if (locale === "en") {
     return {
-      heroSubline: "Traditional Spanish food near Plaza Nueva. Family-run since 1959.",
-      heroLocationLine: "2 minutes from Plaza Nueva.",
-      sharedBody: "Come hungry. Tapas, sharing plates, and straightforward cooking from the bar to the table.",
-      historyParagraphs: [
-        "Since 1959, Bar Leon has served Andalusian cooking on Calle Pan, steps from Plaza Nueva.",
-        "A real bar, its own kitchen, and three generations behind the counter.",
-      ],
-      winesMicrocopy: "Short list. Good pairings. Easy bottles for lunch, dinner, and the bar.",
-      cofradeSummary: "During Holy Week, Bar Leon becomes a meeting point. Brotherhoods, neighbors, and visitors share table and conversation.",
-      includesHeading: "Dessert · Included",
-      dailyMenuSupport: "One of the best value lunch options in central Granada.",
-      geoSupport: "Located between Plaza Nueva and the Albayzin, close to the Alhambra access route.",
+      historySubHead: "We are an eating house, not a concept. Three generations serving what the land gives us, without unnecessary frills.",
+      winesBody: "Don't overcomplicate the simple things. A cold Fino for the kidneys and a full-bodied Crianza when the meat arrives.",
+      cofradeQuote: "\"Holy Week is not decoration.\\n It is part of our identity.\"",
+      includesHeading: "Dessert Included",
+      dailyMenuTag: "Today in the kitchen"
     };
   }
 
   if (locale === "fr") {
     return {
-      heroSubline: "Cuisine andalouse traditionnelle près de Plaza Nueva. Bar familial depuis 1959.",
-      heroLocationLine: "A 2 minutes de Plaza Nueva.",
-      sharedBody: "On vient pour manger. Tapas, plats a partager et cuisine directe, du comptoir a la table.",
-      historyParagraphs: [
-        "Depuis 1959, Bar Leon sert une cuisine andalouse rue Pan, a deux pas de Plaza Nueva.",
-        "Un vrai bar, sa propre cuisine et trois generations derriere le comptoir.",
-      ],
-      winesMicrocopy: "Carte courte. Accords clairs. Bouteilles faciles a vendre a table et au comptoir.",
-      cofradeSummary: "Pendant la Semaine Sainte, le Leon est un point de rencontre. Confreries, voisins et visiteurs s y retrouvent.",
-      includesHeading: "Dessert · Inclus",
-      dailyMenuSupport: "Un des meilleurs rapports qualité-prix du centre de Grenade.",
-      geoSupport: "Situé entre Plaza Nueva et l’Albayzín, sur le chemin de l’Alhambra.",
+      historySubHead: "Nous sommes une maison de repas, pas un concept. Trois générations servant ce que la terre nous donne, sans fioritures inutiles.",
+      winesBody: "Ne compliquez pas ce qui est simple. Un Fino froid pour les rognons et un Crianza corsé pour la viande.",
+      cofradeQuote: "\"La Semaine Sainte n'est pas une décoration.\\n Elle fait partie de notre identité.\"",
+      includesHeading: "Dessert Inclus",
+      dailyMenuTag: "Aujourd'hui en cuisine"
     };
   }
 
   return {
-    heroSubline: "Raciones para compartir. Cocina casera. Tapa con la consumición.",
-    heroLocationLine: "A 2 minutos de Plaza Nueva",
-    sharedBody: "Aquí se viene a comer. Tapas, raciones y cocina de barra y mesa. Claro y bueno.",
-    historyParagraphs: [
-      "Desde 1959, Bar León sirve cocina andaluza en calle Pan, a un paso de Plaza Nueva.",
-      "Barra, cocina propia y tres generaciones detrás. Granada, tal cual.",
-    ],
-    winesMicrocopy: "Carta corta y fácil de pedir. Buenos vinos para mesa, barra y platos de siempre.",
-    cofradeSummary: "En Semana Santa, el León es punto de encuentro. Cofrades, vecinos y visitantes. Barra, mesa y conversación.",
-    includesHeading: "Postre · Incluye",
-    dailyMenuSupport: "",
-    geoSupport: "",
+    historySubHead: "Somos una casa de comidas, no un concepto. Tres generaciones sirviendo lo que la tierra nos da, sin adornos innecesarios. Cocina de recuerdo, de fuego lento y de mojar pan.",
+    winesBody: "No compliques lo sencillo. Un Fino bien frío para acompañar y un Crianza con cuerpo para cuando llegue la carne.",
+    cofradeQuote: "\"La Semana Santa no es decoración.\\n Es parte de nuestra identidad.\"",
+    includesHeading: "Postre Incluido",
+    dailyMenuTag: "Hoy en la cocina"
   };
-}
-
-function getHomeDayMenuSectionLabel(locale: Locale, index: number, fallback: string) {
-  if (locale === "es") {
-    if (index === 0) return "Primeros";
-    if (index === 1) return "Segundos";
-  }
-  if (locale === "en") {
-    if (index === 0) return "Starters";
-    if (index === 1) return "Mains";
-  }
-  if (locale === "fr") {
-    if (index === 0) return "Entrees";
-    if (index === 1) return "Plats";
-  }
-  return fallback;
 }
 
 export async function generateMetadata({
@@ -114,317 +71,132 @@ export default async function HomePage({
   const t = dict.home as Record<string, string>;
   const locale = lang as Locale;
   const homeHero = getImageAsset(imageCollections.home.hero);
-  const heritageImage = getImageAsset(imageCollections.home.heritage);
-  const winesImage = getImageAsset(imageCollections.home.wines);
   const toneCopy = getHomeToneCopy(locale);
-  const heroDayMenuLine = `${dayMenu.label} ${formatPriceEUR(dayMenu.priceEUR)}`;
-  const heroIncludesLine = normalizeHeroIncludesLine(t.includesNote);
-  const historyParagraphs = toneCopy.historyParagraphs;
-  const cofradeSummary = toneCopy.cofradeSummary;
-  const paraCompartirSections = content.menu.sections.filter(
-    (section) => section.id === "tapas" || section.id === "raciones",
-  );
+  const [priceInt, priceDec] = dayMenu.priceEUR.toFixed(2).split(".");
 
   return (
     <div className="flex flex-col w-full bg-[var(--color-paper)]">
 
-      {/* ── A) HERO ──────────────────────────────────────────── */}
-      <section className="relative w-full min-h-[62vh] md:min-h-[70vh] flex items-center justify-center pt-16 md:pt-20 pb-8 md:pb-12 px-4 md:px-6 overflow-hidden">
-        <div className="absolute inset-0 z-0">
+      {/* --- HERO STITCH EXACT PARITY --- */}
+      <div className="@container w-full">
+        <div className="relative w-full aspect-[4/5] md:aspect-video overflow-hidden">
           <Image
             src={homeHero.src}
             alt={getImageAlt(imageCollections.home.hero, locale)}
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-cover object-center absolute inset-0"
           />
-          <div className="absolute inset-0 bg-[rgba(23,18,16,0.46)]" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[rgba(0,0,0,0.16)] via-transparent to-[rgba(16,12,11,0.56)]" />
-          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[var(--color-paper)] to-transparent" />
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-4xl text-center">
-          <div className="flex flex-col items-center mb-6 md:mb-8">
-            <span className="text-lg md:text-xl font-display italic text-white/90 mb-2">Restaurante Bar</span>
-            <h1 className="ui-title text-white text-[2.65rem] sm:text-[3.3rem] md:text-[7rem] leading-[0.95] tracking-tight">
-              {content.hero.headline}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/30"></div>
+          <div className="absolute inset-0 flex flex-col items-center justify-end pb-12 px-6 text-center z-10">
+            <div className="mb-4 text-[#bfa05a] opacity-90">
+              <span className="material-symbols-outlined text-6xl" style={{ fontFamily: "'Material Symbols Outlined'" }}>pets</span>
+            </div>
+            <h1 className="text-white text-6xl font-black leading-none tracking-tight mb-2 uppercase drop-shadow-sm">
+              LEÓN
             </h1>
-            <span className="text-white/70 text-[0.58rem] md:text-[0.7rem] tracking-[0.18em] uppercase mt-3 md:mt-4">{content.hero.kicker}</span>
-          </div>
-          <p className="mx-auto max-w-xl text-white/95 text-base md:text-lg leading-relaxed font-medium">
-            {toneCopy.heroSubline}
-          </p>
-
-          <div className="mt-6 inline-flex flex-col gap-2 text-center px-4 py-3 md:px-5 md:py-4 border border-white/15 bg-black/30 backdrop-blur-[1px]">
-            <p className="text-white font-semibold text-base md:text-lg tracking-wide leading-tight">
-              {heroDayMenuLine}
+            <div className="h-px w-12 bg-[#bfa05a] mb-3"></div>
+            <p className="text-gray-200 text-base font-medium tracking-wide mb-1">
+              {content.contact.addressLines[0]}
             </p>
-            <p className="text-white/90 text-sm md:text-base leading-tight">
-              {heroIncludesLine}
+            <p className="text-white/80 text-sm italic font-light mb-8">
+              {content.hero.kicker}
             </p>
-            <p className="text-white/85 text-sm md:text-base leading-tight">
-              {toneCopy.heroLocationLine}
-            </p>
-          </div>
-
-          <div className="mt-6 md:mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-            <Link href="#menu-del-dia" className="ui-btn py-3 px-6 text-sm">
-              {locale === "es" ? "Ver menú del día" : t.ctaDailyMenu}
-            </Link>
-            <Link href={getLocalizedPath(lang as Locale, "menu")} className="ui-btn-outline border-white text-white hover:bg-white hover:text-black py-3 px-6 text-sm">
-              {t.ctaViewMenu}
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ── B) MENÚ DEL DÍA ─────────────────────────────────── */}
-      <section id="menu-del-dia" className="ui-section bg-[var(--color-paper-warm)]">
-        <Container>
-          <div className="max-w-3xl mx-auto bg-white p-6 md:p-10 border border-[var(--color-border)]">
-            <div className="text-center">
-              <span className="ui-kicker">{t.kickerToday}</span>
-              <h2 className="ui-title ui-title--lg mt-2">{dayMenu.label}</h2>
-              <div className="mt-4">
-                <p className="font-display text-6xl md:text-7xl leading-none font-bold text-[var(--color-ink)]">
-                  {formatPriceEUR(dayMenu.priceEUR)}
-                </p>
-              </div>
-              <p className="mt-4 text-[var(--color-ink-muted)] text-base md:text-lg leading-snug">
-                {heroIncludesLine}
-              </p>
-              <p className="mt-3 text-sm md:text-base text-[var(--color-ink-subtle)]">
-                {dayMenu.availabilityNote}
-              </p>
-              {toneCopy.dailyMenuSupport ? (
-                <p className="mt-3 text-sm md:text-base text-[var(--color-ink-muted)] leading-snug max-w-2xl mx-auto">
-                  {toneCopy.dailyMenuSupport}
-                </p>
-              ) : null}
-            </div>
-
-            <div className="mt-8 border-y border-[var(--color-border)] divide-y divide-[var(--color-border)]">
-              {dayMenu.sections.map((section, index) => (
-                <section key={section.title} className="py-5 md:py-6 grid grid-cols-1 md:grid-cols-[10rem_1fr] gap-3 md:gap-8 items-start">
-                  <h4 className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-[var(--color-burgundy)] md:pt-1">
-                    {getHomeDayMenuSectionLabel(locale, index, section.title)}
-                  </h4>
-                  <ul className="list-none p-0 m-0 space-y-1.5 md:space-y-2">
-                    {section.items.map((item) => (
-                      <li key={item} className="text-base md:text-lg text-[var(--color-ink)] leading-snug">
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
-            </div>
-
-            <div className="mt-5 pt-4 border-t border-[var(--color-border)] grid grid-cols-1 md:grid-cols-[10rem_1fr] gap-3 md:gap-8 items-start">
-              <h4 className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-[var(--color-burgundy)] md:pt-1">
-                {toneCopy.includesHeading}
-              </h4>
-              <div className="space-y-2">
-                {dayMenu.includes?.length ? (
-                  <p className="text-base md:text-lg text-[var(--color-ink)] leading-snug">
-                    {dayMenu.includes.join(" · ")}
-                  </p>
-                ) : null}
-                {dayMenu.aside ? (
-                  <p className="text-sm md:text-base text-[var(--color-ink-muted)] leading-snug">
-                    {dayMenu.aside}
-                  </p>
-                ) : null}
-              </div>
-            </div>
-
-            <div className="mt-6 text-center">
-              <Link href={getLocalizedPath(lang as Locale, "menu")} className="ui-btn-outline px-8 py-3 text-sm">
-                {t.ctaViewFullMenu}
+            <div className="flex flex-col w-full gap-3 max-w-[320px]">
+              <Link href="#menu-del-dia" className="w-full flex items-center justify-center rounded-lg h-12 bg-[var(--color-primary)] hover:bg-[var(--color-primary)]/90 transition-colors text-white text-base font-bold tracking-wide shadow-lg cursor-pointer">
+                {locale === "es" ? "Menú del Día" : t.ctaDailyMenu}
               </Link>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* ── C) PARA COMPARTIR ───────────────────────────────── */}
-      <section className="ui-section bg-white border-y border-[var(--color-border)]">
-        <Container>
-          <div className="max-w-5xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto space-y-4">
-              <span className="ui-kicker">{t.sharedPlatesTitle ?? "Para compartir"}</span>
-              <h2 className="ui-title ui-title--lg">{content.barGranada.title}</h2>
-              <p className="text-lg text-[var(--color-ink-muted)] leading-relaxed">
-                {toneCopy.sharedBody}
-              </p>
-            </div>
-
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-              {paraCompartirSections.map((section) => (
-                <div key={section.id} className="bg-[var(--color-paper-warm)] border border-[var(--color-border)] p-6">
-                  <h3 className="ui-title ui-title--md text-[var(--color-burgundy)] mb-4">
-                    {section.title}
-                  </h3>
-                  <ul className="m-0 p-0 list-none space-y-3">
-                    {section.items.slice(0, 4).map((item) => (
-                      <li key={item.name} className="flex items-start justify-between gap-4">
-                        <div>
-                          <p className="m-0 font-semibold text-[var(--color-ink)]">{item.name}</p>
-                          <p className="m-0 text-sm text-[var(--color-ink-muted)]">{item.description}</p>
-                        </div>
-                        <span className="shrink-0 text-sm font-bold text-[var(--color-burgundy)]">
-                          {formatPriceEUR(item.priceEUR)}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8 text-center">
-              <Link href={getLocalizedPath(lang as Locale, "menu")} className="ui-btn py-3 px-8 text-sm">
+              <Link href={getLocalizedPath(lang as Locale, "menu")} className="w-full flex items-center justify-center rounded-lg h-12 bg-transparent border-2 border-white/30 hover:bg-white/10 transition-colors text-white text-base font-bold tracking-wide backdrop-blur-sm no-underline cursor-pointer">
                 {t.ctaViewMenu}
               </Link>
             </div>
           </div>
-        </Container>
+        </div>
+      </div>
+
+      {/* --- HISTORIA STITCH PARITY --- */}
+      <section className="py-12 px-6 text-center max-w-2xl mx-auto">
+        <h2 className="text-[var(--color-secondary)] dark:text-[var(--color-ink)] text-4xl font-black leading-tight mb-6 tracking-tight">
+          Aquí se viene <br /> <span className="text-[var(--color-primary)] italic">a comer</span>
+        </h2>
+        <p className="text-[var(--color-secondary)]/80 dark:text-[var(--color-ink)] text-lg leading-relaxed font-sans font-normal">
+          {toneCopy.historySubHead}
+        </p>
       </section>
 
-      {/* ── D) HISTORIA RESUMIDA ───────────────────────────── */}
-      <section id="historia" className="ui-section bg-white">
-        <Container>
-          <div className="max-w-3xl mx-auto text-center space-y-6">
-            <span className="ui-kicker">{t.kickerIdentity}</span>
-            <h2 className="ui-title ui-title--lg">{content.herencia.title}</h2>
-            <div className="space-y-4">
-              {historyParagraphs.map((paragraph, idx) => (
-                <p key={idx} className="text-lg text-[var(--color-ink-muted)] leading-relaxed">
-                  {paragraph}
-                </p>
+      {/* --- MENU DEL DIA STITCH PARITY --- */}
+      <section id="menu-del-dia" className="px-4 pb-12 w-full max-w-lg mx-auto">
+        <div className="bg-[var(--color-cream)] dark:bg-[#2a181b] rounded-xl p-6 shadow-xl border border-[var(--color-primary)]/10 relative overflow-hidden group">
+          <div className="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
+            <span className="material-symbols-outlined text-8xl text-[var(--color-primary)]" style={{ fontFamily: "'Material Symbols Outlined'" }}>restaurant_menu</span>
+          </div>
+          <div className="relative z-10 flex flex-col items-center text-center">
+            <span className="uppercase tracking-[0.2em] text-xs font-bold text-[var(--color-primary)] mb-2">
+              {toneCopy.dailyMenuTag}
+            </span>
+            <h3 className="text-3xl font-bold text-[var(--color-secondary)] dark:text-white mb-6 font-display">
+              {dayMenu.label}
+            </h3>
+            <div className="text-[var(--color-primary)] text-6xl font-black tracking-tighter mb-8 flex items-start justify-center gap-1">
+              <span>{priceInt}</span>
+              <span className="text-3xl mt-2">,{priceDec}€</span>
+            </div>
+
+            <div className="w-full space-y-4 mb-8">
+              {/* Extraemos los 4 primeros items combinados por simplicidad del menú actual */}
+              {dayMenu.sections.flatMap(s => s.items).slice(0, 4).map((item, idx) => (
+                <div key={idx} className="flex flex-col gap-1 pb-4 border-b border-[var(--color-primary)]/10 last:border-0 last:pb-0">
+                  <span className="font-bold text-lg text-[var(--color-secondary)] dark:text-gray-100">{item}</span>
+                </div>
               ))}
             </div>
-            <div className="pt-4">
-              <Link href={`/${lang}/historia`} className="ui-link-more font-bold text-[var(--color-burgundy)]">
-                {t.readHistory} →
-              </Link>
-            </div>
-          </div>
-          <div className="mt-12 max-w-4xl mx-auto aspect-[16/9] rounded-sm overflow-hidden border border-[var(--color-border)] relative">
-            <Image
-              src={heritageImage.src}
-              alt={getImageAlt(imageCollections.home.heritage, locale)}
-              fill
-              sizes="(max-width: 767px) 100vw, (max-width: 1279px) 90vw, 56rem"
-              className="object-cover object-center"
-            />
-          </div>
-        </Container>
-      </section>
 
-      {/* ── E) VINOS CON CARÁCTER ─────────────────────────────── */}
-      <section className="ui-section bg-white">
-        <Container>
-          <div className="max-w-3xl mx-auto">
-            <div className="flex flex-col md:flex-row gap-12 items-center">
-              <div className="flex-1 space-y-6">
-                <span className="ui-kicker">{t.kickerWines}</span>
-                <h2 className="ui-title ui-title--lg">{content.vinosHome.title}</h2>
-                <p className="text-lg text-[var(--color-ink-muted)] leading-relaxed">
-                  {toneCopy.winesMicrocopy}
-                </p>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 pt-4">
-                  {content.vinosHome.featured?.map((vino: string) => (
-                    <li key={vino} className="flex items-center gap-3 text-[var(--color-ink)] text-sm font-medium">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-burgundy)]" />
-                      {vino}
-                    </li>
-                  ))}
-                </ul>
-                <Link href={getLocalizedPath(lang as Locale, "vinos")} className="ui-link-more font-bold text-[var(--color-burgundy)] inline-block mt-4">
-                  {t.ctaWineList} →
-                </Link>
-              </div>
-              <div className="flex-1 w-full max-w-sm">
-                <div className="aspect-[3/4] rounded-sm overflow-hidden border border-[var(--color-border)] relative">
-                  <Image
-                    src={winesImage.src}
-                    alt={getImageAlt(imageCollections.home.wines, locale)}
-                    fill
-                    sizes="(max-width: 767px) 100vw, 22rem"
-                    className="object-cover object-center"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* ── F) RINCÓN COFRADE ────────────────────────────────── */}
-      <section className="relative py-24 bg-[#1A1112] text-white">
-        <Container>
-          <div className="relative z-10 max-w-2xl mx-auto text-center space-y-6">
-            <span className="text-[var(--color-gold)] uppercase tracking-[0.2em] text-xs font-bold block">{t.kickerCofrade}</span>
-            <h2 className="ui-title text-white text-3xl md:text-5xl">{content.cofrade.title}</h2>
-            <p className="text-lg md:text-xl font-display italic text-white/80 leading-relaxed">
-              &ldquo;{cofradeSummary}&rdquo;
+            <p className="text-sm font-semibold text-[var(--color-secondary)]/60 dark:text-gray-400">
+              * {toneCopy.includesHeading} *
             </p>
-            <div className="pt-6">
-              <Link href={getLocalizedPath(lang as Locale, "hemeroteca")} className="ui-btn-outline border-white text-white hover:bg-white hover:text-black py-3 px-8 text-sm">
-                {t.ctaArchive}
-              </Link>
-            </div>
           </div>
-        </Container>
+        </div>
       </section>
 
-      {/* ── G) INFO ─────────────────────────────────────────── */}
-      <section id="info" className="ui-section bg-white">
-        <Container>
-          <div className="max-w-4xl mx-auto">
-            <h2 className="ui-title ui-title--lg mb-12 text-center">{t.infoTitle}</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
-              <div className="space-y-6">
-                <h4 className="text-xs font-bold uppercase tracking-widest text-[var(--color-ink-subtle)] border-b border-[var(--color-border)] pb-2">{t.labelHours}</h4>
-                <div className="space-y-3">
-                  {content.contact.hours.map((row) => (
-                    <div key={row.days} className="flex justify-between items-baseline">
-                      <span className="font-bold text-[var(--color-ink)] uppercase text-[0.65rem] tracking-wider">{row.days}</span>
-                      <span className="text-[var(--color-ink-muted)] text-sm">{row.hours}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="space-y-8">
-                <div>
-                  <h4 className="text-xs font-bold uppercase tracking-widest text-[var(--color-ink-subtle)] border-b border-[var(--color-border)] pb-2 mb-6">{t.labelLocation}</h4>
-                  <p className="text-xl font-display text-[var(--color-ink)] leading-tight mb-1">
-                    {content.contact.addressLines.join(", ")}
-                  </p>
-                  <p className="text-sm text-[var(--color-ink-muted)] mb-8">{content.contact.postalCode} {content.contact.city}</p>
-                  {toneCopy.geoSupport ? (
-                    <p className="text-sm text-[var(--color-ink-muted)] mb-6 leading-snug">
-                      {toneCopy.geoSupport}
-                    </p>
-                  ) : null}
-
-                  <div className="flex flex-col sm:flex-row gap-4">
-                    <a href={`tel:${content.contact.phoneHref}`} className="ui-btn flex-1 py-3 justify-center text-sm">
-                      {content.contact.phoneDisplay}
-                    </a>
-                    <a href={content.contact.mapUrl} target="_blank" rel="noopener noreferrer" className="ui-btn-outline flex-1 py-3 justify-center text-sm">
-                      {t.ctaLlegar}
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
+      {/* --- VINOS STITCH PARITY --- */}
+      <section className="bg-gray-100 dark:bg-[#1a0c0e] py-12 px-6">
+        <div className="max-w-md mx-auto flex flex-col items-center text-center gap-6">
+          <span className="material-symbols-outlined text-4xl text-[var(--color-primary)]/60" style={{ fontFamily: "'Material Symbols Outlined'" }}>wine_bar</span>
+          <div className="space-y-2">
+            <h3 className="text-2xl font-bold text-[var(--color-secondary)] dark:text-white">
+              {content.vinosHome.title}
+            </h3>
+            <p className="text-[var(--color-secondary)]/70 dark:text-gray-300 font-sans text-sm leading-relaxed"
+              dangerouslySetInnerHTML={{ __html: toneCopy.winesBody }}>
+            </p>
           </div>
-        </Container>
+        </div>
       </section>
+
+      {/* --- RINCON COFRADE STITCH PARITY --- */}
+      <section className="bg-[var(--color-primary)] text-white py-16 px-6 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        <div className="relative z-10 max-w-lg mx-auto text-center flex flex-col items-center gap-6">
+          <div className="border border-[#bfa05a]/50 rounded-full p-3 inline-flex">
+            <span className="material-symbols-outlined text-[#bfa05a] text-3xl" style={{ fontFamily: "'Material Symbols Outlined'" }}>church</span>
+          </div>
+          <h2 className="text-3xl font-display font-bold text-[#bfa05a]">
+            {content.cofrade.title}
+          </h2>
+          <blockquote className="text-xl md:text-2xl font-medium leading-tight italic font-display whitespace-pre-line">
+            {toneCopy.cofradeQuote}
+          </blockquote>
+          <div className="h-px w-24 bg-[#bfa05a]/50 my-2"></div>
+          <Link href={getLocalizedPath(lang as Locale, "hemeroteca")} className="flex items-center justify-center w-full max-w-[280px] group gap-2 px-6 py-3 border border-[#bfa05a]/40 hover:bg-[#bfa05a]/10 rounded-lg transition-all no-underline">
+            <span className="text-[#bfa05a] font-bold uppercase tracking-widest text-sm">
+              {t.ctaArchive ?? "Hemeroteca"}
+            </span>
+            <span className="material-symbols-outlined text-[#bfa05a] group-hover:translate-x-1 transition-transform text-sm" style={{ fontFamily: "'Material Symbols Outlined'" }}>arrow_forward</span>
+          </Link>
+        </div>
+      </section>
+
     </div>
   );
 }
