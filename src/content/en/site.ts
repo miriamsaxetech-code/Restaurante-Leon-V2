@@ -9,8 +9,8 @@ export const enContent: RestaurantContent = {
   },
   hero: {
     kicker: "Since 1959 · Calle Pan · Plaza Nueva",
-    headline: "A real Granada bar",
-    subline: "Sharing plates. Home cooking.\nThe tapa is on the house.",
+    headline: "Authentic local restaurant in Granada",
+    subline: "Traditional Spanish food near Plaza Nueva. Family-run since 1959. Affordable lunch menu in central Granada.",
   },
   barGranada: {
     title: "This is a place for eating",
@@ -30,8 +30,8 @@ export const enContent: RestaurantContent = {
     body: "Restaurante Bar León is woven into Granada's cofradía tradition. Every Holy Week, the bar becomes a meeting point for brotherhoods and visitors who experience the tradition with devotion and warmth. Here, tables are shared, stories cross paths, and a Granada that still beats to the rhythm of its cofradías is celebrated.",
   },
   seo: {
-    titleHome: "Bar León — Since 1959 in Granada · Calle Pan, Plaza Nueva",
-    descriptionHome: "Bar León: tapas, sharing plates and daily menu in central Granada. Since 1959 on Calle Pan, next to Plaza Nueva.",
+    titleHome: "Bar León | Authentic Local Restaurant in Granada near Plaza Nueva",
+    descriptionHome: "Authentic local restaurant in Granada since 1959. Traditional Spanish food, daily menu €12.50 and local wines near Plaza Nueva and the Alhambra route.",
     titleMenu: "Menu — Bar León · Granada",
     descriptionMenu: "Bar León menu: tapas, sharing plates, meat, fish, desserts and wines. Daily menu. Granada.",
     titleGallery: "Gallery — Bar León · Granada",

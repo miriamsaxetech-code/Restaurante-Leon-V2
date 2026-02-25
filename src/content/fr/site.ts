@@ -9,8 +9,8 @@ export const frContent: RestaurantContent = {
   },
   hero: {
     kicker: "Depuis 1959 · Calle Pan · Plaza Nueva",
-    headline: "Un vrai bar grenadin",
-    subline: "Plats à partager. Cuisine maison.\nLa tapa est offerte par la maison.",
+    headline: "Restaurant authentique à Grenade",
+    subline: "Cuisine andalouse traditionnelle près de Plaza Nueva. Bar familial depuis 1959. Bon rapport qualité-prix le midi.",
   },
   barGranada: {
     title: "Ici, on vient pour manger",
@@ -30,8 +30,8 @@ export const frContent: RestaurantContent = {
     body: "Restaurante Bar León fait partie du tissu confrérique de Grenade. Chaque Semaine Sainte, le bar devient un lieu de rencontre pour les confréries et les visiteurs qui vivent la tradition avec ferveur et proximité. Ici, on partage la table, les histoires se croisent et on célèbre une Grenade qui bat encore au rythme de ses cofradías.",
   },
   seo: {
-    titleHome: "Bar León — Depuis 1959 à Grenade · Calle Pan, Plaza Nueva",
-    descriptionHome: "Bar León : tapas, plats à partager et menu du jour au centre de Grenade. Depuis 1959 dans la Calle Pan, Plaza Nueva.",
+    titleHome: "Bar León | Restaurant authentique à Grenade près de Plaza Nueva",
+    descriptionHome: "Restaurant authentique à Grenade depuis 1959. Cuisine andalouse traditionnelle, menu du jour 12,50 € et vins locaux près de Plaza Nueva et du chemin de l’Alhambra.",
     titleMenu: "Carte — Bar León · Grenade",
     descriptionMenu: "Carte du Bar León : tapas, plats à partager, viandes, poissons, desserts et vins. Menu du jour. Grenade.",
     titleGallery: "Galerie — Bar León · Grenade",
