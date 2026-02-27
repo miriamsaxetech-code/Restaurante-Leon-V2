@@ -4,7 +4,7 @@
       "name": "Manzanilla",
       "type": "generoso",
       "notes": "Seco, salino, brisa atlántica",
-      "region": "D.O. Manzanilla-Sanlúcar",
+      "region": "D.O. Manzanilla-Sanlúcar de Barrameda",
       "price": "3,50 €",
       "serving": "copa"
     },
@@ -40,219 +40,85 @@
       "price": "4,50 €",
       "serving": "copa"
     },
-    "calvente_blanco": {
-      "name": "Calvente",
-      "type": "vino",
-      "notes": "Blanco seco, floral, mineral",
-      "region": "Granada",
-      "grape": "Vigiriega",
-      "price": "21,00 €",
-      "serving": "botella"
-    },
-    "calvente_guindalera": {
-      "name": "Calvente Guindalera",
-      "type": "vino",
-      "notes": "Tinto joven, cereza, ligero",
-      "region": "Granada",
-      "grape": "Garnacha",
-      "price": "18,00 €",
-      "serving": "botella"
-    },
     "munana_rojo": {
       "name": "Muñana Rojo",
       "type": "vino",
-      "notes": "Robusto, taninos suaves, fruta madura",
+      "notes": "Tinto con cuerpo",
       "region": "Granada",
-      "grape": "Tempranillo, Garnacha",
       "price": "19,00 €",
       "serving": "botella"
     },
-    "protos_roble": {
-      "name": "Protos Roble",
+    "vino_blanco_granada": {
+      "name": "Vino blanco de Granada",
       "type": "vino",
-      "notes": "Fruta fresca, taninos suaves, vainilla",
-      "region": "Ribera del Duero",
-      "grape": "Tinto Fino",
-      "price": "19,00 €",
-      "serving": "botella"
+      "notes": "Vino blanco de Granada",
+      "region": "Granada"
     },
-    "alcorta_crianza": {
-      "name": "Alcorta Crianza",
+    "vino_blanco_seco": {
+      "name": "Vino blanco seco",
       "type": "vino",
-      "notes": "Redondo, cereza, toque de roble",
-      "region": "Rioja",
-      "grape": "Tempranillo",
-      "price": "18,00 €",
-      "serving": "botella"
+      "notes": "Vino blanco seco"
     },
-    "faustino_crianza": {
-      "name": "Faustino Crianza",
+    "tinto_joven_granada": {
+      "name": "Tinto joven de Granada",
       "type": "vino",
-      "notes": "Clásico riojano, fruta roja, especias",
-      "region": "Rioja",
-      "grape": "Tempranillo",
-      "price": "18,00 €",
-      "serving": "botella"
+      "notes": "Tinto joven de Granada",
+      "region": "Granada"
     },
-    "rueda_verdejo": {
-      "name": "D.O. Rueda Verdejo",
-      "type": "vino",
-      "notes": "Seco, herbáceo, cítricos",
-      "region": "Rueda",
-      "grape": "Verdejo",
-      "price": "17,00 €",
-      "serving": "botella"
-    },
-    "castillo_san_diego": {
-      "name": "Castillo de San Diego",
-      "type": "vino",
-      "notes": "Blanco gaditano, fresco, salino",
-      "region": "Cádiz",
-      "grape": "Palomino Fino",
-      "price": "17,50 €",
-      "serving": "botella"
-    },
-    "cruzcampo": {
-      "name": "Cruzcampo 1/3",
+    "cerveza_rubia": {
+      "name": "Cerveza rubia",
       "type": "cerveza",
-      "notes": "Lager clásica, suave",
-      "price": "2,90 €",
-      "serving": "caña"
+      "notes": "Cerveza rubia"
     },
-    "alhambra_1925": {
-      "name": "Alhambra Reserva 1925",
-      "type": "cerveza",
-      "notes": "Lager premium, cuerpo medio",
-      "price": "3,20 €",
-      "serving": "caña"
+    "rioja_crianza": {
+      "name": "Rioja crianza",
+      "type": "vino",
+      "notes": "Tinto de Rioja crianza",
+      "region": "Rioja"
     },
-    "vermut_leon": {
-      "name": "Vermut León",
-      "type": "vermut",
-      "notes": "Vermut de la casa con campari y ginebra",
-      "price": "3,50 €",
-      "serving": "copa"
+    "ribera_duero": {
+      "name": "Ribera del Duero",
+      "type": "vino",
+      "notes": "Ribera del Duero",
+      "region": "Ribera del Duero"
     }
   },
   "pairings": {
     "Tortilla del Sacromonte": {
-      "recommendations": ["manzanilla", "calvente_blanco"],
-      "why": {
-        "manzanilla": "Lo salino corta la untuosidad de la casquería",
-        "calvente_blanco": "Frescura mineral que equilibra el plato"
-      }
+      "recommendations": ["manzanilla", "vino_blanco_granada"],
+      "why": {}
     },
     "Habas con jamón ibérico y huevo frito": {
-      "recommendations": ["calvente_guindalera", "cruzcampo"],
-      "why": {
-        "calvente_guindalera": "Tinto ligero que no compite con el jamón",
-        "cruzcampo": "Cerveza fresca para un plato de temporada"
-      }
+      "recommendations": ["tinto_joven_granada", "cerveza_rubia"],
+      "why": {}
+    },
+    "Carne de monte (ciervo)": {
+      "recommendations": ["ribera_duero", "munana_rojo"],
+      "why": {}
     },
     "Riñones al Jerez": {
       "recommendations": ["fino", "amontillado"],
-      "why": {
-        "fino": "Prolonga la salsa de Jerez del propio plato",
-        "amontillado": "Aporta complejidad al guiso de casquería"
-      }
+      "why": {}
+    },
+    "San Jacobo": {
+      "recommendations": ["tinto_joven_granada", "cerveza_rubia"],
+      "why": {}
     },
     "Callos": {
-      "recommendations": ["faustino_crianza", "alcorta_crianza"],
-      "why": {
-        "faustino_crianza": "Rioja clásico para un guiso clásico",
-        "alcorta_crianza": "Cereza y roble que envuelven el pimentón"
-      }
+      "recommendations": ["rioja_crianza"],
+      "why": {}
     },
     "Criadillas": {
       "recommendations": ["manzanilla", "fino"],
-      "why": {
-        "manzanilla": "Frescura atlántica contra el rebozado",
-        "fino": "Almendra seca que limpia el paladar"
-      }
+      "why": {}
     },
     "Sesos": {
-      "recommendations": ["calvente_blanco", "rueda_verdejo"],
-      "why": {
-        "calvente_blanco": "Blanco seco con mineral que corta la cremosidad",
-        "rueda_verdejo": "Herbáceo fresco para un bocado suave"
-      }
-    },
-    "Carne de monte (ciervo)": {
-      "recommendations": ["munana_rojo", "protos_roble"],
-      "why": {
-        "munana_rojo": "Tinto granadino con cuerpo para caza mayor",
-        "protos_roble": "Ribera que sostiene el fondo del adobo"
-      }
+      "recommendations": ["vino_blanco_seco"],
+      "why": {}
     },
     "Cordobés (carne en salsa)": {
-      "recommendations": ["protos_roble", "alcorta_crianza"],
-      "why": {
-        "protos_roble": "Ribera con estructura para una salsa densa",
-        "alcorta_crianza": "Rioja que complementa las especias"
-      }
-    },
-    "San Jacobo": {
-      "recommendations": ["calvente_guindalera", "alhambra_1925"],
-      "why": {
-        "calvente_guindalera": "Tinto joven para un empanado contundente",
-        "alhambra_1925": "Cerveza premium que refresca el paladar"
-      }
-    },
-    "Ensaladilla rusa": {
-      "recommendations": ["vermut_leon", "manzanilla"],
-      "why": {
-        "vermut_leon": "El aperitivo perfecto junto a la ensaladilla",
-        "manzanilla": "Lo salino potencia la mayonesa casera"
-      }
-    },
-    "Croquetas": {
-      "recommendations": ["vermut_leon", "fino"],
-      "why": {
-        "vermut_leon": "Aperitivo de la casa para la tapa por excelencia",
-        "fino": "Seco y ligero contra la bechamel"
-      }
-    },
-    "Jamón cebo ibérico (50%)": {
-      "recommendations": ["fino", "vermut_leon"],
-      "why": {
-        "fino": "Maridaje clásico por excelencia",
-        "vermut_leon": "Amargo y aromático junto a la grasa del ibérico"
-      }
-    },
-    "Gazpacho andaluz": {
-      "recommendations": ["vermut_leon", "castillo_san_diego"],
-      "why": {
-        "vermut_leon": "Aperitivo fresco para una sopa fría",
-        "castillo_san_diego": "Blanco gaditano que armoniza con el tomate"
-      }
-    },
-    "Gambas al pil pil": {
-      "recommendations": ["calvente_blanco", "rueda_verdejo"],
-      "why": {
-        "calvente_blanco": "Mineral granadino contra el ajo y la guindilla",
-        "rueda_verdejo": "Herbáceo y cítrico para marisco caliente"
-      }
-    },
-    "Fritura de pescado": {
-      "recommendations": ["castillo_san_diego", "manzanilla"],
-      "why": {
-        "castillo_san_diego": "Blanco gaditano, el clásico para fritura",
-        "manzanilla": "Sanlúcar y fritura, maridaje histórico"
-      }
-    },
-    "Entrecot de ternera": {
-      "recommendations": ["munana_rojo", "protos_roble"],
-      "why": {
-        "munana_rojo": "Cuerpo y taninos para carne roja",
-        "protos_roble": "Ribera con fruta que envuelve la ternera"
-      }
-    },
-    "Chuletas de cordero": {
-      "recommendations": ["munana_rojo", "faustino_crianza"],
-      "why": {
-        "munana_rojo": "Garnacha y tempranillo para cordero",
-        "faustino_crianza": "Rioja con cuerpo para carne de sabor intenso"
-      }
+      "recommendations": ["ribera_duero", "rioja_crianza"],
+      "why": {}
     }
   },
   "labels": {

@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getLocalizedPath } from "@/i18n/routes";
 import { getDayMenu } from "@/content/loaders";
+import { getMenu } from "@/content/loaders";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getImageAlt, getImageAsset, imageCollections } from "@/content/images";
 
@@ -12,33 +13,63 @@ function formatPriceEUR(value: number) {
   return `${value.toFixed(2).replace(".", ",")} €`;
 }
 
+function normalizeIncludesLine(line?: string) {
+  if (!line) return "";
+  return line.replace(". ", " · ").replace(/\.$/, "");
+}
+
+function getDayMenuSectionLabel(locale: Locale, index: number, fallback: string) {
+  if (locale === "es") {
+    if (index === 0) return "Primeros";
+    if (index === 1) return "Segundos";
+    if (index >= 2) return "Postre";
+  }
+  if (locale === "en") {
+    if (index === 0) return "Starters";
+    if (index === 1) return "Mains";
+    if (index >= 2) return "Dessert";
+  }
+  if (locale === "fr") {
+    if (index === 0) return "Entrées";
+    if (index === 1) return "Plats";
+    if (index >= 2) return "Dessert";
+  }
+  return fallback;
+}
+
 function getHomeToneCopy(locale: Locale) {
   if (locale === "en") {
     return {
-      historySubHead: "We are an eating house, not a concept. Three generations serving what the land gives us, without unnecessary frills.",
-      winesBody: "Don't overcomplicate the simple things. A cold Fino for the kidneys and a full-bodied Crianza when the meat arrives.",
+      historySubHead: "A proper eating house, not a concept. Three generations serving Andalusian food without fuss.",
+      winesBody: "Straightforward wines for the bar and the table. Local labels, classic choices, easy pairings.",
       cofradeQuote: "\"Holy Week is not decoration.\\n It is part of our identity.\"",
-      includesHeading: "Dessert Included",
-      dailyMenuTag: "Today in the kitchen"
+      includesHeading: "Dessert included",
+      dailyMenuTag: "Today in the kitchen",
+      menuValueLine: "One of the best value lunch options in central Granada.",
+      heroLocationLine: "2 minutes from Plaza Nueva",
     };
   }
 
   if (locale === "fr") {
     return {
-      historySubHead: "Nous sommes une maison de repas, pas un concept. Trois générations servant ce que la terre nous donne, sans fioritures inutiles.",
-      winesBody: "Ne compliquez pas ce qui est simple. Un Fino froid pour les rognons et un Crianza corsé pour la viande.",
+      historySubHead: "Une vraie maison de repas, pas un concept. Trois générations de cuisine andalouse sans détour.",
+      winesBody: "Des vins simples à bien boire, pour le comptoir et la table. Bons accords, sans complication.",
       cofradeQuote: "\"La Semaine Sainte n'est pas une décoration.\\n Elle fait partie de notre identité.\"",
-      includesHeading: "Dessert Inclus",
-      dailyMenuTag: "Aujourd'hui en cuisine"
+      includesHeading: "Dessert inclus",
+      dailyMenuTag: "Aujourd'hui en cuisine",
+      menuValueLine: "Un des meilleurs rapports qualité-prix du centre de Grenade.",
+      heroLocationLine: "À 2 minutes de Plaza Nueva",
     };
   }
 
   return {
-    historySubHead: "Somos una casa de comidas, no un concepto. Tres generaciones sirviendo lo que la tierra nos da, sin adornos innecesarios. Cocina de recuerdo, de fuego lento y de mojar pan.",
-    winesBody: "No compliques lo sencillo. Un Fino bien frío para acompañar y un Crianza con cuerpo para cuando llegue la carne.",
+    historySubHead: "Casa de comidas, no concepto. Tres generaciones de cocina andaluza, clara y bien hecha.",
+    winesBody: "Vinos fáciles de pedir y de comer con ellos. Barra, mesa y platos de siempre.",
     cofradeQuote: "\"La Semana Santa no es decoración.\\n Es parte de nuestra identidad.\"",
-    includesHeading: "Postre Incluido",
-    dailyMenuTag: "Hoy en la cocina"
+    includesHeading: "Postre incluido",
+    dailyMenuTag: "Hoy en la cocina",
+    menuValueLine: "Uno de los mejores menús de diario en relación calidad-precio del centro de Granada.",
+    heroLocationLine: "A 2 minutos de Plaza Nueva",
   };
 }
 
@@ -68,11 +99,18 @@ export default async function HomePage({
   const dict = await getDictionary(lang as Locale);
   const content = getRestaurantContent(lang as Locale);
   const dayMenu = await getDayMenu(lang as Locale);
+  const menuSections = await getMenu(lang as Locale);
   const t = dict.home as Record<string, string>;
   const locale = lang as Locale;
   const homeHero = getImageAsset(imageCollections.home.hero);
   const toneCopy = getHomeToneCopy(locale);
   const [priceInt, priceDec] = dayMenu.priceEUR.toFixed(2).split(".");
+  const includesLine = normalizeIncludesLine(t.includesNote);
+  const heroMenuLine = `${dayMenu.label} ${formatPriceEUR(dayMenu.priceEUR)}`;
+
+  const saboresTitle = locale === "en" ? "Flavours of Andalusia" : locale === "fr" ? "Saveurs d'Andalousie" : "Sabores de Andalucía";
+  const saboresSection = menuSections.find((section) => section.title === saboresTitle);
+  const saboresItems = (saboresSection?.items ?? []).slice(0, 6);
 
   return (
     <div className="flex flex-col w-full bg-[var(--color-paper)]">
@@ -88,24 +126,34 @@ export default async function HomePage({
             sizes="100vw"
             className="object-cover object-center absolute inset-0"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/30"></div>
-          <div className="absolute inset-0 flex flex-col items-center justify-end pb-12 px-6 text-center z-10">
-            <div className="mb-4 text-[#bfa05a] opacity-90">
-              <span className="material-symbols-outlined text-6xl" style={{ fontFamily: "'Material Symbols Outlined'" }}>pets</span>
-            </div>
-            <h1 className="text-white text-6xl font-black leading-none tracking-tight mb-2 uppercase drop-shadow-sm">
-              LEÓN
-            </h1>
-            <div className="h-px w-12 bg-[#bfa05a] mb-3"></div>
-            <p className="text-gray-200 text-base font-medium tracking-wide mb-1">
-              {content.contact.addressLines[0]}
-            </p>
-            <p className="text-white/80 text-sm italic font-light mb-8">
+          <div className="absolute inset-0 bg-black/40 bg-gradient-to-t from-black/95 via-black/50 to-transparent"></div>
+          <div className="absolute inset-0 flex flex-col items-center justify-end pb-6 md:pb-10 px-4 md:px-6 text-center z-10">
+            <p className="text-white/80 text-[0.7rem] md:text-xs uppercase tracking-[0.16em] mb-3">
               {content.hero.kicker}
             </p>
+            <h1 className="text-white text-3xl sm:text-4xl md:text-6xl font-black leading-[0.98] tracking-tight mb-3 max-w-3xl text-balance">
+              {content.hero.headline}
+            </h1>
+            <p className="text-gray-100 text-sm md:text-base font-medium leading-snug max-w-[38ch] mb-4">
+              {content.hero.subline}
+            </p>
+
+            <div className="mb-5 px-4 py-3 bg-black/35 border border-white/10 rounded-lg backdrop-blur-[1px] w-full max-w-[360px]">
+              <p className="text-white font-bold text-base md:text-lg leading-tight">
+                {heroMenuLine}
+              </p>
+              {includesLine ? (
+                <p className="text-white/90 text-sm md:text-[0.95rem] leading-tight mt-1">
+                  {includesLine}
+                </p>
+              ) : null}
+              <p className="text-white/85 text-sm md:text-[0.95rem] leading-tight mt-1">
+                {toneCopy.heroLocationLine}
+              </p>
+            </div>
             <div className="flex flex-col w-full gap-3 max-w-[320px]">
               <Link href="#menu-del-dia" className="w-full flex items-center justify-center rounded-lg h-12 bg-[var(--color-primary)] hover:bg-[var(--color-primary)]/90 transition-colors text-white text-base font-bold tracking-wide shadow-lg cursor-pointer">
-                {locale === "es" ? "Menú del Día" : t.ctaDailyMenu}
+                {t.ctaDailyMenu}
               </Link>
               <Link href={getLocalizedPath(lang as Locale, "menu")} className="w-full flex items-center justify-center rounded-lg h-12 bg-transparent border-2 border-white/30 hover:bg-white/10 transition-colors text-white text-base font-bold tracking-wide backdrop-blur-sm no-underline cursor-pointer">
                 {t.ctaViewMenu}
@@ -116,13 +164,24 @@ export default async function HomePage({
       </div>
 
       {/* --- HISTORIA STITCH PARITY --- */}
-      <section className="py-12 px-6 text-center max-w-2xl mx-auto">
-        <h2 className="text-[var(--color-secondary)] dark:text-[var(--color-ink)] text-4xl font-black leading-tight mb-6 tracking-tight">
-          Aquí se viene <br /> <span className="text-[var(--color-primary)] italic">a comer</span>
-        </h2>
-        <p className="text-[var(--color-secondary)]/80 dark:text-[var(--color-ink)] text-lg leading-relaxed font-sans font-normal">
-          {toneCopy.historySubHead}
+      <section id="historia" className="py-14 md:py-20 px-6 text-center max-w-2xl mx-auto">
+        <p className="text-[var(--color-primary)] font-bold text-xs uppercase tracking-[0.2em] mb-4">
+          {content.barGranada.title}
         </p>
+        <h2 className="text-[var(--color-secondary)] dark:text-[var(--color-ink)] text-4xl md:text-5xl font-black leading-tight mb-8 md:mb-10 tracking-tight font-display">
+          {content.herencia?.title || "Herencia familiar"}
+        </h2>
+        <div className="space-y-6 text-[var(--color-secondary)]/85 dark:text-[var(--color-ink)] text-lg md:text-xl leading-relaxed font-sans font-normal">
+          {(content.herencia?.body || toneCopy.historySubHead).split(". ").map((paragraph, index, array) => {
+            const trimmed = paragraph.trim();
+            if (!trimmed) return null;
+            return (
+              <p key={index} className="text-balance mx-auto">
+                {trimmed}{index < array.length - 1 && !trimmed.endsWith(".") ? "." : ""}
+              </p>
+            );
+          })}
+        </div>
       </section>
 
       {/* --- MENU DEL DIA STITCH PARITY --- */}
@@ -142,12 +201,31 @@ export default async function HomePage({
               <span>{priceInt}</span>
               <span className="text-3xl mt-2">,{priceDec}€</span>
             </div>
+            {includesLine ? (
+              <p className="text-sm md:text-base font-semibold text-[var(--color-secondary)]/80 dark:text-gray-200 mb-2">
+                {includesLine}
+              </p>
+            ) : null}
+            <p className="text-xs md:text-sm text-[var(--color-secondary)]/60 dark:text-gray-400 mb-3">
+              {dayMenu.availabilityNote}
+            </p>
+            <p className="text-sm md:text-base text-[var(--color-secondary)]/75 dark:text-gray-300 mb-6">
+              {toneCopy.menuValueLine}
+            </p>
 
-            <div className="w-full space-y-4 mb-8">
-              {/* Extraemos los 4 primeros items combinados por simplicidad del menú actual */}
-              {dayMenu.sections.flatMap(s => s.items).slice(0, 4).map((item, idx) => (
-                <div key={idx} className="flex flex-col gap-1 pb-4 border-b border-[var(--color-primary)]/10 last:border-0 last:pb-0">
-                  <span className="font-bold text-lg text-[var(--color-secondary)] dark:text-gray-100">{item}</span>
+            <div className="w-full space-y-4 mb-8 text-left">
+              {dayMenu.sections.map((section, idx) => (
+                <div key={`${section.title}-${idx}`} className="pb-4 border-b border-[var(--color-primary)]/10 last:border-0 last:pb-0">
+                  <p className="uppercase tracking-[0.16em] text-[0.68rem] font-bold text-[var(--color-primary)] mb-2">
+                    {getDayMenuSectionLabel(locale, idx, section.title)}
+                  </p>
+                  <ul className="m-0 p-0 list-none space-y-1">
+                    {section.items.map((item) => (
+                      <li key={item} className="font-semibold text-base text-[var(--color-secondary)] dark:text-gray-100 leading-snug">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </div>
@@ -159,17 +237,67 @@ export default async function HomePage({
         </div>
       </section>
 
+      {/* --- SABORES DE ANDALUCIA (V1 REAL MENU) --- */}
+      {saboresItems.length ? (
+        <section className="px-6 pb-14 w-full max-w-3xl mx-auto">
+          <div className="flex items-end justify-between gap-4 mb-6">
+            <div>
+              <p className="text-[var(--color-primary)] text-[0.7rem] uppercase tracking-[0.16em] font-bold mb-2">
+                {locale === "en" ? "Menu" : locale === "fr" ? "Carte" : "Carta"}
+              </p>
+              <h2 className="text-3xl md:text-4xl font-black tracking-tight text-[var(--color-secondary)]">
+                {saboresTitle}
+              </h2>
+            </div>
+            <Link
+              href={getLocalizedPath(lang as Locale, "menu")}
+              className="shrink-0 text-sm font-bold text-[var(--color-primary)] hover:text-[var(--color-primary)]/80 transition-colors no-underline"
+            >
+              {t.ctaViewMenu}
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {saboresItems.map((item) => (
+              <div key={item.name} className="bg-white border border-[var(--color-primary)]/10 rounded-lg p-4 shadow-sm">
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="m-0 font-display font-bold text-lg leading-snug text-[var(--color-secondary)] break-words">
+                    {item.name}
+                  </h3>
+                  {item.price ? (
+                    <span className="text-[var(--color-primary)] font-black whitespace-nowrap">{item.price}</span>
+                  ) : null}
+                </div>
+                {item.description ? (
+                  <p className="m-0 mt-2 text-sm text-[var(--color-secondary)]/75 leading-snug italic">
+                    {item.description}
+                  </p>
+                ) : null}
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       {/* --- VINOS STITCH PARITY --- */}
-      <section className="bg-gray-100 dark:bg-[#1a0c0e] py-12 px-6">
-        <div className="max-w-md mx-auto flex flex-col items-center text-center gap-6">
+      <section className="bg-gray-100 dark:bg-[#1a0c0e] py-16 px-6">
+        <div className="max-w-xl mx-auto flex flex-col items-center text-center gap-6">
           <span className="material-symbols-outlined text-4xl text-[var(--color-primary)]/60" style={{ fontFamily: "'Material Symbols Outlined'" }}>wine_bar</span>
-          <div className="space-y-2">
-            <h3 className="text-2xl font-bold text-[var(--color-secondary)] dark:text-white">
+          <div className="space-y-6 w-full">
+            <h3 className="text-3xl md:text-4xl font-black tracking-tight text-[var(--color-secondary)] dark:text-white mb-2 font-display">
               {content.vinosHome.title}
             </h3>
-            <p className="text-[var(--color-secondary)]/70 dark:text-gray-300 font-sans text-sm leading-relaxed"
-              dangerouslySetInnerHTML={{ __html: toneCopy.winesBody }}>
-            </p>
+            <div className="space-y-5 text-[var(--color-secondary)]/80 dark:text-gray-300 font-sans text-base md:text-lg leading-relaxed">
+              {(content.vinosHome.body || toneCopy.winesBody).split(". ").map((paragraph, index, array) => {
+                const trimmed = paragraph.trim();
+                if (!trimmed) return null;
+                return (
+                  <p key={index} className="text-balance mx-auto">
+                    {trimmed}{index < array.length - 1 && !trimmed.endsWith(".") ? "." : ""}
+                  </p>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

@@ -36,6 +36,7 @@ export function MenuPageClient({
   dayMenu,
   uiLabels,
   pairings,
+  showDailyMenu = true,
 }: {
   dict: Dict;
   content: RestaurantContent;
@@ -44,6 +45,7 @@ export function MenuPageClient({
   dayMenu: DayMenuJSON;
   uiLabels: Record<string, string>;
   pairings?: PairingsJSON;
+  showDailyMenu?: boolean;
 }) {
   const [activeChip, setActiveChip] = useState<string | null>(null);
   const [query, setQuery] = useState("");
@@ -91,9 +93,9 @@ export function MenuPageClient({
     }
   }
 
-  const avgRating =
-    content.reviews.reduce((sum, r) => sum + r.rating, 0) /
-    content.reviews.length;
+  const avgRating = content.reviews.length
+    ? content.reviews.reduce((sum, r) => sum + r.rating, 0) / content.reviews.length
+    : content.seo.rating;
   const menuHero = getImageAsset(imageCollections.menu.hero);
 
   const pairingLabels = pairings?.labels[lang] ?? pairings?.labels.es;
@@ -107,7 +109,7 @@ export function MenuPageClient({
             alt={getImageAlt(imageCollections.menu.hero, lang)}
             fill
             priority
-            sizes="100vw"
+            sizes="(max-width: 767px) 100vw, 80rem"
             className="object-cover object-center"
           />
           <div className="ui-hero-meta max-w-2xl px-4 md:px-8 pb-4 md:pb-8">
@@ -120,7 +122,7 @@ export function MenuPageClient({
             </p>
             <div className="mt-4 flex flex-wrap gap-2 text-xs text-white/90">
               <span className="ui-tag border-white/20 bg-white/10 text-white">
-                {avgRating.toFixed(1)} / 5 · {content.reviews.length} {getMenuLocaleText(lang).reviews}
+                {avgRating.toFixed(1)} / 5 · {(content.reviews.length || content.seo.reviewCount)} {getMenuLocaleText(lang).reviews}
               </span>
             </div>
           </div>
@@ -168,24 +170,26 @@ export function MenuPageClient({
               </select>
             </Card>
 
-            <Card tone="surface" className="p-5 border border-[var(--color-border)]">
-              <p className="ui-eyebrow">{menuDict.dailyMenuTitle}</p>
-              <h2 id="menu-daily" className="ui-title ui-title--md mt-1">
-                {dayMenu.label}
-              </h2>
-              <p className="text-[var(--color-burgundy)] font-black text-4xl tracking-tight mt-2">
-                {dayMenu.priceEUR.toFixed(2).replace(".", ",")} €
-              </p>
-              <p className="ui-copy text-sm mt-2">{dayMenu.availabilityNote}</p>
-              {dayMenu.includes?.length ? (
-                <p className="ui-copy text-xs mt-2">{dayMenu.includes.join(" · ")}</p>
-              ) : null}
-              <div className="mt-4 space-y-3">
-                {dayMenu.sections.map((section) => (
-                  <DailyBlock key={section.title} title={section.title} items={section.items} />
-                ))}
-              </div>
-            </Card>
+            {showDailyMenu ? (
+              <Card tone="surface" className="p-5 border border-[var(--color-border)]">
+                <p className="ui-eyebrow">{menuDict.dailyMenuTitle}</p>
+                <h2 id="menu-daily" className="ui-title ui-title--md mt-1">
+                  {dayMenu.label}
+                </h2>
+                <p className="text-[var(--color-burgundy)] font-black text-3xl md:text-4xl tracking-tight mt-2">
+                  {dayMenu.priceEUR.toFixed(2).replace(".", ",")} €
+                </p>
+                <p className="ui-copy text-sm mt-2">{dayMenu.availabilityNote}</p>
+                {dayMenu.includes?.length ? (
+                  <p className="ui-copy text-xs mt-2">{dayMenu.includes.join(" · ")}</p>
+                ) : null}
+                <div className="mt-4 space-y-3">
+                  {dayMenu.sections.map((section) => (
+                    <DailyBlock key={section.title} title={section.title} items={section.items} />
+                  ))}
+                </div>
+              </Card>
+            ) : null}
           </div>
 
           <div className="space-y-8">
@@ -229,7 +233,7 @@ function DailyBlock({ title, items }: { title: string; items: string[] }) {
   return (
     <div>
       <p className="ui-copy text-xs uppercase tracking-[0.12em]">{title}</p>
-      <p className="m-0 mt-1 font-semibold text-[var(--color-ink)]">{items.join(" · ")}</p>
+      <p className="m-0 mt-1 font-semibold text-[var(--color-ink)] break-words">{items.join(" · ")}</p>
     </div>
   );
 }
@@ -257,8 +261,11 @@ function MenuItemRow({
   pairingLabels?: Record<string, string>;
 }>) {
   const prices = getPriceLines(item, uiLabels);
-  const pairing = pairings?.pairings[item.name];
-  const hasPairing = pairing && pairing.recommendations.length > 0;
+  const pairingEntry = pairings?.pairings[item.name];
+  const drinkIds = item.recommendedDrinks?.length
+    ? item.recommendedDrinks
+    : pairingEntry?.recommendations;
+  const hasPairing = Boolean(drinkIds && drinkIds.length > 0);
 
   return (
     <article className="ui-menu-row group">
@@ -270,6 +277,12 @@ function MenuItemRow({
         {item.description ? (
           <p className="ui-copy text-sm leading-snug italic opacity-90 mt-1">
             {formatMenuText(item.description, "description", uiLabels)}
+          </p>
+        ) : null}
+
+        {item.explain ? (
+          <p className="ui-copy text-sm leading-snug mt-1 opacity-90">
+            {formatMenuText(item.explain, "description", uiLabels)}
           </p>
         ) : null}
 
@@ -289,18 +302,18 @@ function MenuItemRow({
           </div>
         ) : null}
 
-        {hasPairing && pairings && pairingLabels ? (
+        {hasPairing && pairings && pairingLabels && drinkIds ? (
           <details className="mt-3 border border-[var(--color-border)] rounded-sm overflow-hidden">
             <summary className="cursor-pointer list-none px-3 py-2 text-xs font-semibold tracking-wide text-[var(--color-burgundy)] bg-[var(--color-paper-warm)] hover:bg-[var(--color-border)]/30 transition-colors select-none flex items-center gap-2">
               <span className="text-sm" aria-hidden="true">{TYPE_ICONS.vino}</span>
               {pairingLabels.pairingTitle}
             </summary>
             <div className="px-3 py-3 space-y-2 bg-white">
-              {pairing.recommendations.map((drinkId) => {
+              {drinkIds.map((drinkId) => {
                 const drink = pairings.drinks[drinkId];
                 if (!drink) return null;
                 const typeLabel = pairingLabels[drink.type === "generoso" ? "sherry" : drink.type === "vino" ? "wine" : drink.type === "cerveza" ? "beer" : "vermouth"] ?? drink.type;
-                const why = pairing.why[drinkId];
+                const why = pairingEntry?.why?.[drinkId];
                 return (
                   <div key={drinkId} className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3 py-1.5 border-b border-[var(--color-border)] last:border-0">
                     <div className="flex-1 min-w-0">
@@ -316,12 +329,16 @@ function MenuItemRow({
                         <p className="text-xs text-[var(--color-burgundy)] mt-0.5 italic">{why}</p>
                       ) : null}
                     </div>
-                    <span className="text-sm font-bold text-[var(--color-burgundy)] whitespace-nowrap shrink-0">
-                      {drink.price}
-                      <span className="text-[0.65rem] font-normal text-[var(--color-ink-subtle)] ml-1">
-                        /{pairingLabels[drink.serving] ?? drink.serving}
-                      </span>
-                    </span>
+                     {drink.price ? (
+                       <span className="text-sm font-bold text-[var(--color-burgundy)] whitespace-nowrap shrink-0">
+                         {drink.price}
+                         {drink.serving ? (
+                           <span className="text-[0.65rem] font-normal text-[var(--color-ink-subtle)] ml-1">
+                             /{pairingLabels[drink.serving] ?? drink.serving}
+                           </span>
+                         ) : null}
+                       </span>
+                     ) : null}
                   </div>
                 );
               })}
@@ -468,6 +485,8 @@ function getPriceLines(item: V1MenuItem, uiLabels: Record<string, string>) {
   }
 
   if (item.price) return [{ label: "", value: item.price }];
+
+  if (item.price_unit) return [{ label: "", value: item.price_unit }];
 
   return [{ label: "", value: "—" }];
 }

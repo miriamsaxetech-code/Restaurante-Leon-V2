@@ -5,127 +5,26 @@
       "items": [
         {
           "name": "Tortilla del Sacromonte",
-          "description": "Recette traditionnelle de Grenade avec abats (cervelle et ris), jambon et petits pois.",
+          "description": "Recette traditionnelle de Grenade",
+          "explain": "Omelette de Grenade avec abats (cervelle et ris) et légumes.",
           "price": "10,00 €",
           "featured": true,
-          "ingredients": "œufs, cervelle, ris, jambon, petits pois",
-          "allergens": ["egg"]
-        },
-        {
-          "name": "Fèves au jambon ibérique et œuf frit",
-          "price": "13,00 €",
-          "featured": true,
-          "ingredients": "fèves, jambon ibérique, œuf, huile d'olive, ail",
-          "allergens": ["egg"]
-        },
-        {
-          "name": "Salade de tomates assaisonnée",
-          "price": "7,50 €",
-          "featured": true,
-          "ingredients": "tomate, oignon nouveau, huile d'olive, sel"
-        },
-        {
-          "name": "Salade russe",
-          "prices": {
-            "media": "5,50 €",
-            "racion": "8,00 €"
-          },
-          "featured": true,
-          "ingredients": "pomme de terre, carotte, petits pois, mayonnaise, crevettes",
-          "allergens": ["egg", "crustacean"]
+          "ingredients": "œufs, cervelle, criadillas, jambon, petits pois"
         },
         {
           "name": "Rognons au Xérès",
-          "description": "Rognons sautés en sauce au Xérès.",
-          "prices": {
-            "media": "9,00 €",
-            "racion": "12,50 €"
-          },
+          "description": "Ragoût classique andalou",
+          "explain": "Rognons sautés, sauce au Xérès.",
+          "price": "9,50 €",
           "featured": true,
-          "ingredients": "rognons, vin de Xérès, oignon, ail, huile d'olive"
+          "ingredients": "rognons, vin de Xérès, oignon, ail, huile d’olive"
         },
         {
-          "name": "Tripes",
-          "description": "Ragoût de tripes avec chorizo, boudin noir et pois chiches.",
-          "prices": {
-            "media": "7,50 €",
-            "racion": "10,00 €"
-          },
+          "name": "Flamenquín",
+          "description": "Jambon et longe de porc panée",
+          "price": "8,50 €",
           "featured": true,
-          "ingredients": "tripes de bœuf, chorizo, boudin noir, paprika, pois chiches",
-          "allergens": ["gluten"]
-        },
-        {
-          "name": "Ris de veau",
-          "description": "Abats traditionnels, panés ou sautés.",
-          "prices": {
-            "media": "7,50 €",
-            "racion": "10,00 €"
-          },
-          "featured": true,
-          "ingredients": "ris de veau, ail, persil, huile d'olive",
-          "allergens": ["gluten", "egg"]
-        },
-        {
-          "name": "Cervelle",
-          "description": "Abats traditionnels, panés et frits.",
-          "prices": {
-            "media": "7,50 €",
-            "racion": "10,00 €"
-          },
-          "featured": true,
-          "ingredients": "cervelle, farine, œuf, huile d'olive, citron",
-          "allergens": ["gluten", "egg"]
-        },
-        {
-          "name": "Venaison en ragoût",
-          "description": "Cerf en adobo traditionnel, mijoté lentement.",
-          "prices": {
-            "media": "10,50 €",
-            "racion": "13,50 €"
-          },
-          "featured": true,
-          "ingredients": "viande de cerf, oignon, vin rouge, laurier, poivre"
-        },
-        {
-          "name": "Cordobés (bœuf braisé)",
-          "description": "Bœuf braisé en sauce de Cordoue.",
-          "prices": {
-            "media": "9,00 €",
-            "racion": "12,50 €"
-          },
-          "featured": true,
-          "ingredients": "porc, oignon, ail, vin, épices"
-        }
-      ]
-    },
-    {
-      "title": "Soupes et plats à la cuillère",
-      "items": [
-        {
-          "name": "Soupe de fruits de mer",
-          "price": "6,50 €",
-          "ingredients": "bouillon de poisson, fruits de mer, tomate, ail, riz"
-        },
-        {
-          "name": "Soupe de picadillo",
-          "price": "5,00 €",
-          "ingredients": "bouillon de volaille, jambon, œuf, pain, menthe"
-        },
-        {
-          "name": "Soupe à l'ail",
-          "price": "6,00 €",
-          "ingredients": "pain, ail, paprika, bouillon, œuf"
-        },
-        {
-          "name": "Soupe sévillane",
-          "price": "7,00 €",
-          "ingredients": "bouillon, poulet, jambon, riz, légumes"
-        },
-        {
-          "name": "Consommé au Xérès",
-          "price": "5,00 €",
-          "ingredients": "bouillon de volaille, vin de Xérès, sel"
+          "ingredients": "longe de porc, jambon, farine, œuf, chapelure"
         }
       ]
     },
@@ -153,32 +52,57 @@
             "media": "7,50 €",
             "racion": "10,00 €"
           },
-          "ingredients": "champignons, ail, persil, huile d'olive"
+          "ingredients": "champignons, ail, persil, huile d’olive"
         },
         {
           "name": "Champignons aux crevettes",
           "price": "14,50 €",
-          "ingredients": "champignons, crevettes, ail, persil, huile d'olive"
+          "ingredients": "champignons, crevettes, ail, persil, huile d’olive"
         },
         {
           "name": "Aubergines frites",
           "price": "11,00 €",
-          "ingredients": "aubergine, farine, sel, huile d'olive"
+          "ingredients": "aubergine, farine, sel, huile d’olive"
         },
         {
           "name": "Poulpe à la vinaigrette",
           "price": "14,00 €",
-          "ingredients": "poulpe, poivron, oignon, vinaigre, huile d'olive"
+          "ingredients": "poulpe, poivron, oignon, vinaigre, huile d’olive"
         },
         {
           "name": "Gaspacho andalou",
           "price": "4,50 €",
-          "ingredients": "tomate, concombre, poivron, ail, pain, huile d'olive"
+          "ingredients": "tomate, concombre, poivron, ail, pain, huile d’olive"
+        },
+        {
+          "name": "Soupe de fruits de mer",
+          "price": "6,50 €",
+          "ingredients": "bouillon de poisson, fruits de mer, tomate, ail, riz"
+        },
+        {
+          "name": "Soupe de picadillo",
+          "price": "5,00 €",
+          "ingredients": "bouillon de volaille, jambon, œuf, pain, menthe"
+        },
+        {
+          "name": "Soupe à l’ail",
+          "price": "6,00 €",
+          "ingredients": "pain, ail, paprika, bouillon, œuf"
+        },
+        {
+          "name": "Soupe sévillane",
+          "price": "7,00 €",
+          "ingredients": "bouillon, poulet, jambon, riz, légumes"
+        },
+        {
+          "name": "Consommé au Xérès",
+          "price": "5,00 €",
+          "ingredients": "bouillon de volaille, vin de Xérès, sel"
         },
         {
           "name": "Légumes sautés",
           "price": "7,00 €",
-          "ingredients": "légumes de saison, ail, huile d'olive, sel"
+          "ingredients": "légumes de saison, ail, huile d’olive, sel"
         },
         {
           "name": "Plat du jour",
@@ -196,7 +120,7 @@
             "media": "10,50 €",
             "racion": "14,00 €"
           },
-          "ingredients": "crevettes, ail, piment, huile d'olive, sel"
+          "ingredients": "crevettes, ail, piment, huile d’olive, sel"
         },
         {
           "name": "Crevettes frites",
@@ -204,7 +128,7 @@
             "media": "10,50 €",
             "racion": "14,00 €"
           },
-          "ingredients": "crevettes, farine, sel, huile d'olive"
+          "ingredients": "crevettes, farine, sel, huile d’olive"
         },
         {
           "name": "Calamars frits",
@@ -212,7 +136,7 @@
             "media": "9,50 €",
             "racion": "13,00 €"
           },
-          "ingredients": "calamares, farine, sel, huile d'olive"
+          "ingredients": "calamares, farine, sel, huile d’olive"
         },
         {
           "name": "Roussette frite en marinade",
@@ -228,7 +152,7 @@
             "media": "9,50 €",
             "racion": "13,00 €"
           },
-          "ingredients": "palourdes, ail, persil, vin blanc, huile d'olive"
+          "ingredients": "palourdes, ail, persil, vin blanc, huile d’olive"
         },
         {
           "name": "Petits calmars frits",
@@ -236,7 +160,7 @@
             "media": "10,50 €",
             "racion": "14,00 €"
           },
-          "ingredients": "petits calmars, farine, sel, huile d'olive"
+          "ingredients": "petits calmars, farine, sel, huile d’olive"
         },
         {
           "name": "Anchois frits",
@@ -244,27 +168,27 @@
             "media": "9,50 €",
             "racion": "13,00 €"
           },
-          "ingredients": "anchois, farine, sel, huile d'olive"
+          "ingredients": "anchois, farine, sel, huile d’olive"
         },
         {
           "name": "Friture de poisson",
           "price": "17,50 €",
-          "ingredients": "poissons variés, farine, sel, huile d'olive"
+          "ingredients": "poissons variés, farine, sel, huile d’olive"
         },
         {
           "name": "Morue à la tomate",
           "price": "15,00 €",
-          "ingredients": "morue, tomate, oignon, poivron, huile d'olive"
+          "ingredients": "morue, tomate, oignon, poivron, huile d’olive"
         },
         {
-          "name": "Filet d'espadon",
+          "name": "Filet d’espadon",
           "price": "15,00 €",
-          "ingredients": "espadon, huile d'olive, ail, citron"
+          "ingredients": "espadon, huile d’olive, ail, citron"
         },
         {
           "name": "Calamars grillés",
           "price": "16,00 €",
-          "ingredients": "calamares, ail, persil, huile d'olive, citron"
+          "ingredients": "calamares, ail, persil, huile d’olive, citron"
         }
       ]
     },
@@ -275,17 +199,17 @@
           "name": "Pinchitos",
           "price": "4,80 €",
           "price_unit": "4,80 €",
-          "ingredients": "viande marinée, ail, cumin, paprika, huile d'olive"
+          "ingredients": "viande marinée, ail, cumin, paprika, huile d’olive"
         },
         {
           "name": "Entrecôte de bœuf",
           "price": "19,00 €",
-          "ingredients": "bœuf, sel, poivre, huile d'olive"
+          "ingredients": "bœuf, sel, poivre, huile d’olive"
         },
         {
           "name": "Filet de porc",
           "price": "14,50 €",
-          "ingredients": "filet de porc, ail, sel, poivre, huile d'olive"
+          "ingredients": "filet de porc, ail, sel, poivre, huile d’olive"
         },
         {
           "name": "San Jacobo (jambon-fromage pané)",
@@ -293,9 +217,9 @@
           "ingredients": "jambon cuit, fromage, longe, œuf, chapelure"
         },
         {
-          "name": "Côtelettes d'agneau",
+          "name": "Côtelettes d’agneau",
           "price": "14,00 €",
-          "ingredients": "cordero, sel, poivre, huile d'olive"
+          "ingredients": "cordero, sel, poivre, huile d’olive"
         },
         {
           "name": "Flamenquín",
@@ -305,7 +229,7 @@
         {
           "name": "Longe de porc sautée",
           "price": "11,00 €",
-          "ingredients": "longe de porc, ail, poivron, oignon, huile d'olive"
+          "ingredients": "longe de porc, ail, poivron, oignon, huile d’olive"
         }
       ]
     },
@@ -315,18 +239,18 @@
         {
           "name": "Œufs frits, pommes de terre et jambon ibérique",
           "price": "13,00 €",
-          "ingredients": "œuf, pomme de terre, jambon ibérique, huile d'olive, sel"
+          "ingredients": "œuf, pomme de terre, jambon ibérique, huile d’olive, sel"
         },
         {
           "name": "Part de tortilla de patatas",
           "price": "2,80 €",
           "price_unit": "2,80 €",
-          "ingredients": "œuf, pomme de terre, oignon, huile d'olive, sel"
+          "ingredients": "œuf, pomme de terre, oignon, huile d’olive, sel"
         },
         {
           "name": "Tortilla de patatas",
           "price": "8,50 €",
-          "ingredients": "œuf, pomme de terre, oignon, huile d'olive, sel"
+          "ingredients": "œuf, pomme de terre, oignon, huile d’olive, sel"
         }
       ]
     },
@@ -362,7 +286,7 @@
         {
           "name": "Crème dessert",
           "price": "4,00 €",
-          "ingredients": "lait, jaune d'œuf, sucre, cannelle"
+          "ingredients": "lait, jaune d’œuf, sucre, cannelle"
         },
         {
           "name": "Riz au lait",
@@ -569,6 +493,10 @@
       ]
     },
     {
+      "title": "Vins · Autres",
+      "items": []
+    },
+    {
       "title": "Bières et boissons · Bières",
       "items": [
         {
@@ -632,16 +560,7 @@
     },
     {
       "title": "Bières et boissons · Vins au verre et apéritifs",
-      "items": [
-        { "name": "Vin rouge maison (verre)", "price": "3,20 €" },
-        { "name": "Vin blanc maison (verre)", "price": "3,00 €" },
-        { "name": "Vermut León", "description": "Vermouth maison, préparé avec Campari et une touche de gin.", "price": "3,50 €" },
-        { "name": "Fino", "price": "3,50 €" },
-        { "name": "Manzanilla", "price": "3,50 €" },
-        { "name": "Amontillado", "price": "4,00 €" },
-        { "name": "Oloroso", "price": "4,00 €" },
-        { "name": "Pedro Ximénez", "price": "4,50 €" }
-      ]
+      "items": []
     }
   ]
 }

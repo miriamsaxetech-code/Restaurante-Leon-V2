@@ -47,7 +47,9 @@
     "navDailyMenu": "Menu du jour",
     "navCarta": "Carte",
     "navVinos": "Vins",
-    "navHistory": "Notre Histoire",
+    "navHistory": "Notre histoire",
+    "navBeers": "Bières",
+    "navDesserts": "Desserts",
     "navInfo": "Info"
   },
   "menu": {
@@ -90,6 +92,13 @@
     "filtersLabel": "Filtres de vins",
     "searchAriaLabel": "Rechercher des vins",
     "searchPlaceholder": "Région / cépage / note"
+  },
+  "cervezas": {
+    "title": "Bières",
+    "heroTitle": "Bières et boissons",
+    "subtitle": "Carte des bières et boissons.",
+    "searchAriaLabel": "Rechercher des bières",
+    "searchPlaceholder": "Rechercher une boisson"
   },
   "legal": {
     "title": "Mentions légales",

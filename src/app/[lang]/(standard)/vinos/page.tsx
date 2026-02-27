@@ -4,6 +4,7 @@ import { getRestaurantContent } from "@/content";
 import { getSiteLabels, getWines } from "@/content/loaders";
 import { WinesPageClient } from "@/components/WinesPageClient";
 import type { Metadata } from "next";
+import { getLocalizedPath } from "@/i18n/routes";
 
 export async function generateMetadata({
   params,
@@ -12,11 +13,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang } = await params;
   const content = getRestaurantContent(lang as Locale);
+  const wineTitle = lang === "fr" ? "Vins" : lang === "en" ? "Wines" : "Vinos";
   return {
-    title: content.seo.titleMenu,
+    title: `${wineTitle} — ${content.site.brandName} · ${content.site.city}`,
     description: content.seo.descriptionMenu,
     alternates: {
-      canonical: `/${lang}/vinos`,
+      canonical: getLocalizedPath(lang as Locale, "vinos"),
       languages: { es: "/es/vinos", en: "/en/wines", fr: "/fr/vins" },
     },
   };

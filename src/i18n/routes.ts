@@ -1,6 +1,6 @@
 import type { Locale } from "./config";
 
-export type AppRouteKey = "home" | "menu" | "gallery" | "contact" | "legal" | "vinos" | "hemeroteca" | "reservas";
+export type AppRouteKey = "home" | "menu" | "gallery" | "contact" | "legal" | "vinos" | "cervezas" | "hemeroteca" | "reservas";
 
 const routeSegments: Record<AppRouteKey, Record<Locale, string>> = {
   home: { es: "", en: "", fr: "" },
@@ -9,6 +9,7 @@ const routeSegments: Record<AppRouteKey, Record<Locale, string>> = {
   contact: { es: "contacto", en: "contacto", fr: "contacto" },
   legal: { es: "legal", en: "legal", fr: "legal" },
   vinos: { es: "vinos", en: "wines", fr: "vins" },
+  cervezas: { es: "cervezas", en: "beers", fr: "bieres" },
   hemeroteca: { es: "hemeroteca", en: "archive", fr: "archives" },
   reservas: { es: "reservas", en: "reservations", fr: "reservations" },
 };

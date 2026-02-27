@@ -12,16 +12,16 @@ export const esContent: RestaurantContent = {
   },
   hero: {
     kicker: "Desde 1959 · Calle Pan · Plaza Nueva",
-    headline: "Barra granadina de verdad",
-    subline: "Raciones para compartir. Cocina casera.\nLa tapa es cortesía de la casa.",
+    headline: "Tradición granadina desde 1959",
+    subline: "Cocina andaluza casera en el corazón del Albaicín. Tres generaciones manteniendo el sabor de siempre junto a Plaza Nueva.",
   },
   barGranada: {
-    title: "Aquí se viene a comer",
-    body: "En Granada la tapa no se pide ni se cambia.\nEs cortesía de la casa.\n\nSi quieres elegir, pídete un par de raciones.\nSi quieres mantel largo y cócteles, más arriba.\n\nBarra, cocina propia y tres generaciones detrás.",
+    title: "Tradición granadina desde 1959",
+    body: "Cocina andaluza casera en el corazón del Albaicín. Tres generaciones manteniendo el sabor de siempre junto a Plaza Nueva.",
   },
   herencia: {
     title: "Herencia familiar",
-    body: "Fundado in 1959 en la calle Pan, en pleno Albaicín y a pocos pasos de Plaza Nueva, Restaurante Bar León forma parte de la historia viva de Granada. Generación tras generación, este bar familiar ha mantenido una cocina andaluza sólida y reconocible, con tapas clásicas, arroces y platos regionales servidos en un ambiente tradicional de azulejos y madera. Punto de encuentro habitual para vecinos, visitantes y cofrades, León combina memoria, cercanía y autenticidad.",
+    body: "Fundado en 1959 en la calle Pan, en pleno Albaicín y a pocos pasos de Plaza Nueva, Restaurante Bar León forma parte de la historia viva de Granada. Generación tras generación, este bar familiar ha mantenido una cocina andaluza sólida y reconocible, con tapas clásicas, arroces y platos regionales servidos en un ambiente tradicional de azulejos y madera. Punto de encuentro habitual para vecinos, visitantes y cofrades, León combina memoria, cercanía y autenticidad.",
   },
   vinosHome: {
     title: "Vinos con Carácter",
@@ -33,8 +33,8 @@ export const esContent: RestaurantContent = {
     body: "Restaurante Bar León es parte del tejido cofrade de Granada. Cada Semana Santa, el bar se convierte en punto de encuentro para hermandades y visitantes que viven la tradición con fervor y cercanía. Aquí se comparte mesa, se cruzan historias y se celebra una Granada que sigue latiendo al ritmo de sus cofradías.",
   },
   seo: {
-    titleHome: "Bar León — Desde 1959 en Granada · Calle Pan, Plaza Nueva",
-    descriptionHome: "Bar León: tapas, raciones y menú del día en el centro de Granada. Desde 1959 en Calle Pan, junto a Plaza Nueva.",
+    titleHome: "Restaurante Bar León | Cocina andaluza en Plaza Nueva, Granada desde 1959",
+    descriptionHome: "Restaurante tradicional en Plaza Nueva (Granada) desde 1959. Tortilla del Sacromonte, riñones al Jerez, cocina andaluza auténtica y ambiente cofrade en el centro histórico.",
     titleMenu: "Carta — Bar León · Granada",
     descriptionMenu: "Carta de Bar León: tapas, raciones, carnes, pescados, postres y vinos. Menú del día. Granada.",
     titleGallery: "Galería — Bar León · Granada",

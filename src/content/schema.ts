@@ -116,11 +116,14 @@ export type MenuItemPrices = {
 export type V1MenuItem = {
   name: string;
   description?: string;
+  explain?: string;
   ingredients?: string;
   allergens?: string[];
   price?: string;
+  price_unit?: string;
   prices?: MenuItemPrices;
   featured?: boolean;
+  recommendedDrinks?: string[];
 };
 
 export type V1MenuSection = {

@@ -47,7 +47,9 @@
     "navDailyMenu": "Daily Menu",
     "navCarta": "Menu",
     "navVinos": "Wines",
-    "navHistory": "Our History",
+    "navHistory": "Our history",
+    "navBeers": "Beers",
+    "navDesserts": "Desserts",
     "navInfo": "Info"
   },
   "menu": {
@@ -90,6 +92,13 @@
     "filtersLabel": "Wine filters",
     "searchAriaLabel": "Search wines",
     "searchPlaceholder": "Region / grape / note"
+  },
+  "cervezas": {
+    "title": "Beers",
+    "heroTitle": "Beers & drinks",
+    "subtitle": "Beer and soft drinks list.",
+    "searchAriaLabel": "Search beers",
+    "searchPlaceholder": "Search drink"
   },
   "legal": {
     "title": "Legal notice",

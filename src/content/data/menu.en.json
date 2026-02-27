@@ -5,127 +5,26 @@
       "items": [
         {
           "name": "Tortilla del Sacromonte",
-          "description": "Traditional Granada recipe with offal (brains and sweetbreads), ham and peas.",
-          "price": "10,00 €",
+          "description": "Traditional Granada recipe",
+          "explain": "Granada-style omelette with offal (brains and sweetbreads) and vegetables.",
+          "price": "€10.00",
           "featured": true,
-          "ingredients": "eggs, brains, sweetbreads, ham, peas",
-          "allergens": ["egg"]
-        },
-        {
-          "name": "Broad beans with Iberian ham and fried egg",
-          "price": "13,00 €",
-          "featured": true,
-          "ingredients": "broad beans, Iberian ham, egg, olive oil, garlic",
-          "allergens": ["egg"]
-        },
-        {
-          "name": "Seasoned tomato salad",
-          "price": "7,50 €",
-          "featured": true,
-          "ingredients": "tomato, spring onion, olive oil, salt"
-        },
-        {
-          "name": "Russian salad",
-          "prices": {
-            "media": "5,50 €",
-            "racion": "8,00 €"
-          },
-          "featured": true,
-          "ingredients": "potato, carrot, peas, mayonnaise, prawns",
-          "allergens": ["egg", "crustacean"]
+          "ingredients": "eggs, brains, criadillas, ham, peas"
         },
         {
           "name": "Kidneys in sherry sauce",
-          "description": "Kidneys sautéed in sherry wine sauce.",
-          "prices": {
-            "media": "9,00 €",
-            "racion": "12,50 €"
-          },
+          "description": "Classic Andalusian stew",
+          "explain": "Kidneys sautéed in a sherry sauce.",
+          "price": "€9.50",
           "featured": true,
           "ingredients": "kidneys, sherry wine, onion, garlic, olive oil"
         },
         {
-          "name": "Tripe stew",
-          "description": "Traditional tripe stew with chorizo, black pudding and chickpeas.",
-          "prices": {
-            "media": "7,50 €",
-            "racion": "10,00 €"
-          },
+          "name": "Flamenquín",
+          "description": "Ham and breaded pork loin",
+          "price": "€8.50",
           "featured": true,
-          "ingredients": "beef tripe, chorizo, black pudding, paprika, chickpeas",
-          "allergens": ["gluten"]
-        },
-        {
-          "name": "Sweetbreads",
-          "description": "Traditional offal, breaded or sautéed.",
-          "prices": {
-            "media": "7,50 €",
-            "racion": "10,00 €"
-          },
-          "featured": true,
-          "ingredients": "sweetbreads, garlic, parsley, olive oil",
-          "allergens": ["gluten", "egg"]
-        },
-        {
-          "name": "Brains",
-          "description": "Traditional offal, breaded and fried.",
-          "prices": {
-            "media": "7,50 €",
-            "racion": "10,00 €"
-          },
-          "featured": true,
-          "ingredients": "brains, flour, egg, olive oil, lemon",
-          "allergens": ["gluten", "egg"]
-        },
-        {
-          "name": "Venison stew",
-          "description": "Venison in traditional marinade, slow-cooked.",
-          "prices": {
-            "media": "10,50 €",
-            "racion": "13,50 €"
-          },
-          "featured": true,
-          "ingredients": "venison, onion, red wine, bay leaf, pepper"
-        },
-        {
-          "name": "Cordobés (braised beef)",
-          "description": "Beef braised in Córdoba-style sauce.",
-          "prices": {
-            "media": "9,00 €",
-            "racion": "12,50 €"
-          },
-          "featured": true,
-          "ingredients": "pork, onion, garlic, wine, spices"
-        }
-      ]
-    },
-    {
-      "title": "Soups and spoon dishes",
-      "items": [
-        {
-          "name": "Seafood soup",
-          "price": "6,50 €",
-          "ingredients": "fish stock, seafood, tomato, garlic, rice"
-        },
-        {
-          "name": "Picadillo soup",
-          "price": "5,00 €",
-          "ingredients": "chicken broth, ham, egg, bread, mint"
-        },
-        {
-          "name": "Garlic soup",
-          "price": "6,00 €",
-          "ingredients": "bread, garlic, paprika, stock, egg"
-        },
-        {
-          "name": "Sevillian soup",
-          "price": "7,00 €",
-          "ingredients": "stock, chicken, ham, rice, vegetables"
-        },
-        {
-          "name": "Sherry consommé",
-          "price": "5,00 €",
-          "ingredients": "poultry broth, sherry wine, salt"
+          "ingredients": "pork loin, ham, flour, egg, breadcrumbs"
         }
       ]
     },
@@ -174,6 +73,31 @@
           "name": "Andalusian gazpacho",
           "price": "4,50 €",
           "ingredients": "tomato, cucumber, pepper, garlic, bread, olive oil"
+        },
+        {
+          "name": "Seafood soup",
+          "price": "6,50 €",
+          "ingredients": "fish stock, seafood, tomato, garlic, rice"
+        },
+        {
+          "name": "Picadillo soup",
+          "price": "5,00 €",
+          "ingredients": "chicken broth, ham, egg, bread, mint"
+        },
+        {
+          "name": "Garlic soup",
+          "price": "6,00 €",
+          "ingredients": "bread, garlic, paprika, stock, egg"
+        },
+        {
+          "name": "Sevillian soup",
+          "price": "7,00 €",
+          "ingredients": "stock, chicken, ham, rice, vegetables"
+        },
+        {
+          "name": "Sherry consommé",
+          "price": "5,00 €",
+          "ingredients": "poultry broth, sherry wine, salt"
         },
         {
           "name": "Sautéed vegetables",
@@ -569,6 +493,10 @@
       ]
     },
     {
+      "title": "Wines · Others",
+      "items": []
+    },
+    {
       "title": "Beers and drinks · Beers",
       "items": [
         {
@@ -632,16 +560,7 @@
     },
     {
       "title": "Beers and drinks · Wine by the glass and aperitifs",
-      "items": [
-        { "name": "House red wine (glass)", "price": "3,20 €" },
-        { "name": "House white wine (glass)", "price": "3,00 €" },
-        { "name": "Vermut León", "description": "House vermouth, prepared with Campari and a touch of gin.", "price": "3,50 €" },
-        { "name": "Fino", "price": "3,50 €" },
-        { "name": "Manzanilla", "price": "3,50 €" },
-        { "name": "Amontillado", "price": "4,00 €" },
-        { "name": "Oloroso", "price": "4,00 €" },
-        { "name": "Pedro Ximénez", "price": "4,50 €" }
-      ]
+      "items": []
     }
   ]
 }

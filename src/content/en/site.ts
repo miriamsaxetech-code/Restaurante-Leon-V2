@@ -9,12 +9,12 @@ export const enContent: RestaurantContent = {
   },
   hero: {
     kicker: "Since 1959 · Calle Pan · Plaza Nueva",
-    headline: "Authentic local restaurant in Granada",
-    subline: "Traditional Spanish food near Plaza Nueva. Family-run since 1959. Affordable lunch menu in central Granada.",
+    headline: "Granada tradition since 1959",
+    subline: "Homestyle Andalusian cooking in the heart of the Albaicín. Three generations keeping the same flavour alive, right next to Plaza Nueva.",
   },
   barGranada: {
-    title: "This is a place for eating",
-    body: "In Granada you don't order the tapa or swap it.\nIt's on the house.\n\nIf you want to choose, order a couple of sharing plates.\nIf you want tablecloths and cocktails, try further up the hill.\n\nA bar, its own kitchen, and three generations behind it.",
+    title: "Granada tradition since 1959",
+    body: "Homestyle Andalusian cooking in the heart of the Albaicín. Three generations keeping the same flavour alive, right next to Plaza Nueva.",
   },
   herencia: {
     title: "Family Heritage",
@@ -30,8 +30,8 @@ export const enContent: RestaurantContent = {
     body: "Restaurante Bar León is woven into Granada's cofradía tradition. Every Holy Week, the bar becomes a meeting point for brotherhoods and visitors who experience the tradition with devotion and warmth. Here, tables are shared, stories cross paths, and a Granada that still beats to the rhythm of its cofradías is celebrated.",
   },
   seo: {
-    titleHome: "Bar León | Authentic Local Restaurant in Granada near Plaza Nueva",
-    descriptionHome: "Authentic local restaurant in Granada since 1959. Traditional Spanish food, daily menu €12.50 and local wines near Plaza Nueva and the Alhambra route.",
+    titleHome: "Restaurante Bar León | Traditional Andalusian restaurant in Plaza Nueva, Granada",
+    descriptionHome: "Traditional Andalusian restaurant in Plaza Nueva, Granada since 1959. Authentic local dishes and historic family atmosphere in the city center.",
     titleMenu: "Menu — Bar León · Granada",
     descriptionMenu: "Bar León menu: tapas, sharing plates, meat, fish, desserts and wines. Daily menu. Granada.",
     titleGallery: "Gallery — Bar León · Granada",
@@ -109,11 +109,7 @@ export const enContent: RestaurantContent = {
       { name: "House flan", description: "Liquid caramel, family recipe", since: "1959" },
     ],
   },
-  reviews: [
-    { source: "Google", date: "2025-01-12", rating: 4, author: "Guest A", text: "Bar seating with tapas and quick lunch service." },
-    { source: "Google", date: "2025-01-28", rating: 5, author: "Guest B", text: "Booked table. Short menu and clear prices." },
-    { source: "Google", date: "2025-02-03", rating: 4, author: "Guest C", text: "Good dining room turnover. Sharing plates work well." },
-  ],
+  reviews: [],
   gallery: {
     title: "Gallery",
     images: buildLocalizedGallery("en"),

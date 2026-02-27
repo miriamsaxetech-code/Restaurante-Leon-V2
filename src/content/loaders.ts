@@ -16,7 +16,31 @@ const menuByLocale: Record<string, () => Promise<MenuJSON>> = {
 export async function getMenu(lang: Locale): Promise<V1MenuSection[]> {
   const loader = menuByLocale[lang] ?? menuByLocale.es;
   const data = await loader();
-  return data.sections;
+  return (data.sections ?? []).filter((section) => (section.items?.length ?? 0) > 0);
+}
+
+function isWineSectionTitle(title: string, lang: Locale) {
+  const t = title.trim();
+  if (lang === "en") return t.startsWith("Wines ·") || t.startsWith("Wine ·") || t === "Wines";
+  if (lang === "fr") return t.startsWith("Vins ·") || t.startsWith("Vin ·") || t === "Vins";
+  return t.startsWith("Vinos ·") || t.startsWith("Vino ·") || t === "Vinos";
+}
+
+function isBeerSectionTitle(title: string, lang: Locale) {
+  const t = title.trim();
+  if (lang === "en") return t.startsWith("Beers and drinks ·") || t.startsWith("Beers ·") || t === "Beers";
+  if (lang === "fr") return t.startsWith("Bières et boissons ·") || t.startsWith("Bières ·") || t === "Bières";
+  return t.startsWith("Cervezas y bebidas ·") || t.startsWith("Cervezas ·") || t === "Cervezas";
+}
+
+export async function getCarta(lang: Locale): Promise<V1MenuSection[]> {
+  const all = await getMenu(lang);
+  return all.filter((section) => !isWineSectionTitle(section.title, lang) && !isBeerSectionTitle(section.title, lang));
+}
+
+export async function getCervezas(lang: Locale): Promise<V1MenuSection[]> {
+  const all = await getMenu(lang);
+  return all.filter((section) => isBeerSectionTitle(section.title, lang));
 }
 
 /* ── Wines loader ─────────────────────────────────────────────────── */
@@ -180,8 +204,8 @@ export type PairingDrink = {
   notes: string;
   region?: string;
   grape?: string;
-  price: string;
-  serving: string;
+  price?: string;
+  serving?: string;
 };
 
 export type PairingEntry = {

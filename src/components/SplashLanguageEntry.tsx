@@ -51,7 +51,7 @@ export function SplashLanguageEntry({ initialLang = "es" }: { initialLang?: Loca
         className="group inline-flex flex-col items-center gap-4 border-0 bg-transparent p-0 text-white"
         aria-label="Entrar"
       >
-        <span className="ui-logo-mark ui-logo-mark--light h-[4.5rem] w-14 md:h-[5.5rem] md:w-16 transition-colors" aria-hidden="true" />
+        <span className="ui-logo-mark ui-logo-mark--light h-[13.5rem] w-[10.5rem] md:h-[16.5rem] md:w-[12rem] transition-colors" aria-hidden="true" />
         <span className="text-[0.68rem] uppercase tracking-[0.16em] text-white/75">restaurante · bar</span>
         <span className="font-display text-5xl md:text-7xl leading-none tracking-tight">León</span>
         <span className="text-[0.72rem] md:text-sm tracking-[0.12em] text-white/85">Granada · 1959</span>

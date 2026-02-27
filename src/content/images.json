@@ -4,16 +4,16 @@
   "source": "public/images/* (fallback: _incoming missing)",
   "images": {
     "homeHeroMain": {
-      "src": "/images/hero/bar-leon-granada-fachada-terraza-01.webp",
+      "src": "/images/hero/bar-leon-hero-tile.png",
       "category": "hero",
-      "filename": "bar-leon-granada-fachada-terraza-01.webp",
-      "originalFilename": "barleongranada_1746213291_3623822194924299930_7733168671.webp",
-      "width": 1440,
-      "height": 1800,
+      "filename": "bar-leon-hero-tile.png",
+      "originalFilename": "bar-leon-hero-tile.png",
+      "width": 1024,
+      "height": 1024,
       "alt": {
-        "es": "Fachada de Bar Leon con terraza exterior en Granada",
-        "en": "Bar Leon facade with outdoor terrace in Granada",
-        "fr": "Facade du Bar Leon avec terrasse exterieure a Grenade"
+        "es": "Azulejo Restaurante Bar Leon",
+        "en": "Restaurante Bar Leon tile sign",
+        "fr": "Azulejo Restaurante Bar Leon"
       }
     },
     "splashHeroSign": {
@@ -466,7 +466,7 @@
       "wines": "menuPlatoCucharaVino"
     },
     "splash": {
-      "hero": "splashHeroSign"
+      "hero": "homeHeritageFeature"
     },
     "menu": {
       "hero": "menuArrozMarisco",

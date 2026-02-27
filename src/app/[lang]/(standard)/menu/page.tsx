@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getDictionary } from "@/i18n/dictionaries";
 import { MenuPageClient } from "@/components/MenuPageClient";
 import { getRestaurantContent } from "@/content";
-import { getDayMenu, getMenu, getPairings, getSiteLabels } from "@/content/loaders";
+import { getCarta, getDayMenu, getPairings, getSiteLabels } from "@/content/loaders";
 
 export async function generateMetadata({
   params,
@@ -30,7 +30,7 @@ export default async function MenuPage({
   const { lang } = await params;
   const dict = await getDictionary(lang as Locale);
   const content = getRestaurantContent(lang as Locale);
-  const menuSections = await getMenu(lang as Locale);
+  const menuSections = await getCarta(lang as Locale);
   const dayMenu = await getDayMenu(lang as Locale);
   const uiLabels = getSiteLabels(lang as Locale);
   const pairings = await getPairings();
@@ -44,6 +44,7 @@ export default async function MenuPage({
       dayMenu={dayMenu}
       uiLabels={uiLabels}
       pairings={pairings}
+      showDailyMenu={false}
     />
   );
 }

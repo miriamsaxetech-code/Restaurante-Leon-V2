@@ -72,7 +72,7 @@ export function WinesPageClient({
             alt={getImageAlt(imageCollections.wines.hero, lang)}
             fill
             priority
-            sizes="100vw"
+            sizes="(max-width: 767px) 100vw, 80rem"
             className="object-cover object-center"
           />
           <div className="ui-hero-meta max-w-2xl px-4 md:px-8 pb-4 md:pb-8">
@@ -141,7 +141,7 @@ export function WinesPageClient({
                     <li key={`${category.title}-${wine.name}`}>
                       <Card tone="surface" className="ui-menu-row group">
                         <div className="flex-1">
-                          <h3 className="m-0 text-xl font-display font-bold text-[var(--color-ink)] group-hover:text-[var(--color-burgundy)] transition-colors">
+                          <h3 className="m-0 text-xl font-display font-bold text-[var(--color-ink)] group-hover:text-[var(--color-burgundy)] transition-colors break-words">
                             {wine.name}
                           </h3>
 
@@ -168,7 +168,7 @@ export function WinesPageClient({
                               )}
                               {wine.note && (
                                 <p className="ui-copy text-sm leading-snug italic opacity-90">
-                                  "{wine.note}"
+                                  {wine.note}
                                 </p>
                               )}
                               {wine.pairing && (

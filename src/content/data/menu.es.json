@@ -9,14 +9,16 @@
           "price": "10,00 €",
           "featured": true,
           "ingredients": "huevos, sesos, criadillas, jamón, guisantes",
-          "allergens": ["egg"]
+          "allergens": ["egg"],
+          "recommendedDrinks": ["manzanilla", "vino_blanco_granada"]
         },
         {
           "name": "Habas con jamón ibérico y huevo frito",
           "price": "13,00 €",
           "featured": true,
           "ingredients": "habas, jamón ibérico, huevo, aceite de oliva, ajo",
-          "allergens": ["egg"]
+          "allergens": ["egg"],
+          "recommendedDrinks": ["tinto_joven_granada", "cerveza_rubia"]
         },
         {
           "name": "Tomate aliñao",
@@ -42,7 +44,8 @@
             "racion": "12,50 €"
           },
           "featured": true,
-          "ingredients": "riñones, vino de Jerez, cebolla, ajo, aceite de oliva"
+          "ingredients": "riñones, vino de Jerez, cebolla, ajo, aceite de oliva",
+          "recommendedDrinks": ["fino", "amontillado"]
         },
         {
           "name": "Callos",
@@ -53,7 +56,8 @@
           },
           "featured": true,
           "ingredients": "callos de ternera, chorizo, morcilla, pimentón, garbanzos",
-          "allergens": ["gluten"]
+          "allergens": ["gluten"],
+          "recommendedDrinks": ["rioja_crianza"]
         },
         {
           "name": "Criadillas",
@@ -64,7 +68,8 @@
           },
           "featured": true,
           "ingredients": "criadillas, ajo, perejil, aceite de oliva",
-          "allergens": ["gluten", "egg"]
+          "allergens": ["gluten", "egg"],
+          "recommendedDrinks": ["manzanilla", "fino"]
         },
         {
           "name": "Sesos",
@@ -75,7 +80,8 @@
           },
           "featured": true,
           "ingredients": "sesos, harina, huevo, aceite de oliva, limón",
-          "allergens": ["gluten", "egg"]
+          "allergens": ["gluten", "egg"],
+          "recommendedDrinks": ["vino_blanco_seco"]
         },
         {
           "name": "Carne de monte (ciervo)",
@@ -85,7 +91,8 @@
             "racion": "13,50 €"
           },
           "featured": true,
-          "ingredients": "carne de ciervo, cebolla, vino tinto, laurel, pimienta"
+          "ingredients": "carne de ciervo, cebolla, vino tinto, laurel, pimienta",
+          "recommendedDrinks": ["ribera_duero", "munana_rojo"]
         },
         {
           "name": "Cordobés (carne en salsa)",
@@ -94,7 +101,8 @@
             "racion": "12,50 €"
           },
           "featured": true,
-          "ingredients": "carne de cerdo, cebolla, ajo, vino, especias"
+          "ingredients": "carne de cerdo, cebolla, ajo, vino, especias",
+          "recommendedDrinks": ["ribera_duero", "rioja_crianza"]
         }
       ]
     },
@@ -288,7 +296,8 @@
         {
           "name": "San Jacobo",
           "price": "15,00 €",
-          "ingredients": "jamón cocido, queso, lomo, huevo, pan rallado"
+          "ingredients": "jamón cocido, queso, lomo, huevo, pan rallado",
+          "recommendedDrinks": ["tinto_joven_granada", "cerveza_rubia"]
         },
         {
           "name": "Chuletas de cordero",
@@ -629,16 +638,7 @@
     },
     {
       "title": "Cervezas y bebidas · Vinos por copa y aperitivos",
-      "items": [
-        { "name": "Copa de tinto de la casa", "price": "3,20 €" },
-        { "name": "Copa de blanco de la casa", "price": "3,00 €" },
-        { "name": "Vermut León", "description": "Vermut de la casa, preparado con campari y toque de ginebra.", "price": "3,50 €" },
-        { "name": "Fino", "price": "3,50 €" },
-        { "name": "Manzanilla", "price": "3,50 €" },
-        { "name": "Amontillado", "price": "4,00 €" },
-        { "name": "Oloroso", "price": "4,00 €" },
-        { "name": "Pedro Ximénez", "price": "4,50 €" }
-      ]
+      "items": []
     }
   ]
 }

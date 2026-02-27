@@ -16,8 +16,8 @@ export function Footer({ contact, lang }: { contact: ContactPlaceholder; lang: L
           {/* Column 1: Brand */}
           <div className="space-y-4 max-w-sm">
             <Link href={getLocalizedPath(lang, "home")} className="inline-flex flex-col items-start gap-0 no-underline group">
-              <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="ui-logo-mark ui-logo-mark--light h-10 w-8 opacity-80" />
+              <div className="flex items-center gap-4">
+                <span aria-hidden="true" className="ui-logo-mark ui-logo-mark--light h-[7.5rem] w-[6rem] opacity-80" />
                 <span className="font-display font-bold text-xl tracking-tight text-white group-hover:text-[var(--color-gold)] transition-colors">Bar León</span>
               </div>
               <span className="text-[9px] tracking-[0.14em] text-white/30 uppercase mt-2">Granada · Desde 1959</span>
@@ -55,6 +55,13 @@ export function Footer({ contact, lang }: { contact: ContactPlaceholder; lang: L
                   <MapIcon />
                   {t.directions}
                 </a>
+                <Link
+                  href={getLocalizedPath(lang, "contact")}
+                  className="inline-flex items-center justify-center gap-2 border border-white/15 px-4 py-2.5 text-xs tracking-[0.08em] text-white/70 no-underline transition-colors hover:border-white/40 hover:text-white"
+                >
+                  <MailIcon />
+                  {t.contactButton}
+                </Link>
               </div>
             </div>
           </div>
@@ -73,7 +80,7 @@ export function Footer({ contact, lang }: { contact: ContactPlaceholder; lang: L
           </div>
         </div>
 
-        <details className="md:hidden border-y border-white/10 py-3 mb-6">
+        <details open className="md:hidden border-y border-white/10 py-3 mb-6">
           <summary className="cursor-pointer list-none text-[0.75rem] font-semibold tracking-[0.08em] uppercase text-white/70">
             {t.hoursTitle}
           </summary>
@@ -123,6 +130,7 @@ function footerTranslations(lang: Locale) {
       contactTitle: "Contacto",
       contactCta: "Llamar",
       directions: "Cómo llegar",
+      contactButton: "Contactar",
       hoursTitle: "Horario",
       menu: "La Carta",
       wines: "Vinos",
@@ -138,6 +146,7 @@ function footerTranslations(lang: Locale) {
       contactTitle: "Contact",
       contactCta: "Call",
       directions: "Directions",
+      contactButton: "Contact",
       hoursTitle: "Hours",
       menu: "Menu",
       wines: "Wines",
@@ -151,7 +160,9 @@ function footerTranslations(lang: Locale) {
       tagline: "Tradition, cuisine andalouse et cœur grenadin depuis 1959. Votre maison rue Pan.",
       navTitle: "Explorer",
       contactTitle: "Contact",
-      contactCta: "Contacter",
+      contactCta: "Appeler",
+      directions: "Itinéraire",
+      contactButton: "Contact",
       hoursTitle: "Horaires",
       menu: "La Carte",
       wines: "Vins",

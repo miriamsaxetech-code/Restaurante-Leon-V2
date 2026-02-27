@@ -9,12 +9,12 @@ export const frContent: RestaurantContent = {
   },
   hero: {
     kicker: "Depuis 1959 · Calle Pan · Plaza Nueva",
-    headline: "Restaurant authentique à Grenade",
-    subline: "Cuisine andalouse traditionnelle près de Plaza Nueva. Bar familial depuis 1959. Bon rapport qualité-prix le midi.",
+    headline: "Tradition grenadine depuis 1959",
+    subline: "Cuisine andalouse familiale au cœur de l'Albaicín. Trois générations qui préservent la même saveur, juste à côté de Plaza Nueva.",
   },
   barGranada: {
-    title: "Ici, on vient pour manger",
-    body: "À Grenade, la tapa ne se commande pas et ne se change pas.\nC'est la courtoisie de la maison.\n\nSi vous voulez choisir, commandez quelques plats à partager.\nSi vous voulez des nappes et des cocktails, c'est plus haut.\n\nUn comptoir, une cuisine propre et trois générations derrière.",
+    title: "Tradition grenadine depuis 1959",
+    body: "Cuisine andalouse familiale au cœur de l'Albaicín. Trois générations qui préservent la même saveur, juste à côté de Plaza Nueva.",
   },
   herencia: {
     title: "Héritage familial",
@@ -30,8 +30,8 @@ export const frContent: RestaurantContent = {
     body: "Restaurante Bar León fait partie du tissu confrérique de Grenade. Chaque Semaine Sainte, le bar devient un lieu de rencontre pour les confréries et les visiteurs qui vivent la tradition avec ferveur et proximité. Ici, on partage la table, les histoires se croisent et on célèbre une Grenade qui bat encore au rythme de ses cofradías.",
   },
   seo: {
-    titleHome: "Bar León | Restaurant authentique à Grenade près de Plaza Nueva",
-    descriptionHome: "Restaurant authentique à Grenade depuis 1959. Cuisine andalouse traditionnelle, menu du jour 12,50 € et vins locaux près de Plaza Nueva et du chemin de l’Alhambra.",
+    titleHome: "Restaurante Bar León | Restaurant andalou traditionnel à Plaza Nueva, Grenade",
+    descriptionHome: "Restaurant traditionnel à Plaza Nueva (Grenade) depuis 1959. Cuisine andalouse authentique, ambiance familiale et historique au cœur du centre-ville.",
     titleMenu: "Carte — Bar León · Grenade",
     descriptionMenu: "Carte du Bar León : tapas, plats à partager, viandes, poissons, desserts et vins. Menu du jour. Grenade.",
     titleGallery: "Galerie — Bar León · Grenade",
@@ -109,11 +109,7 @@ export const frContent: RestaurantContent = {
       { name: "Flan maison", description: "Caramel liquide, recette familiale", since: "1959" },
     ],
   },
-  reviews: [
-    { source: "Google", date: "2025-01-12", rating: 4, author: "Client A", text: "Comptoir avec tapas et service rapide à midi." },
-    { source: "Google", date: "2025-01-28", rating: 5, author: "Client B", text: "Table réservée. Carte courte et prix clairs." },
-    { source: "Google", date: "2025-02-03", rating: 4, author: "Client C", text: "Bonne rotation en salle. Plats à partager utiles." },
-  ],
+  reviews: [],
   gallery: {
     title: "Galerie",
     images: buildLocalizedGallery("fr"),

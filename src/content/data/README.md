@@ -9,7 +9,7 @@
   - Activar/desactivar lo visible: `active.sections` y `active.items`
 
 - `src/content/data/site.es.json`
-  - Dirección visible: `address.full` y `address.lines` (actualmente con `Albayzín`)
+  - Dirección visible: `address.full` y `address.lines` (Albaicín)
   - Teléfono: `phoneTel` (link `tel:`) y `phoneDisplay` (texto visible)
   - CTA llamada: `label` (ej. `Llamar`)
   - Horarios: `hours`

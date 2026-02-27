@@ -1,7 +1,7 @@
 {
   "address": {
-    "full": "C. Pan, 1, Albayzín, 18010 Granada, España",
-    "lines": ["C. Pan, 1", "Albayzín"],
+    "full": "C. Pan, 1, Albaicín, 18010 Granada, España",
+    "lines": ["C. Pan, 1", "Albaicín"],
     "city": "Granada",
     "postalCode": "18010"
   },
@@ -17,28 +17,6 @@
     { "days": "Sábado", "hours": "13:00-16:00 / 20:00-23:30" },
     { "days": "Domingo", "hours": "13:00-16:00 / 20:00-23:00" }
   ],
-  "reviewsFeatured": [
-    {
-      "source": "Google",
-      "date": "2025-01-12",
-      "rating": 4,
-      "author": "Cliente A",
-      "text": "Barra con tapas y servicio rápido a mediodía."
-    },
-    {
-      "source": "Google",
-      "date": "2025-01-28",
-      "rating": 5,
-      "author": "Cliente B",
-      "text": "Mesa reservada. Carta corta y precios claros."
-    },
-    {
-      "source": "Google",
-      "date": "2025-02-03",
-      "rating": 4,
-      "author": "Cliente C",
-      "text": "Buena rotación en comedor. Raciones para compartir."
-    }
-  ],
+  "reviewsFeatured": [],
   "updatedAt": "2026-02-24T00:00:00Z"
 }
