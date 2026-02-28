@@ -7,6 +7,7 @@ import type { RestaurantContent, V1MenuSection, V1MenuItem } from "@/content/sch
 import { getImageAlt, getImageAsset, imageCollections } from "@/content/images";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
+import { EditorialPage } from "@/components/editorial/EditorialPage";
 
 type BeersDict = {
   cervezas: {
@@ -77,8 +78,9 @@ export function BeersPageClient({
   const heroImage = getImageAsset(heroKey);
 
   return (
-    <div className="pb-16">
-      <Section wide flushTop className="pt-4 md:pt-6">
+    <EditorialPage className="w-full" containerClassName="ed-rhythm">
+      <div className="pb-16">
+        <Section wide flushTop className="pt-4 md:pt-6">
         <div className="relative w-full aspect-[4/5] md:aspect-video overflow-hidden mb-6 lg:mb-8">
           <Image
             src={heroImage.src}
@@ -98,9 +100,9 @@ export function BeersPageClient({
             </p>
           </div>
         </div>
-      </Section>
+        </Section>
 
-      <Section flushTop tight className="pt-0" containerClassName="pt-2 md:pt-4">
+        <Section flushTop tight className="pt-0" containerClassName="pt-2 md:pt-4">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)]">
           <div className="space-y-4 lg:space-y-5">
             <Card tone="surface" className="sm:p-5">
@@ -167,8 +169,9 @@ export function BeersPageClient({
             ))}
           </div>
         </div>
-      </Section>
-    </div>
+        </Section>
+      </div>
+    </EditorialPage>
   );
 }
 

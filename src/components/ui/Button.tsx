@@ -11,10 +11,10 @@ type ButtonProps = {
 };
 
 export function Button({ href, onClick, children, className = "", variant = "primary", fullWidth = false }: ButtonProps) {
-    const baseClasses = "flex items-center justify-center rounded-lg h-12 text-base font-bold tracking-wide transition-all";
+    const baseClasses = "flex items-center justify-center h-12 text-base font-bold tracking-wide transition-all";
     const variants = {
-        primary: "bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/30",
-        outline: "bg-transparent border-2 border-primary/30 hover:bg-primary/5 text-primary dark:border-white/30 dark:hover:bg-white/10 dark:text-white backdrop-blur-sm",
+        primary: "ed-btn-primary",
+        outline: "ed-btn-outline",
     };
     const widthClass = fullWidth ? "w-full" : "px-8";
 

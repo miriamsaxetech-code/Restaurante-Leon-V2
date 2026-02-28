@@ -67,6 +67,132 @@
   --shadow-card: none;
   --shadow-hero: none;
   --header-height: 3.75rem;
+
+  /* ===== Editorial System Tokens (Stitch) ===== */
+  --ed-bg: #fbf7f3;
+  --ed-surface: #ffffff;
+  --ed-ink: #1b0d10;
+  --ed-line: rgba(27, 13, 16, 0.18);
+  --ed-line-strong: rgba(27, 13, 16, 0.32);
+  --ed-accent: #0b2740;
+  --ed-accent-hover: #081f33;
+  --ed-accent-ink: #ffffff;
+  --ed-rhythm: 1.25rem;
+  --ed-frame-gap: 0.5rem;
+}
+
+/* ===== Editorial Layout System (Stitch) ===== */
+.ed-page {
+  background-color: var(--ed-bg);
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(11, 39, 64, 0.06), transparent 55%),
+    radial-gradient(circle at 80% 30%, rgba(107, 29, 42, 0.05), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.55));
+  color: var(--ed-ink);
+}
+
+.ed-container {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3.5rem;
+}
+
+@media (min-width: 768px) {
+  .ed-container {
+    padding: 1.75rem 1.25rem 4.5rem;
+  }
+}
+
+.ed-rhythm {
+  display: grid;
+  gap: calc(var(--ed-rhythm) * 1.4);
+}
+
+.ed-frame {
+  position: relative;
+  border: 1px solid var(--ed-line-strong);
+  background: rgba(255, 255, 255, 0.9);
+  padding: 1.25rem;
+}
+
+.ed-frame::before {
+  content: "";
+  position: absolute;
+  inset: var(--ed-frame-gap);
+  border: 1px solid var(--ed-line);
+  pointer-events: none;
+}
+
+.ed-frame--hero {
+  background: rgba(0, 0, 0, 0.0);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.ed-frame--hero::before {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.ed-label {
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-variant-caps: all-small-caps;
+  font-weight: 700;
+}
+
+.ed-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target);
+  padding: 0.7rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid color-mix(in oklab, var(--ed-accent) 80%, black);
+  background: var(--ed-accent);
+  color: var(--ed-accent-ink);
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.ed-btn-primary:hover,
+.ed-btn-primary:focus-visible {
+  background: var(--ed-accent-hover);
+}
+
+.ed-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target);
+  padding: 0.7rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid color-mix(in oklab, var(--ed-accent) 70%, white);
+  background: transparent;
+  color: var(--ed-accent);
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.ed-btn-outline:hover,
+.ed-btn-outline:focus-visible {
+  background: color-mix(in oklab, var(--ed-accent) 10%, transparent);
+  border-color: color-mix(in oklab, var(--ed-accent) 85%, white);
+}
+
+.ed-btn-outline--on-hero {
+  border-color: rgba(255, 255, 255, 0.42);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.ed-btn-outline--on-hero:hover,
+.ed-btn-outline--on-hero:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.65);
 }
 
 /* ===== Base reset ===== */

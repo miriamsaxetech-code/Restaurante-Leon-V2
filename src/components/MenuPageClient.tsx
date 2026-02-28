@@ -8,6 +8,7 @@ import { getImageAlt, getImageAsset, imageCollections } from "@/content/images";
 import type { PairingsJSON } from "@/content/loaders";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
+import { EditorialPage } from "@/components/editorial/EditorialPage";
 
 type Dict = {
   menu: {
@@ -101,8 +102,9 @@ export function MenuPageClient({
   const pairingLabels = pairings?.labels[lang] ?? pairings?.labels.es;
 
   return (
-    <div className="pb-16">
-      <Section wide flushTop className="pt-4 md:pt-6">
+    <EditorialPage className="w-full" containerClassName="ed-rhythm">
+      <div className="pb-16">
+        <Section wide flushTop className="pt-4 md:pt-6">
         <div className="relative w-full aspect-[4/5] md:aspect-video overflow-hidden mb-6 lg:mb-8">
           <Image
             src={menuHero.src}
@@ -224,8 +226,9 @@ export function MenuPageClient({
             ))}
           </div>
         </div>
-      </Section>
-    </div>
+        </Section>
+      </div>
+    </EditorialPage>
   );
 }
 

@@ -8,6 +8,8 @@ import { getDayMenu } from "@/content/loaders";
 import { getMenu } from "@/content/loaders";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getImageAlt, imageCollections } from "@/content/images";
+import { EditorialPage } from "@/components/editorial/EditorialPage";
+import { FramedSection } from "@/components/editorial/FramedSection";
 
 const HERO_PATH = "/brand/hero-barleon.png";
 const MENU_IMAGE_PATH = "/menu/";
@@ -117,7 +119,7 @@ export default async function HomePage({
   const saboresItems = (saboresSection?.items ?? []).slice(0, 6);
 
   return (
-    <div className="flex flex-col w-full bg-[var(--color-paper)]">
+    <EditorialPage className="w-full" containerClassName="ed-rhythm">
 
       {/* --- HERO STITCH EXACT PARITY --- */}
       <div className="@container w-full">
@@ -133,51 +135,57 @@ export default async function HomePage({
           />
           <div className="absolute inset-0 bg-black/45 bg-gradient-to-t from-black/95 via-black/55 to-transparent"></div>
           <div className="absolute inset-0 flex flex-col items-center justify-end pb-6 md:pb-10 px-4 md:px-6 text-center z-10">
-            <h1 className="text-white text-3xl sm:text-4xl md:text-6xl font-black leading-[0.98] tracking-tight mb-3 max-w-3xl text-balance">
-              {t.heroHeadline}
-            </h1>
-            <p className="text-gray-100 text-sm md:text-base font-medium leading-snug max-w-[38ch] mb-4">
-              {t.heroIntro}
-            </p>
-
-            <div className="mb-5 w-full max-w-[360px]">
-              <p className="text-white font-bold text-base md:text-lg leading-tight">
-                {heroMenuLine}
+            <FramedSection tone="hero" className="w-full max-w-[28rem]">
+              <h1 className="text-white text-3xl sm:text-4xl md:text-6xl font-black leading-[0.98] tracking-tight mb-3 text-balance">
+                {t.heroHeadline}
+              </h1>
+              <p className="text-gray-100 text-sm md:text-base font-medium leading-snug max-w-[38ch] mx-auto mb-4">
+                {t.heroIntro}
               </p>
-              {includesLine ? (
-                <p className="text-white/90 text-sm md:text-[0.95rem] leading-tight mt-1">
-                  {includesLine}
+
+              <div className="mb-5">
+                <p className="text-white font-bold text-base md:text-lg leading-tight">
+                  {heroMenuLine}
                 </p>
-              ) : null}
-            </div>
-            <div className="flex flex-col w-full gap-3 max-w-[320px]">
-              <Link href="#menu-del-dia" className="w-full flex items-center justify-center rounded-lg h-12 bg-[var(--color-primary)] hover:bg-[var(--color-primary)]/90 transition-colors text-white text-base font-bold tracking-wide shadow-lg cursor-pointer">
-                {t.ctaDailyMenu}
-              </Link>
-              <Link href={getLocalizedPath(lang as Locale, "menu")} className="w-full flex items-center justify-center rounded-lg h-12 bg-transparent border-2 border-white/30 hover:bg-white/10 transition-colors text-white text-base font-bold tracking-wide backdrop-blur-sm no-underline cursor-pointer">
-                {t.ctaViewMenu}
-              </Link>
-            </div>
+                {includesLine ? (
+                  <p className="text-white/90 text-sm md:text-[0.95rem] leading-tight mt-1">
+                    {includesLine}
+                  </p>
+                ) : null}
+              </div>
+              <div className="flex flex-col w-full gap-3">
+                <Link href="#menu-del-dia" className="ed-btn-primary w-full">
+                  {t.ctaDailyMenu}
+                </Link>
+                <Link href={getLocalizedPath(lang as Locale, "menu")} className="ed-btn-outline ed-btn-outline--on-hero w-full">
+                  {t.ctaViewMenu}
+                </Link>
+              </div>
+            </FramedSection>
           </div>
         </div>
       </div>
 
       {/* --- HISTORIA STITCH PARITY --- */}
-      <section id="historia" className="py-14 md:py-20 px-6 text-center max-w-2xl mx-auto">
-        <p className="text-[var(--color-primary)] font-bold text-xs uppercase tracking-[0.2em] mb-4">
+      <section id="historia" className="py-6 md:py-10">
+        <div className="max-w-2xl mx-auto text-center">
+          <p className="ed-label text-[var(--color-burgundy)] mb-4">
           {t.kickerIdentity}
-        </p>
-        <h2 className="text-[var(--color-secondary)] dark:text-[var(--color-ink)] text-4xl md:text-5xl font-black leading-tight mb-8 md:mb-10 tracking-tight font-display">
-          {content.herencia?.title || "Herencia familiar"}
-        </h2>
-        <p className="m-0 text-[var(--color-secondary)]/85 dark:text-[var(--color-ink)] text-lg md:text-xl leading-relaxed font-sans font-normal text-balance mx-auto">
-          {toneCopy.historySubHead}
-        </p>
+          </p>
+          <FramedSection>
+            <h2 className="text-[var(--color-secondary)] dark:text-[var(--color-ink)] text-4xl md:text-5xl font-black leading-tight mb-6 tracking-tight font-display">
+              {content.herencia?.title || "Herencia familiar"}
+            </h2>
+            <p className="m-0 text-[var(--color-secondary)]/85 dark:text-[var(--color-ink)] text-lg md:text-xl leading-relaxed font-sans font-normal text-balance mx-auto">
+              {toneCopy.historySubHead}
+            </p>
+          </FramedSection>
+        </div>
       </section>
 
       {/* --- MENU DEL DIA STITCH PARITY --- */}
-      <section id="menu-del-dia" className="px-4 pb-12 w-full max-w-lg mx-auto">
-        <div className="bg-[var(--color-cream)] dark:bg-[#2a181b] rounded-xl p-6 shadow-xl border border-[var(--color-primary)]/10 relative overflow-hidden group">
+      <section id="menu-del-dia" className="w-full max-w-lg mx-auto">
+        <FramedSection className="relative overflow-hidden group">
           <div className="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
             <span className="material-symbols-outlined text-8xl text-[var(--color-primary)]" style={{ fontFamily: "'Material Symbols Outlined'" }}>restaurant_menu</span>
           </div>
@@ -221,7 +229,7 @@ export default async function HomePage({
               * {toneCopy.includesHeading} *
             </p>
           </div>
-        </div>
+        </FramedSection>
       </section>
 
       {/* --- SABORES DE ANDALUCIA (V1 REAL MENU) --- */}
@@ -312,6 +320,6 @@ export default async function HomePage({
         </div>
       </section>
 
-    </div>
+    </EditorialPage>
   );
 }

@@ -7,6 +7,7 @@ import type { RestaurantContent, WineCategory } from "@/content/schema";
 import { getImageAlt, getImageAsset, imageCollections } from "@/content/images";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
+import { EditorialPage } from "@/components/editorial/EditorialPage";
 
 type WinesDict = {
   vinos: {
@@ -63,9 +64,10 @@ export function WinesPageClient({
   const winesHero = getImageAsset(imageCollections.wines.hero);
 
   return (
-    <div className="pb-16">
-      {/* Hero Section */}
-      <Section wide flushTop className="pt-4 md:pt-6">
+    <EditorialPage className="w-full" containerClassName="ed-rhythm">
+      <div className="pb-16">
+        {/* Hero Section */}
+        <Section wide flushTop className="pt-4 md:pt-6">
         <div className="relative w-full aspect-[4/5] md:aspect-video overflow-hidden mb-6 lg:mb-8">
           <Image
             src={winesHero.src}
@@ -85,9 +87,9 @@ export function WinesPageClient({
             </p>
           </div>
         </div>
-      </Section>
+        </Section>
 
-      <Section flushTop tight className="pt-0" containerClassName="pt-2 md:pt-4">
+        <Section flushTop tight className="pt-0" containerClassName="pt-2 md:pt-4">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)]">
 
           {/* Filters Column */}
@@ -194,8 +196,9 @@ export function WinesPageClient({
             ))}
           </div>
         </div>
-      </Section>
-    </div>
+        </Section>
+      </div>
+    </EditorialPage>
   );
 }
 
