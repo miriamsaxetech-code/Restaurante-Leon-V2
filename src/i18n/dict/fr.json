@@ -34,6 +34,8 @@
     "infoTitle": "Infos pratiques",
     "ctaDailyMenu": "Menu du jour",
     "ctaViewMenu": "Voir la carte",
+    "heroHeadline": "Cuisine andalouse",
+    "heroIntro": "Tapas et cuisine maison, à partager.",
     "kickerIdentity": "Notre essence",
     "kickerToday": "Chaque jour",
     "kickerWines": "Notre cave",
@@ -50,6 +52,7 @@
     "navHistory": "Notre histoire",
     "navBeers": "Bières",
     "navDesserts": "Desserts",
+    "headerSubtitle": "Maison fondée en 1959",
     "navInfo": "Info"
   },
   "menu": {

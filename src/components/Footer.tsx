@@ -4,7 +4,15 @@ import type { ContactPlaceholder } from "@/content/schema";
 import { Container } from "@/components/ui/Container";
 import { getLocalizedPath } from "@/i18n/routes";
 
-export function Footer({ contact, lang }: { contact: ContactPlaceholder; lang: Locale }) {
+export function Footer({
+  contact,
+  lang,
+  buildSha,
+}: {
+  contact: ContactPlaceholder;
+  lang: Locale;
+  buildSha?: string;
+}) {
   const t = footerTranslations(lang);
   const contactCtaLabel = contact.callLabel ?? t.contactCta;
 
@@ -117,6 +125,12 @@ export function Footer({ contact, lang }: { contact: ContactPlaceholder; lang: L
             </div>
           </div>
         </div>
+
+        {buildSha ? (
+          <p className="text-[10px] text-gray-400 mt-4">
+            v: {buildSha.slice(0, 7)}
+          </p>
+        ) : null}
       </Container>
     </footer>
   );

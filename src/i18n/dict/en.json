@@ -34,6 +34,8 @@
     "infoTitle": "Useful info",
     "ctaDailyMenu": "Daily menu",
     "ctaViewMenu": "View menu",
+    "heroHeadline": "Andalusian kitchen",
+    "heroIntro": "Tapas and homestyle plates, made to share.",
     "kickerIdentity": "Our essence",
     "kickerToday": "Every day",
     "kickerWines": "Our cellar",
@@ -50,6 +52,7 @@
     "navHistory": "Our history",
     "navBeers": "Beers",
     "navDesserts": "Desserts",
+    "headerSubtitle": "Established in 1959",
     "navInfo": "Info"
   },
   "menu": {

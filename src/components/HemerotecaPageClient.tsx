@@ -20,18 +20,16 @@ export function HemerotecaPageClient({ lang, pressMentions, brandName, cofradeBo
         <div className="w-full min-h-screen flex flex-col bg-background-light dark:bg-background-dark font-hemeroteca-display text-slate-900 dark:text-slate-100 overflow-x-hidden">
             <div className="relative w-full flex-1 flex flex-col max-w-md mx-auto shadow-2xl overflow-hidden bg-background-dark">
                 {/* Hero */}
-                <div className="relative w-full h-[60vh] min-h-[480px] flex flex-col justify-end p-6 overflow-hidden">
+                <div className="relative w-full aspect-[4/5] md:aspect-video overflow-hidden flex flex-col items-center justify-end p-6">
                     <div className="absolute inset-0 z-0">
                         <Image
                             src={heroImage.src}
                             alt={getImageAlt(heroKey, lang)}
                             fill
-                            priority
                             sizes="(max-width: 768px) 100vw, 28rem"
                             className="object-cover object-center"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/60 to-background-dark/30 mix-blend-multiply"></div>
-                        <div className="absolute inset-0 bg-gradient-to-t from-background-dark to-transparent"></div>
+                        <div className="absolute inset-0 bg-black/45 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
                     </div>
                     <div className="relative z-10 text-center space-y-4 pb-4">
                         <div className="w-12 h-1 bg-primary mx-auto rounded-full mb-2"></div>

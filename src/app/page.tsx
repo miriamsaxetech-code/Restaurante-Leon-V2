@@ -12,7 +12,6 @@ export default function SplashPage() {
           src={splashHero.src}
           alt=""
           fill
-          priority
           sizes="100vw"
           className="object-cover object-center opacity-35"
         />

@@ -103,16 +103,16 @@ export function MenuPageClient({
   return (
     <div className="pb-16">
       <Section wide flushTop className="pt-4 md:pt-6">
-        <div className="ui-hero-image mb-6 lg:mb-8">
+        <div className="relative w-full aspect-[4/5] md:aspect-video overflow-hidden mb-6 lg:mb-8">
           <Image
             src={menuHero.src}
             alt={getImageAlt(imageCollections.menu.hero, lang)}
             fill
-            priority
             sizes="(max-width: 767px) 100vw, 80rem"
             className="object-cover object-center"
           />
-          <div className="ui-hero-meta max-w-2xl px-4 md:px-8 pb-4 md:pb-8">
+          <div className="absolute inset-0 bg-black/45 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
+          <div className="absolute inset-0 flex flex-col items-center justify-end max-w-2xl mx-auto px-4 md:px-8 pb-4 md:pb-8 text-center z-10">
             <p className="ui-eyebrow text-white/80">{menuDict.title}</p>
             <h1 className="ui-title ui-title--xl text-white mt-1">
               {menuDict.title}

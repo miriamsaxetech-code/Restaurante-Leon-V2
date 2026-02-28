@@ -39,11 +39,13 @@ export function Header({ lang, nav, homeDict }: { lang: Locale; nav: Nav; homeDi
 
           {/* Centered Logo */}
           <Link href={getLocalizedPath(lang, "home")} className="flex flex-col items-center text-center gap-0 group no-underline w-full max-w-[260px] md:max-w-none">
-            <div className="relative h-[6.75rem] md:h-[10.5rem] w-auto flex items-center justify-center">
-              <span aria-hidden="true" className="ui-logo-mark h-full w-[5.25rem] md:w-[7.5rem]" />
+            <div className="relative h-[10rem] md:h-[15rem] w-auto flex items-center justify-center">
+              <span aria-hidden="true" className="ui-logo-mark h-full w-auto aspect-[196/316]" />
             </div>
             <span className="font-display font-bold text-3xl md:text-4xl tracking-tight text-[var(--color-ink)] leading-snug group-hover:text-[var(--color-burgundy)] transition-colors">Bar León</span>
-            <span className="text-[0.6rem] md:text-[0.65rem] tracking-[0.12em] text-[var(--color-ink-subtle)] uppercase mt-0.5 md:mt-1">Granada · 1959</span>
+            <span className="text-[0.7rem] md:text-[0.7rem] tracking-[0.06em] text-[var(--color-ink-subtle)] mt-0.5 md:mt-1">
+              {homeDict?.headerSubtitle ?? headerSubtitleFallback(lang)}
+            </span>
           </Link>
 
           {/* 6-item textual navigation */}
@@ -83,6 +85,12 @@ function fallback(lang: Locale) {
   if (lang === "en") return { dailyMenu: "Daily Menu", carta: "Menu", vinos: "Wines", history: "Our History", beers: "Beers", desserts: "Desserts" };
   if (lang === "fr") return { dailyMenu: "Menu du jour", carta: "Carte", vinos: "Vins", history: "Notre histoire", beers: "Bières", desserts: "Desserts" };
   return { dailyMenu: "Menú del día", carta: "Carta", vinos: "Vinos", history: "Nuestra historia", beers: "Cervezas", desserts: "Postres" };
+}
+
+function headerSubtitleFallback(lang: Locale) {
+  if (lang === "en") return "Established in 1959";
+  if (lang === "fr") return "Maison fondée en 1959";
+  return "Casa fundada en 1959";
 }
 
 function getDessertsAnchor(lang: Locale) {

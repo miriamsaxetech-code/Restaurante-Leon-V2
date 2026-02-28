@@ -34,15 +34,15 @@ export default async function HistoriaPage({
       </div>
 
       <figure className="overflow-hidden rounded-sm border border-[var(--color-border)]">
-        <div className="relative aspect-[16/10] w-full">
+        <div className="relative w-full aspect-[4/5] md:aspect-video overflow-hidden">
           <Image
             src={heroImage.src}
             alt={getImageAlt(heroKey, locale)}
             fill
-            priority
             sizes="(max-width: 767px) 100vw, 80rem"
             className="object-cover object-center"
           />
+          <div className="absolute inset-0 bg-black/45 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
         </div>
       </figure>
 

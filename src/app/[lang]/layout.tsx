@@ -10,6 +10,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BottomActionBar } from "@/components/BottomActionBar";
 import { RestaurantJsonLd } from "@/components/JsonLd";
+import { getBuildSha } from "@/lib/build";
 
 const fontBody = Inter({
   subsets: ["latin"],
@@ -81,6 +82,7 @@ export default async function LangLayout({
   const dict = await getDictionary(lang as Locale);
   const content = getRestaurantContent(lang as Locale);
   const siteLabels = getSiteLabels(lang as Locale);
+  const buildSha = getBuildSha();
 
   return (
     <html
@@ -120,7 +122,7 @@ export default async function LangLayout({
             callLabel: content.contact.callLabel,
           }}
         />
-        <Footer contact={content.contact} lang={lang as Locale} />
+        <Footer contact={content.contact} lang={lang as Locale} buildSha={buildSha} />
       </body>
     </html>
   );

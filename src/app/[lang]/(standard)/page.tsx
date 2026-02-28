@@ -7,7 +7,11 @@ import { getLocalizedPath } from "@/i18n/routes";
 import { getDayMenu } from "@/content/loaders";
 import { getMenu } from "@/content/loaders";
 import { getDictionary } from "@/i18n/dictionaries";
-import { getImageAlt, getImageAsset, imageCollections } from "@/content/images";
+import { getImageAlt, imageCollections } from "@/content/images";
+
+const HERO_PATH = "/brand/hero-barleon.png";
+const MENU_IMAGE_PATH = "/menu/";
+const AMBIENTE_IMAGE_PATH = "/ambiente/";
 
 function formatPriceEUR(value: number) {
   return `${value.toFixed(2).replace(".", ",")} €`;
@@ -45,8 +49,8 @@ function getHomeToneCopy(locale: Locale) {
       cofradeQuote: "\"Holy Week is not decoration.\\n It is part of our identity.\"",
       includesHeading: "Dessert included",
       dailyMenuTag: "Today in the kitchen",
-      menuValueLine: "One of the best value lunch options in central Granada.",
-      heroLocationLine: "2 minutes from Plaza Nueva",
+      menuValueLine: "Great weekday value.",
+      heroLocationLine: "",
     };
   }
 
@@ -57,8 +61,8 @@ function getHomeToneCopy(locale: Locale) {
       cofradeQuote: "\"La Semaine Sainte n'est pas une décoration.\\n Elle fait partie de notre identité.\"",
       includesHeading: "Dessert inclus",
       dailyMenuTag: "Aujourd'hui en cuisine",
-      menuValueLine: "Un des meilleurs rapports qualité-prix du centre de Grenade.",
-      heroLocationLine: "À 2 minutes de Plaza Nueva",
+      menuValueLine: "Un bon rapport qualité-prix en semaine.",
+      heroLocationLine: "",
     };
   }
 
@@ -68,8 +72,8 @@ function getHomeToneCopy(locale: Locale) {
     cofradeQuote: "\"La Semana Santa no es decoración.\\n Es parte de nuestra identidad.\"",
     includesHeading: "Postre incluido",
     dailyMenuTag: "Hoy en la cocina",
-    menuValueLine: "Uno de los mejores menús de diario en relación calidad-precio del centro de Granada.",
-    heroLocationLine: "A 2 minutos de Plaza Nueva",
+    menuValueLine: "Buen menú de diario.",
+    heroLocationLine: "",
   };
 }
 
@@ -102,7 +106,7 @@ export default async function HomePage({
   const menuSections = await getMenu(lang as Locale);
   const t = dict.home as Record<string, string>;
   const locale = lang as Locale;
-  const homeHero = getImageAsset(imageCollections.home.hero);
+  const heroImageSrc = HERO_PATH;
   const toneCopy = getHomeToneCopy(locale);
   const [priceInt, priceDec] = dayMenu.priceEUR.toFixed(2).split(".");
   const includesLine = normalizeIncludesLine(t.includesNote);
@@ -119,26 +123,24 @@ export default async function HomePage({
       <div className="@container w-full">
         <div className="relative w-full aspect-[4/5] md:aspect-video overflow-hidden">
           <Image
-            src={homeHero.src}
+            src={heroImageSrc}
             alt={getImageAlt(imageCollections.home.hero, locale)}
             fill
             priority
-            sizes="100vw"
+            quality={75}
+            sizes="(max-width: 768px) 100vw, 100vw"
             className="object-cover object-center absolute inset-0"
           />
-          <div className="absolute inset-0 bg-black/40 bg-gradient-to-t from-black/95 via-black/50 to-transparent"></div>
+          <div className="absolute inset-0 bg-black/45 bg-gradient-to-t from-black/95 via-black/55 to-transparent"></div>
           <div className="absolute inset-0 flex flex-col items-center justify-end pb-6 md:pb-10 px-4 md:px-6 text-center z-10">
-            <p className="text-white/80 text-[0.7rem] md:text-xs uppercase tracking-[0.16em] mb-3">
-              {content.hero.kicker}
-            </p>
             <h1 className="text-white text-3xl sm:text-4xl md:text-6xl font-black leading-[0.98] tracking-tight mb-3 max-w-3xl text-balance">
-              {content.hero.headline}
+              {t.heroHeadline}
             </h1>
             <p className="text-gray-100 text-sm md:text-base font-medium leading-snug max-w-[38ch] mb-4">
-              {content.hero.subline}
+              {t.heroIntro}
             </p>
 
-            <div className="mb-5 px-4 py-3 bg-black/35 border border-white/10 rounded-lg backdrop-blur-[1px] w-full max-w-[360px]">
+            <div className="mb-5 w-full max-w-[360px]">
               <p className="text-white font-bold text-base md:text-lg leading-tight">
                 {heroMenuLine}
               </p>
@@ -147,9 +149,6 @@ export default async function HomePage({
                   {includesLine}
                 </p>
               ) : null}
-              <p className="text-white/85 text-sm md:text-[0.95rem] leading-tight mt-1">
-                {toneCopy.heroLocationLine}
-              </p>
             </div>
             <div className="flex flex-col w-full gap-3 max-w-[320px]">
               <Link href="#menu-del-dia" className="w-full flex items-center justify-center rounded-lg h-12 bg-[var(--color-primary)] hover:bg-[var(--color-primary)]/90 transition-colors text-white text-base font-bold tracking-wide shadow-lg cursor-pointer">
@@ -166,22 +165,14 @@ export default async function HomePage({
       {/* --- HISTORIA STITCH PARITY --- */}
       <section id="historia" className="py-14 md:py-20 px-6 text-center max-w-2xl mx-auto">
         <p className="text-[var(--color-primary)] font-bold text-xs uppercase tracking-[0.2em] mb-4">
-          {content.barGranada.title}
+          {t.kickerIdentity}
         </p>
         <h2 className="text-[var(--color-secondary)] dark:text-[var(--color-ink)] text-4xl md:text-5xl font-black leading-tight mb-8 md:mb-10 tracking-tight font-display">
           {content.herencia?.title || "Herencia familiar"}
         </h2>
-        <div className="space-y-6 text-[var(--color-secondary)]/85 dark:text-[var(--color-ink)] text-lg md:text-xl leading-relaxed font-sans font-normal">
-          {(content.herencia?.body || toneCopy.historySubHead).split(". ").map((paragraph, index, array) => {
-            const trimmed = paragraph.trim();
-            if (!trimmed) return null;
-            return (
-              <p key={index} className="text-balance mx-auto">
-                {trimmed}{index < array.length - 1 && !trimmed.endsWith(".") ? "." : ""}
-              </p>
-            );
-          })}
-        </div>
+        <p className="m-0 text-[var(--color-secondary)]/85 dark:text-[var(--color-ink)] text-lg md:text-xl leading-relaxed font-sans font-normal text-balance mx-auto">
+          {toneCopy.historySubHead}
+        </p>
       </section>
 
       {/* --- MENU DEL DIA STITCH PARITY --- */}
@@ -209,10 +200,6 @@ export default async function HomePage({
             <p className="text-xs md:text-sm text-[var(--color-secondary)]/60 dark:text-gray-400 mb-3">
               {dayMenu.availabilityNote}
             </p>
-            <p className="text-sm md:text-base text-[var(--color-secondary)]/75 dark:text-gray-300 mb-6">
-              {toneCopy.menuValueLine}
-            </p>
-
             <div className="w-full space-y-4 mb-8 text-left">
               {dayMenu.sections.map((section, idx) => (
                 <div key={`${section.title}-${idx}`} className="pb-4 border-b border-[var(--color-primary)]/10 last:border-0 last:pb-0">
