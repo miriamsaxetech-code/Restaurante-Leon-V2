@@ -79,6 +79,171 @@
   --ed-accent-ink: #ffffff;
   --ed-rhythm: 1.25rem;
   --ed-frame-gap: 0.5rem;
+
+  /* ===== Bar León Home System (Taberna B Azulejos) ===== */
+  --bl-paper: #fbf6ee;
+  --bl-ink: #0b2740;
+  --bl-ink-muted: rgba(11, 39, 64, 0.72);
+  --bl-azul: #0b2740;
+  --bl-terracota: #b2573a;
+  --bl-border: rgba(11, 39, 64, 0.22);
+}
+
+/* ===== Home (Taberna B Azulejos) ===== */
+.bl-home {
+  background: var(--bl-paper);
+  color: var(--bl-ink);
+}
+
+.bl-home-inner {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3.5rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .bl-home-inner {
+    max-width: 62rem;
+    padding: 1.75rem 1.25rem 4.5rem;
+    gap: 1.5rem;
+  }
+}
+
+.bl-panel {
+  border: 1px solid var(--bl-border);
+  background: rgba(255, 255, 255, 0.68);
+  padding: 1.1rem;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@media (min-width: 768px) {
+  .bl-panel {
+    padding: 1.35rem;
+  }
+}
+
+.bl-hero-tile {
+  padding: 0;
+  overflow: hidden;
+}
+
+.bl-hero-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+@media (min-width: 768px) {
+  .bl-hero-media {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.bl-hero-body {
+  padding: 1.1rem;
+}
+
+@media (min-width: 768px) {
+  .bl-hero-body {
+    padding: 1.35rem;
+  }
+}
+
+.bl-kicker {
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-variant-caps: all-small-caps;
+  font-weight: 700;
+  color: var(--bl-ink-muted);
+}
+
+.bl-panel-title {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--bl-ink);
+}
+
+.bl-panel-sub {
+  margin: 0.55rem 0 0;
+  color: var(--bl-ink-muted);
+  line-height: 1.45;
+}
+
+.bl-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bl-price {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--bl-terracota);
+}
+
+.bl-divider {
+  height: 1px;
+  background: var(--bl-border);
+  margin: 0.9rem 0;
+}
+
+.bl-btn,
+.bl-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target);
+  padding: 0.7rem 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-radius: 0;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.bl-btn {
+  background: var(--bl-azul);
+  color: #ffffff;
+  border: 1px solid var(--bl-azul);
+}
+
+.bl-btn:hover,
+.bl-btn:focus-visible {
+  background: color-mix(in oklab, var(--bl-azul) 88%, black);
+}
+
+.bl-btn-outline {
+  background: transparent;
+  color: var(--bl-azul);
+  border: 1px solid var(--bl-border);
+}
+
+.bl-btn-outline:hover,
+.bl-btn-outline:focus-visible {
+  border-color: color-mix(in oklab, var(--bl-azul) 55%, white);
+  background: color-mix(in oklab, var(--bl-azul) 6%, transparent);
+}
+
+.bl-note {
+  color: var(--bl-ink-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.bl-highlight {
+  color: var(--bl-terracota);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+  text-transform: uppercase;
 }
 
 /* ===== Editorial Layout System (Stitch) ===== */
